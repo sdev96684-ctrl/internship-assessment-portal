@@ -1,0 +1,843 @@
+[
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_even_sum",
+    "difficulty": "easy",
+    "primary_skill": "Problem Solving",
+    "secondary_skill": "Apex and SOQL",
+    "difficulty_level": 1,
+    "source_fact": "F43",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Sum of Even Numbers (Apex Logic in Python)",
+    "statement": "Note: This assessment tests your Apex problem-solving logic using Python. Given a space-separated list of integers on a single line (or an empty line), compute and print the sum of all even integers (positive, zero, or negative). If no even integers exist or the input is empty, print 0.",
+    "input_format": "A single line of space-separated integers (may be empty).",
+    "output_format": "A single integer representing the sum of even numbers.",
+    "constraints": "0 <= count of integers <= 10000. Each integer fits in 64-bit signed range.",
+    "starter_code": "import sys\n\ndef sum_even(nums: list[int]) -> int:\n    # Write your solution here\n    return -1\n\nif __name__ == '__main__':\n    raw = sys.stdin.read().strip()\n    nums = [int(x) for x in raw.split()] if raw else []\n    print(sum_even(nums))\n",
+    "reference_solution": "import sys\n\ndef sum_even(nums: list[int]) -> int:\n    total = 0\n    for n in nums:\n        if n % 2 == 0:\n            total += n\n    return total\n\nif __name__ == '__main__':\n    raw = sys.stdin.read().strip()\n    nums = [int(x) for x in raw.split()] if raw else []\n    print(sum_even(nums))\n",
+    "approach_notes": "Apex sample:\npublic static Integer sumEven(List<Integer> nums) {\n    Integer total = 0;\n    if (nums == null) return 0;\n    for (Integer n : nums) {\n        if (Math.mod(n, 2) == 0) total += n;\n    }\n    return total;\n}",
+    "sample_cases": [
+      {
+        "input": "1 2 3 4 5 6",
+        "output": "12"
+      },
+      {
+        "input": "1 3 5",
+        "output": "0"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "",
+        "output": "0",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "-4 -3 -2 0 7",
+        "output": "-6",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "10 20 30",
+        "output": "60",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "-1 -5 -7",
+        "output": "0",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "0",
+        "output": "0",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "100 -100 2 -2 8",
+        "output": "8",
+        "skill_tag": "Problem Solving"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_fizzbuzz",
+    "difficulty": "easy",
+    "primary_skill": "Problem Solving",
+    "secondary_skill": "Apex and SOQL",
+    "difficulty_level": 1,
+    "source_fact": "F44",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "FizzBuzz 1 to N (Apex Logic in Python)",
+    "statement": "Note: This assessment tests your Apex problem-solving logic using Python. Given an integer N, print N lines for numbers 1 to N: print 'FizzBuzz' if divisible by both 3 and 5, 'Fizz' if divisible only by 3, 'Buzz' if divisible only by 5, or the number itself otherwise.",
+    "input_format": "A single integer N.",
+    "output_format": "N lines with Fizz, Buzz, FizzBuzz, or the integer.",
+    "constraints": "1 <= N <= 1000.",
+    "starter_code": "import sys\n\ndef fizzbuzz(n: int) -> list[str]:\n    # Write your solution here\n    return []\n\nif __name__ == '__main__':\n    n = int(sys.stdin.read().strip())\n    for line in fizzbuzz(n):\n        print(line)\n",
+    "reference_solution": "import sys\n\ndef fizzbuzz(n: int) -> list[str]:\n    out = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            out.append('FizzBuzz')\n        elif i % 3 == 0:\n            out.append('Fizz')\n        elif i % 5 == 0:\n            out.append('Buzz')\n        else:\n            out.append(str(i))\n    return out\n\nif __name__ == '__main__':\n    n = int(sys.stdin.read().strip())\n    for line in fizzbuzz(n):\n        print(line)\n",
+    "approach_notes": "Apex sample:\npublic static List<String> fizzBuzz(Integer n) {\n    List<String> res = new List<String>();\n    for (Integer i = 1; i <= n; i++) {\n        if (Math.mod(i, 15) == 0) res.add('FizzBuzz');\n        else if (Math.mod(i, 3) == 0) res.add('Fizz');\n        else if (Math.mod(i, 5) == 0) res.add('Buzz');\n        else res.add(String.valueOf(i));\n    }\n    return res;\n}",
+    "sample_cases": [
+      {
+        "input": "5",
+        "output": "1\n2\nFizz\n4\nBuzz"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "3",
+        "output": "1\n2\nFizz",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "15",
+        "output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "6",
+        "output": "1\n2\nFizz\n4\nBuzz\nFizz",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "10",
+        "output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "2",
+        "output": "1\n2",
+        "skill_tag": "Problem Solving"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_find_max_no_sort",
+    "difficulty": "easy",
+    "primary_skill": "Problem Solving",
+    "secondary_skill": "Apex and SOQL",
+    "difficulty_level": 1,
+    "source_fact": "F45",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Maximum Element Without Sorting (Apex Logic in Python)",
+    "statement": "Note: This assessment tests your Apex problem-solving logic using Python. Given a non-empty list of space-separated integers (which may all be negative or have a single element), find and print the maximum value without sorting the list. Handle negative numbers properly by initializing from the first element rather than 0.",
+    "input_format": "A single line of space-separated integers (at least 1 integer).",
+    "output_format": "A single integer representing the maximum value.",
+    "constraints": "1 <= N <= 10000. Values can be negative, zero, or positive.",
+    "starter_code": "import sys\n\ndef find_max(nums: list[int]) -> int:\n    # Write your solution here\n    return 0\n\nif __name__ == '__main__':\n    nums = [int(x) for x in sys.stdin.read().split()]\n    print(find_max(nums))\n",
+    "reference_solution": "import sys\n\ndef find_max(nums: list[int]) -> int:\n    best = nums[0]\n    for val in nums[1:]:\n        if val > best:\n            best = val\n    return best\n\nif __name__ == '__main__':\n    nums = [int(x) for x in sys.stdin.read().split()]\n    print(find_max(nums))\n",
+    "approach_notes": "Apex sample:\npublic static Integer findMax(List<Integer> nums) {\n    if (nums == null || nums.isEmpty()) return null;\n    Integer best = nums[0];\n    for (Integer i = 1; i < nums.size(); i++) {\n        if (nums[i] > best) best = nums[i];\n    }\n    return best;\n}",
+    "sample_cases": [
+      {
+        "input": "3 9 1 7",
+        "output": "9"
+      },
+      {
+        "input": "-10 -3 -50 -1",
+        "output": "-1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "-42",
+        "output": "-42",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "0",
+        "output": "0",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "-100 -200 -3",
+        "output": "-3",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "5 5 5 5",
+        "output": "5",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "-5 0 -1",
+        "output": "0",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "1000000 -1000000 999999",
+        "output": "1000000",
+        "skill_tag": "Problem Solving"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_factorial_overflow",
+    "difficulty": "easy",
+    "primary_skill": "Problem Solving",
+    "secondary_skill": "Apex and SOQL",
+    "difficulty_level": 1,
+    "source_fact": "F46",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Factorial 0 to 20 (Apex Long Logic in Python)",
+    "statement": "Note: This assessment tests your Apex problem-solving logic using Python. Compute N! (N factorial) for an integer N where 0 <= N <= 20 (with 0! = 1). In Apex, Long must be used instead of Integer because 13! overflows 32-bit Integer and 21! overflows 64-bit Long.",
+    "input_format": "A single integer N (0 <= N <= 20).",
+    "output_format": "A single integer equal to N!.",
+    "constraints": "0 <= N <= 20.",
+    "starter_code": "import sys\n\ndef factorial(n: int) -> int:\n    # Write your solution here\n    return 0\n\nif __name__ == '__main__':\n    n = int(sys.stdin.read().strip())\n    print(factorial(n))\n",
+    "reference_solution": "import sys\n\ndef factorial(n: int) -> int:\n    res = 1\n    for i in range(2, n + 1):\n        res *= i\n    return res\n\nif __name__ == '__main__':\n    n = int(sys.stdin.read().strip())\n    print(factorial(n))\n",
+    "approach_notes": "Apex sample (Long overflows above 20!):\npublic static Long factorial(Integer n) {\n    if (n < 0 || n > 20) throw new IllegalArgumentException('0..20 only');\n    Long res = 1;\n    for (Integer i = 2; i <= n; i++) res *= i;\n    return res;\n}",
+    "sample_cases": [
+      {
+        "input": "0",
+        "output": "1"
+      },
+      {
+        "input": "5",
+        "output": "120"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "1",
+        "output": "1",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "10",
+        "output": "3628800",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "13",
+        "output": "6227020800",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "19",
+        "output": "121645100408832000",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "20",
+        "output": "2432902008176640000",
+        "skill_tag": "Problem Solving"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_reverse_string",
+    "difficulty": "easy",
+    "primary_skill": "Problem Solving",
+    "secondary_skill": "Apex and SOQL",
+    "difficulty_level": 1,
+    "source_fact": "F47",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Reverse String Without Built-in Reverse (Apex Logic in Python)",
+    "statement": "Note: This assessment tests your Apex problem-solving logic using Python. Given a string S, print S reversed without calling built-in reverse() or slicing shortcuts like [::-1] (iterate from the last index down to 0).",
+    "input_format": "A single line containing string S.",
+    "output_format": "The reversed string.",
+    "constraints": "0 <= len(S) <= 10000.",
+    "starter_code": "import sys\n\ndef reverse_str(s: str) -> str:\n    # Write your solution here without built-in reverse\n    return ''\n\nif __name__ == '__main__':\n    s = sys.stdin.read().rstrip('\\r\\n')\n    print(reverse_str(s))\n",
+    "reference_solution": "import sys\n\ndef reverse_str(s: str) -> str:\n    chars = []\n    for i in range(len(s) - 1, -1, -1):\n        chars.append(s[i])\n    return ''.join(chars)\n\nif __name__ == '__main__':\n    s = sys.stdin.read().rstrip('\\r\\n')\n    print(reverse_str(s))\n",
+    "approach_notes": "Apex sample:\npublic static String reverseString(String s) {\n    if (s == null) return null;\n    String out = '';\n    for (Integer i = s.length() - 1; i >= 0; i--) {\n        out += s.substring(i, i + 1);\n    }\n    return out;\n}",
+    "sample_cases": [
+      {
+        "input": "salesforce",
+        "output": "ecrofselas"
+      },
+      {
+        "input": "Apex",
+        "output": "xepA"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "a",
+        "output": "a",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "ab",
+        "output": "ba",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "12345",
+        "output": "54321",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "LWC Flow",
+        "output": "wolF CWL",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "madam",
+        "output": "madam",
+        "skill_tag": "Problem Solving"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_palindrome_ignore_case",
+    "difficulty": "easy",
+    "primary_skill": "Problem Solving",
+    "secondary_skill": "Apex and SOQL",
+    "difficulty_level": 1,
+    "source_fact": "F48",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Case-Insensitive Palindrome Check (Apex Logic in Python)",
+    "statement": "Note: This assessment tests your Apex problem-solving logic using Python. Given a string S, print YES if S is a palindrome ignoring case (ignore case differences between uppercase and lowercase letters), otherwise print NO. (In Apex, `==` on Strings ignores case while `equals()` is case-sensitive.)",
+    "input_format": "A single line containing string S.",
+    "output_format": "YES or NO.",
+    "constraints": "1 <= len(S) <= 10000.",
+    "starter_code": "import sys\n\ndef is_palindrome_ignore_case(s: str) -> bool:\n    # Write your solution here\n    return False\n\nif __name__ == '__main__':\n    s = sys.stdin.read().rstrip('\\r\\n')\n    print('YES' if is_palindrome_ignore_case(s) else 'NO')\n",
+    "reference_solution": "import sys\n\ndef is_palindrome_ignore_case(s: str) -> bool:\n    norm = s.lower()\n    left, right = 0, len(norm) - 1\n    while left < right:\n        if norm[left] != norm[right]:\n            return False\n        left += 1\n        right -= 1\n    return True\n\nif __name__ == '__main__':\n    s = sys.stdin.read().rstrip('\\r\\n')\n    print('YES' if is_palindrome_ignore_case(s) else 'NO')\n",
+    "approach_notes": "Apex sample:\npublic static Boolean isPalindrome(String s) {\n    if (s == null) return false;\n    String rev = '';\n    for (Integer i = s.length() - 1; i >= 0; i--) rev += s.substring(i, i + 1);\n    return s == rev; // == ignores case in Apex\n}",
+    "sample_cases": [
+      {
+        "input": "RaceCar",
+        "output": "YES"
+      },
+      {
+        "input": "Apex",
+        "output": "NO"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "a",
+        "output": "YES",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "Aa",
+        "output": "YES",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "Madam",
+        "output": "YES",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "Salesforce",
+        "output": "NO",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "abBA",
+        "output": "YES",
+        "skill_tag": "Problem Solving"
+      },
+      {
+        "input": "abca",
+        "output": "NO",
+        "skill_tag": "Problem Solving"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_dedup_preserve_order",
+    "difficulty": "easy",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "Problem Solving",
+    "difficulty_level": 2,
+    "source_fact": "F49",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Remove Duplicates Preserving Order (Apex Set/List Logic in Python)",
+    "statement": "Note: This assessment tests your Apex collection logic using Python. Given a space-separated list of tokens on a single line, remove duplicate tokens while preserving the order of first appearance, and print the remaining tokens space-separated.",
+    "input_format": "A single line of space-separated tokens (may be empty).",
+    "output_format": "Space-separated unique tokens in first-seen order (or empty line).",
+    "constraints": "0 <= number of tokens <= 10000.",
+    "starter_code": "import sys\n\ndef unique_ordered(items: list[str]) -> list[str]:\n    # Write your solution here\n    return []\n\nif __name__ == '__main__':\n    raw = sys.stdin.read().strip()\n    items = raw.split() if raw else []\n    print(' '.join(unique_ordered(items)))\n",
+    "reference_solution": "import sys\n\ndef unique_ordered(items: list[str]) -> list[str]:\n    seen = set()\n    out = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            out.append(item)\n    return out\n\nif __name__ == '__main__':\n    raw = sys.stdin.read().strip()\n    items = raw.split() if raw else []\n    print(' '.join(unique_ordered(items)))\n",
+    "approach_notes": "Apex sample:\npublic static List<String> dedupePreserveOrder(List<String> items) {\n    Set<String> seen = new Set<String>();\n    List<String> out = new List<String>();\n    for (String item : items) {\n        if (seen.add(item)) out.add(item);\n    }\n    return out;\n}",
+    "sample_cases": [
+      {
+        "input": "a b a c b d",
+        "output": "a b c d"
+      },
+      {
+        "input": "1 1 1",
+        "output": "1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "",
+        "output": "",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "x",
+        "output": "x",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "flow apex lwc apex soql flow",
+        "output": "flow apex lwc soql",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "3 1 2 1 3",
+        "output": "3 1 2",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "A a A",
+        "output": "A a",
+        "skill_tag": "Apex and SOQL"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_char_frequency_map",
+    "difficulty": "easy",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "Problem Solving",
+    "difficulty_level": 2,
+    "source_fact": "F50",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Character Frequency Map (Apex Map Logic in Python)",
+    "statement": "Note: This assessment tests your Apex Map logic using Python. Given a string S, count the frequency of each character and print each distinct character sorted in ascending ASCII/lexicographical order as `<char>:<count>`, one per line.",
+    "input_format": "A single line containing non-empty string S (no spaces).",
+    "output_format": "Lines of `char:count` sorted by character ascending.",
+    "constraints": "1 <= len(S) <= 10000.",
+    "starter_code": "import sys\n\ndef char_counts(s: str) -> list[str]:\n    # Write your solution here\n    return []\n\nif __name__ == '__main__':\n    s = sys.stdin.read().strip()\n    for line in char_counts(s):\n        print(line)\n",
+    "reference_solution": "import sys\n\ndef char_counts(s: str) -> list[str]:\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    return [f'{ch}:{counts[ch]}' for ch in sorted(counts.keys())]\n\nif __name__ == '__main__':\n    s = sys.stdin.read().strip()\n    for line in char_counts(s):\n        print(line)\n",
+    "approach_notes": "Apex sample:\npublic static Map<String, Integer> countChars(String s) {\n    Map<String, Integer> counts = new Map<String, Integer>();\n    for (Integer i = 0; i < s.length(); i++) {\n        String ch = s.substring(i, i + 1);\n        counts.put(ch, (counts.containsKey(ch) ? counts.get(ch) : 0) + 1);\n    }\n    return counts;\n}",
+    "sample_cases": [
+      {
+        "input": "apex",
+        "output": "a:1\ne:1\np:1\nx:1"
+      },
+      {
+        "input": "banana",
+        "output": "a:3\nb:1\nn:2"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "z",
+        "output": "z:1",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "aaaa",
+        "output": "a:4",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "trigger",
+        "output": "e:1\ng:2\ni:1\nr:2\nt:1",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "AaA",
+        "output": "A:2\na:1",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "soql121",
+        "output": "1:2\n2:1\nl:1\no:1\nq:1\ns:1",
+        "skill_tag": "Apex and SOQL"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_account_rating_trigger_logic",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "Problem Solving",
+    "difficulty_level": 2,
+    "source_fact": "F52",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Rate Hot Accounts (Apex Trigger Logic in Python)",
+    "statement": "Note: This assessment tests your Apex before-trigger logic using Python. Read JSON from stdin representing a list of Account objects with `name`, `annual_revenue` (number or null), and `rating` (string or null). Set `rating` to `'Hot'` ONLY when `annual_revenue` is not null and strictly greater than 1000000; otherwise preserve the existing `rating`. Print `<name>:<rating>` (use `None` if rating is null) one per line in input order.",
+    "input_format": "JSON array of objects with keys `name`, `annual_revenue`, `rating`.",
+    "output_format": "One line per account: `name:rating`.",
+    "constraints": "0 <= accounts <= 1000. `annual_revenue` may be null or numeric.",
+    "starter_code": "import json, sys\n\ndef rate_accounts(accounts: list[dict]) -> list[str]:\n    # Write your solution here\n    return []\n\nif __name__ == '__main__':\n    data = json.loads(sys.stdin.read())\n    for line in rate_accounts(data):\n        print(line)\n",
+    "reference_solution": "import json, sys\n\ndef rate_accounts(accounts: list[dict]) -> list[str]:\n    out = []\n    for acc in accounts:\n        rev = acc.get('annual_revenue')\n        rating = acc.get('rating')\n        if rev is not None and rev > 1000000:\n            rating = 'Hot'\n        out.append(f\"{acc['name']}:{rating}\")\n    return out\n\nif __name__ == '__main__':\n    data = json.loads(sys.stdin.read())\n    for line in rate_accounts(data):\n        print(line)\n",
+    "approach_notes": "Apex sample (DOCX 52):\ntrigger AccountTrigger on Account (before insert, before update) {\n    for (Account acc : Trigger.new) {\n        if (acc.AnnualRevenue != null && acc.AnnualRevenue > 1000000) {\n            acc.Rating = 'Hot';\n        }\n    }\n}",
+    "sample_cases": [
+      {
+        "input": "[{\"name\":\"Acme\",\"annual_revenue\":1500000,\"rating\":\"Warm\"},{\"name\":\"Beta\",\"annual_revenue\":1000000,\"rating\":\"Cold\"}]",
+        "output": "Acme:Hot\nBeta:Cold"
+      },
+      {
+        "input": "[{\"name\":\"NullRev\",\"annual_revenue\":null,\"rating\":null}]",
+        "output": "NullRev:None"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "[{\"name\":\"Edge\",\"annual_revenue\":1000001,\"rating\":null}]",
+        "output": "Edge:Hot",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[{\"name\":\"Exact\",\"annual_revenue\":1000000,\"rating\":\"Warm\"}]",
+        "output": "Exact:Warm",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[{\"name\":\"Zero\",\"annual_revenue\":0,\"rating\":\"Cold\"}]",
+        "output": "Zero:Cold",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[{\"name\":\"Neg\",\"annual_revenue\":-500,\"rating\":null}]",
+        "output": "Neg:None",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[]",
+        "output": "",
+        "skill_tag": "Apex and SOQL"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "sql",
+    "concept_tag": "sf_sql_contacts_per_account",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "Data Model and Security",
+    "difficulty_level": 2,
+    "source_fact": "F51",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Contacts Per Account (SQLite Aggregate Query)",
+    "statement": "Note: This SQLite problem tests the relational aggregate logic equivalent to SOQL/SQL reporting. Given tables `accounts(id INT, name TEXT)` and `contacts(id INT, account_id INT, email TEXT)`, write a SQL query that returns each account's `id`, `name`, and total number of contacts (including accounts with 0 contacts), ordered by `accounts.id` ascending.",
+    "input_format": "SQLite tables `accounts(id, name)` and `contacts(id, account_id, email)`.",
+    "output_format": "Rows of `id,name,contact_count` ordered by `accounts.id` ASC.",
+    "constraints": "Include accounts with 0 contacts using LEFT JOIN and GROUP BY.",
+    "starter_code": "-- Write your SQLite query below\n-- Tables: accounts(id, name), contacts(id, account_id, email)\nSELECT \n",
+    "reference_solution": "SELECT a.id, a.name, COUNT(c.id) AS contact_count\nFROM accounts a\nLEFT JOIN contacts c ON c.account_id = a.id\nGROUP BY a.id, a.name\nORDER BY a.id ASC;\n",
+    "approach_notes": "SOQL aggregate sample (DOCX 51):\nSELECT AccountId, COUNT(Id) FROM Contact GROUP BY AccountId",
+    "sample_cases": [
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'Acme'), (2, 'Beta'); INSERT INTO contacts VALUES (10, 1, 'a@x.com'), (11, 1, 'b@x.com');",
+        "output": "1,Acme,2\n2,Beta,0"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'Solo');",
+        "output": "1,Solo,0"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (3, 'Three'), (1, 'One'), (2, 'Two'); INSERT INTO contacts VALUES (1, 2, 'x@y.com'), (2, NULL, 'orphan@y.com');",
+        "output": "1,One,0\n2,Two,1\n3,Three,0",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'A'); INSERT INTO contacts VALUES (1, 1, '1@a.com'), (2, 1, '2@a.com'), (3, 1, '3@a.com');",
+        "output": "1,A,3",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT);",
+        "output": "",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (10, 'Ten'), (5, 'Five'); INSERT INTO contacts VALUES (1, 10, 'a@t.com'), (2, 5, 'b@f.com');",
+        "output": "5,Five,1\n10,Ten,1",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'NoContacts'); INSERT INTO contacts VALUES (1, NULL, 'n@n.com');",
+        "output": "1,NoContacts,0",
+        "skill_tag": "Apex and SOQL"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "sql",
+    "concept_tag": "sf_sql_accounts_no_contacts",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "Data Model and Security",
+    "difficulty_level": 2,
+    "source_fact": "F38",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Accounts Without Contacts (SQLite NULL-Safe Subquery)",
+    "statement": "Note: This SQLite problem tests the NULL-safe anti-join logic equivalent to SOQL `WHERE Id NOT IN (SELECT AccountId FROM Contact WHERE AccountId != null)`. Given tables `accounts(id INT, name TEXT)` and `contacts(id INT, account_id INT, email TEXT)`, return `id,name` of all accounts that have zero contacts, ordered by `id` ascending. Note: `contacts` may contain rows where `account_id` is NULL!",
+    "input_format": "SQLite tables `accounts(id, name)` and `contacts(id, account_id, email)`.",
+    "output_format": "Rows of `id,name` ordered by `id` ASC.",
+    "constraints": "Must handle NULL `account_id` rows safely without returning empty results.",
+    "starter_code": "-- Write your SQLite query below\n-- Watch out for NULL account_id in contacts!\nSELECT \n",
+    "reference_solution": "SELECT a.id, a.name\nFROM accounts a\nWHERE a.id NOT IN (\n    SELECT c.account_id FROM contacts c WHERE c.account_id IS NOT NULL\n)\nORDER BY a.id ASC;\n",
+    "approach_notes": "SOQL sample (DOCX 38):\nSELECT Id, Name FROM Account WHERE Id NOT IN (SELECT AccountId FROM Contact WHERE AccountId != null)",
+    "sample_cases": [
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'Acme'), (2, 'Beta'); INSERT INTO contacts VALUES (10, 1, 'a@x.com');",
+        "output": "2,Beta"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'Alpha'); INSERT INTO contacts VALUES (1, NULL, 'orphan@x.com');",
+        "output": "1,Alpha"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'A'), (2, 'B'), (3, 'C'); INSERT INTO contacts VALUES (1, 1, 'a@a.com'), (2, NULL, 'null@a.com');",
+        "output": "2,B\n3,C",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (1, 'A'); INSERT INTO contacts VALUES (1, 1, 'a@a.com');",
+        "output": "",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (5, 'Five'), (2, 'Two'); INSERT INTO contacts VALUES (1, NULL, 'x@x.com'), (2, NULL, 'y@y.com');",
+        "output": "2,Two\n5,Five",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT);",
+        "output": "",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "CREATE TABLE accounts (id INT, name TEXT); CREATE TABLE contacts (id INT, account_id INT, email TEXT); INSERT INTO accounts VALUES (10, 'Ten'), (20, 'Twenty'); INSERT INTO contacts VALUES (1, 20, 't@t.com'), (2, 20, 't2@t.com'), (3, NULL, 'n@t.com');",
+        "output": "10,Ten",
+        "skill_tag": "Apex and SOQL"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_bulk_contact_dedupe",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "Data Model and Security",
+    "difficulty_level": 3,
+    "source_fact": "F39",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Bulk-Safe Contact Email Deduplication (Apex Trigger Logic in Python)",
+    "statement": "Note: This assessment tests your bulk-safe Apex trigger logic using Python. Read JSON from stdin with keys `existing_emails` (list of strings) and `batch` (list of objects with `id` and `email`, where `email` may be null or blank). Reject any batch record whose trimmed, lowercased email is already in `existing_emails` OR already appeared earlier in the same `batch` (records with null/blank email are accepted). Print `<id>:OK` or `<id>:DUPLICATE` one per line in batch order.",
+    "input_format": "JSON object `{existing_emails: [...], batch: [{id, email}, ...]}`.",
+    "output_format": "One line per batch item: `<id>:OK` or `<id>:DUPLICATE`.",
+    "constraints": "0 <= len(batch) <= 5000. Email comparison is case-insensitive and whitespace-trimmed.",
+    "starter_code": "import json, sys\n\ndef check_contacts(existing_emails: list[str], batch: list[dict]) -> list[str]:\n    # Write your solution here\n    return []\n\nif __name__ == '__main__':\n    payload = json.loads(sys.stdin.read())\n    for line in check_contacts(payload['existing_emails'], payload['batch']):\n        print(line)\n",
+    "reference_solution": "import json, sys\n\ndef check_contacts(existing_emails: list[str], batch: list[dict]) -> list[str]:\n    existing = {e.strip().lower() for e in existing_emails if e and e.strip()}\n    seen = set()\n    out = []\n    for rec in batch:\n        raw_email = rec.get('email')\n        norm = raw_email.strip().lower() if isinstance(raw_email, str) else ''\n        if not norm:\n            out.append(f\"{rec['id']}:OK\")\n        elif norm in existing or norm in seen:\n            out.append(f\"{rec['id']}:DUPLICATE\")\n        else:\n            seen.add(norm)\n            out.append(f\"{rec['id']}:OK\")\n    return out\n\nif __name__ == '__main__':\n    payload = json.loads(sys.stdin.read())\n    for line in check_contacts(payload['existing_emails'], payload['batch']):\n        print(line)\n",
+    "approach_notes": "Apex sample (DOCX 39): Before insert trigger using Set<String> for existing emails queried once outside the loop + seenInBatch Set<String> + addError().",
+    "sample_cases": [
+      {
+        "input": "{\"existing_emails\":[\"Alice@Acme.com\"],\"batch\":[{\"id\":\"C1\",\"email\":\"alice@acme.com\"},{\"id\":\"C2\",\"email\":\"bob@acme.com\"},{\"id\":\"C3\",\"email\":\"BOB@acme.com\"}]}",
+        "output": "C1:DUPLICATE\nC2:OK\nC3:DUPLICATE"
+      },
+      {
+        "input": "{\"existing_emails\":[],\"batch\":[{\"id\":\"C1\",\"email\":null},{\"id\":\"C2\",\"email\":\"   \"}]}",
+        "output": "C1:OK\nC2:OK"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "{\"existing_emails\":[\"a@b.com\"],\"batch\":[{\"id\":\"1\",\"email\":\" A@B.COM \"}]}",
+        "output": "1:DUPLICATE",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "{\"existing_emails\":[],\"batch\":[{\"id\":\"1\",\"email\":\"x@y.com\"},{\"id\":\"2\",\"email\":\"x@y.com\"},{\"id\":\"3\",\"email\":\"z@y.com\"}]}",
+        "output": "1:OK\n2:DUPLICATE\n3:OK",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "{\"existing_emails\":[\"db@co.io\"],\"batch\":[]}",
+        "output": "",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "{\"existing_emails\":[],\"batch\":[{\"id\":\"1\",\"email\":null},{\"id\":\"2\",\"email\":null}]}",
+        "output": "1:OK\n2:OK",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "{\"existing_emails\":[\"e1@t.com\",\"e2@t.com\"],\"batch\":[{\"id\":\"1\",\"email\":\"e3@t.com\"},{\"id\":\"2\",\"email\":\"e1@t.com\"},{\"id\":\"3\",\"email\":\"e3@t.com\"}]}",
+        "output": "1:OK\n2:DUPLICATE\n3:DUPLICATE",
+        "skill_tag": "Apex and SOQL"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_group_contacts_by_account",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "Problem Solving",
+    "difficulty_level": 2,
+    "source_fact": "F21",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Group Contacts by Account Id (Apex Map<Id, List<Contact>> Logic in Python)",
+    "statement": "Note: This assessment tests the common Apex pattern `Map<Id, List<Contact>>` using Python. Read JSON from stdin containing a list of contact dicts `{account_id, name}` (skip contacts where `account_id` is null or empty). Group contact names by `account_id` preserving input order within each account, and print `<account_id>:<comma-separated names>` ordered by `account_id` ascending.",
+    "input_format": "JSON array of `{account_id, name}` objects.",
+    "output_format": "Lines of `account_id:name1,name2,...` sorted by `account_id` ascending.",
+    "constraints": "0 <= contacts <= 5000.",
+    "starter_code": "import json, sys\n\ndef group_contacts(contacts: list[dict]) -> list[str]:\n    # Write your solution here\n    return []\n\nif __name__ == '__main__':\n    data = json.loads(sys.stdin.read())\n    for line in group_contacts(data):\n        print(line)\n",
+    "reference_solution": "import json, sys\n\ndef group_contacts(contacts: list[dict]) -> list[str]:\n    grouped = {}\n    for c in contacts:\n        aid = c.get('account_id')\n        if not aid:\n            continue\n        grouped.setdefault(aid, []).append(c['name'])\n    return [f\"{aid}:{','.join(grouped[aid])}\" for aid in sorted(grouped.keys())]\n\nif __name__ == '__main__':\n    data = json.loads(sys.stdin.read())\n    for line in group_contacts(data):\n        print(line)\n",
+    "approach_notes": "Apex Map<Id, List<Contact>> grouping pattern (DOCX 21).",
+    "sample_cases": [
+      {
+        "input": "[{\"account_id\":\"A2\",\"name\":\"Bob\"},{\"account_id\":\"A1\",\"name\":\"Ann\"},{\"account_id\":\"A2\",\"name\":\"Cara\"}]",
+        "output": "A1:Ann\nA2:Bob,Cara"
+      },
+      {
+        "input": "[{\"account_id\":null,\"name\":\"Orphan\"}]",
+        "output": ""
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "[{\"account_id\":\"001B\",\"name\":\"Zoe\"},{\"account_id\":\"001A\",\"name\":\"Amy\"},{\"account_id\":\"001B\",\"name\":\"Ben\"},{\"account_id\":\"\",\"name\":\"Skip\"}]",
+        "output": "001A:Amy\n001B:Zoe,Ben",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[]",
+        "output": "",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[{\"account_id\":\"X\",\"name\":\"One\"}]",
+        "output": "X:One",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[{\"account_id\":\"B\",\"name\":\"1\"},{\"account_id\":\"A\",\"name\":\"2\"},{\"account_id\":\"A\",\"name\":\"3\"}]",
+        "output": "A:2,3\nB:1",
+        "skill_tag": "Apex and SOQL"
+      },
+      {
+        "input": "[{\"account_id\":null,\"name\":\"N1\"},{\"account_id\":\"C\",\"name\":\"C1\"}]",
+        "output": "C:C1",
+        "skill_tag": "Apex and SOQL"
+      }
+    ]
+  },
+  {
+    "track": "salesforce_developer",
+    "category": "coding",
+    "problem_type": "python",
+    "concept_tag": "sf_lead_validation_dedupe",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "Problem Solving",
+    "difficulty_level": 2,
+    "source_fact": "F34",
+    "review_status": "approved",
+    "time_limit_seconds": 5,
+    "memory_limit_mb": 256,
+    "title": "Lead Batch Validation & Duplicate Email Report (Apex Logic in Python)",
+    "statement": "Note: This assessment tests Salesforce Lead validation and duplicate-check logic using Python. Read JSON array of Lead objects `{id, lead_source, phone, email}`. A Lead is invalid with `MISSING_PHONE` if `lead_source == 'Web'` and `phone` is null or blank; otherwise if `email` (trimmed, lowercased, non-blank) already appeared earlier in the batch, it is `DUPLICATE_EMAIL`; otherwise `VALID`. Print `<id>:<STATUS>` one per line in input order.",
+    "input_format": "JSON array of `{id, lead_source, phone, email}` objects.",
+    "output_format": "One line per lead: `<id>:VALID`, `<id>:MISSING_PHONE`, or `<id>:DUPLICATE_EMAIL`.",
+    "constraints": "0 <= leads <= 5000. Only `VALID` leads register their email as seen for subsequent duplicate checks.",
+    "starter_code": "import json, sys\n\ndef validate_leads(leads: list[dict]) -> list[str]:\n    # Write your solution here\n    return []\n\nif __name__ == '__main__':\n    data = json.loads(sys.stdin.read())\n    for line in validate_leads(data):\n        print(line)\n",
+    "reference_solution": "import json, sys\n\ndef validate_leads(leads: list[dict]) -> list[str]:\n    seen = set()\n    out = []\n    for lead in leads:\n        lid = lead['id']\n        src = lead.get('lead_source') or ''\n        phone = lead.get('phone')\n        phone_str = phone.strip() if isinstance(phone, str) else ''\n        if src == 'Web' and not phone_str:\n            out.append(f'{lid}:MISSING_PHONE')\n            continue\n        email = lead.get('email')\n        norm_email = email.strip().lower() if isinstance(email, str) else ''\n        if norm_email and norm_email in seen:\n            out.append(f'{lid}:DUPLICATE_EMAIL')\n            continue\n        if norm_email:\n            seen.add(norm_email)\n        out.append(f'{lid}:VALID')\n    return out\n\nif __name__ == '__main__':\n    data = json.loads(sys.stdin.read())\n    for line in validate_leads(data):\n        print(line)\n",
+    "approach_notes": "Combines Lead conditional Phone validation (DOCX 34) with in-batch email dedupe.",
+    "sample_cases": [
+      {
+        "input": "[{\"id\":\"L1\",\"lead_source\":\"Web\",\"phone\":\"\",\"email\":\"a@x.com\"},{\"id\":\"L2\",\"lead_source\":\"Web\",\"phone\":\"999\",\"email\":\"a@x.com\"},{\"id\":\"L3\",\"lead_source\":\"Phone\",\"phone\":null,\"email\":\"A@X.COM\"}]",
+        "output": "L1:MISSING_PHONE\nL2:VALID\nL3:DUPLICATE_EMAIL"
+      },
+      {
+        "input": "[{\"id\":\"L1\",\"lead_source\":\"Referral\",\"phone\":\"\",\"email\":null}]",
+        "output": "L1:VALID"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "[{\"id\":\"1\",\"lead_source\":\"Web\",\"phone\":null,\"email\":\"x@y.com\"}]",
+        "output": "1:MISSING_PHONE",
+        "skill_tag": "Data Model and Security"
+      },
+      {
+        "input": "[{\"id\":\"1\",\"lead_source\":\"Web\",\"phone\":\"   \",\"email\":\"x@y.com\"}]",
+        "output": "1:MISSING_PHONE",
+        "skill_tag": "Data Model and Security"
+      },
+      {
+        "input": "[{\"id\":\"1\",\"lead_source\":\"Partner\",\"phone\":null,\"email\":\"p@p.com\"},{\"id\":\"2\",\"lead_source\":\"Web\",\"phone\":\"123\",\"email\":\"P@P.COM\"}]",
+        "output": "1:VALID\n2:DUPLICATE_EMAIL",
+        "skill_tag": "Data Model and Security"
+      },
+      {
+        "input": "[]",
+        "output": "",
+        "skill_tag": "Data Model and Security"
+      },
+      {
+        "input": "[{\"id\":\"1\",\"lead_source\":\"Web\",\"phone\":\"111\",\"email\":null},{\"id\":\"2\",\"lead_source\":\"Web\",\"phone\":\"222\",\"email\":\"\"}]",
+        "output": "1:VALID\n2:VALID",
+        "skill_tag": "Data Model and Security"
+      }
+    ]
+  }
+]

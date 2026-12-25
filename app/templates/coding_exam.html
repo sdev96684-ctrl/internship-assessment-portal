@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Round 2: Coding Assessment | {{ settings.app_name }}{% endblock %}
+
+{% block container_class %}page-container-wide{% endblock %}
+
+{% block content %}
+<div class="exam-fixed-header" id="coding-exam-root"
+     data-hide-on-blur="{{ 'true' if settings.hide_content_on_blur else 'false' }}"
+     data-warning-cooldown-ms="{{ settings.copy_warning_cooldown_ms }}"
+     data-repeat-threshold="{{ settings.copy_warning_repeat_threshold }}"
+     data-idle-seconds="{{ settings.code_snapshot_idle_seconds }}"
+     data-large-insert-chars="{{ settings.code_snapshot_large_insert_chars }}">
+  <div class="exam-header-inner">
+    <div>
+      <span class="exam-round-label">Round 2: Coding Assessment</span>
+      <span class="exam-progress-text" id="coding-progress-text">Loading problems...</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <div class="exam-timer-box" aria-live="polite">
+        <span class="exam-timer-caption">Time Remaining</span>
+        <span class="exam-timer-value" id="coding-timer">--:--</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="finish-coding-btn">Finish Assessment</button>
+    </div>
+  </div>
+</div>
+
+<div class="problem-tabs" id="problem-tabs" role="tablist" aria-label="Coding problems"></div>
+
+<section class="card" id="coding-overview-panel" style="margin-bottom: 18px;">
+  <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <h2 class="card-title">Coding Problems Overview</h2>
+      <p class="card-subtitle">Select any problem below to open the editor. You may solve and submit them in any order before the shared timer ends.</p>
+    </div>
+  </div>
+  <div id="coding-overview-list" style="display: grid; gap: 12px;"></div>
+</section>
+
+<div class="coding-split hidden" id="coding-workspace-panel">
+  <section class="card coding-statement no-copy-zone" id="problem-statement-panel">
+    <h2 class="card-title" id="prob-title">Loading...</h2>
+    <p id="prob-statement" class="problem-body"></p>
+
+    <h3 class="problem-subheading">Input Format</h3>
+    <pre class="problem-pre" id="prob-input-format"></pre>
+
+    <h3 class="problem-subheading">Output Format</h3>
+    <pre class="problem-pre" id="prob-output-format"></pre>
+
+    <h3 class="problem-subheading">Constraints</h3>
+    <pre class="problem-pre" id="prob-constraints"></pre>
+
+    <h3 class="problem-subheading">Sample Test Cases</h3>
+    <div id="prob-samples"></div>
+  </section>
+
+  <section class="card coding-workspace">
+    <div class="workspace-toolbar">
+      <div>
+        <span class="question-badge" id="prob-limits-badge">Python 3</span>
+        <span class="workspace-instruction">Write a suitable Python solution below that satisfies all constraints.</span>
+      </div>
+      <span class="save-status" id="submit-status-text"></span>
+    </div>
+
+    <div id="code-editor-mount" class="code-editor-mount"></div>
+    <textarea id="code-editor-fallback" class="code-fallback hidden" spellcheck="false"></textarea>
+
+    <div class="workspace-actions">
+      <div class="workspace-nav-group">
+        <button type="button" class="btn btn-secondary" id="back-to-list-btn">Problem List</button>
+        <button type="button" class="btn btn-secondary" id="prev-prob-btn">Previous</button>
+        <button type="button" class="btn btn-secondary" id="next-prob-btn">Next</button>
+      </div>
+      <div class="workspace-run-group">
+        <button type="button" class="btn btn-secondary" id="run-code-btn">Run Sample Cases</button>
+        <button type="button" class="btn btn-primary" id="submit-code-btn">Submit Solution</button>
+      </div>
+    </div>
+
+    <div class="output-panel" id="output-panel">
+      <div class="output-header">Execution Output (Sample Cases)</div>
+      <div class="output-body" id="output-body">Click "Run Sample Cases" to test your code against visible examples.</div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="finish-modal" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+  <div class="modal-card">
+    <h3 id="finish-modal-title" class="card-title">Finish Coding Assessment</h3>
+    <p class="card-subtitle">
+      Are you sure you want to finish the assessment? Make sure you have clicked "Submit Solution" for each problem you completed.
+    </p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" id="finish-cancel-btn">Cancel</button>
+      <button type="button" class="btn btn-primary" id="finish-confirm-btn">Complete Assessment</button>
+    </div>
+  </div>
+</div>
+
+<script>window.PORTAL_CONFIG = {{ (portal_config or {}) | tojson }};</script>
+<script src="/static/js/proctoring.js"></script>
+<script type="module" src="/static/js/coding_exam.js"></script>
+{% endblock %}

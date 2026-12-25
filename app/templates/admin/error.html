@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ status_code }} {{ title }} | {{ settings.app_name }}</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="login-page-body">
+  <main class="login-card" style="text-align: center;">
+    <p class="mono" style="font-size: var(--text-2xl); font-weight: 800; color: var(--color-primary); margin: 0 0 var(--space-2);">{{ status_code }}</p>
+    <h1 class="card-title" style="margin: 0 0 var(--space-2);">{{ title }}</h1>
+    <p class="field-hint" style="margin: 0 0 var(--space-5);">{{ message }}</p>
+    <div style="display: flex; justify-content: center; gap: var(--space-2); flex-wrap: wrap;">
+      <a href="/admin" class="btn btn-primary">Back to Dashboard</a>
+      <a href="/admin/candidates" class="btn btn-secondary">View Candidates</a>
+    </div>
+  </main>
+</body>
+</html>

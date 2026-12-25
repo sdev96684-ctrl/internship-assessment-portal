@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Practical Assessment — {{ settings.company_name }}{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 2rem auto; padding: 0 1rem;">
+  {% if error_only %}
+    <div class="card" style="padding: 2rem; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0;">
+      <h1 style="margin-top: 0; font-size: 1.5rem; color: #0f172a;">Practical Assessment Unavailable</h1>
+      <p style="color: #475569;">{{ error_only }}</p>
+    </div>
+  {% else %}
+    <div class="card" style="padding: 2rem; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0; margin-bottom: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+        <div>
+          <h1 style="margin: 0 0 0.25rem; font-size: 1.5rem; color: #0f172a;">{{ task.title }}</h1>
+          <p style="margin: 0; color: #475569;">Candidate: <strong>{{ candidate.full_name }}</strong> | Status: <strong>{{ invite.status | replace('_', ' ') | title }}</strong></p>
+          <p style="margin: 0.25rem 0 0; color: #64748b; font-size: 0.9rem;">Deadline (UTC): {{ invite.expires_at.strftime('%d %b %Y, %H:%M UTC') if invite.expires_at else 'N/A' }}</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          {% if has_pdf %}
+            <a class="btn btn-secondary" href="/practical/{{ token }}/brief.pdf">Download Brief (PDF)</a>
+          {% endif %}
+          {% if not invite.started_at %}
+            <form method="post" action="/practical/{{ token }}/start">
+              <button type="submit" class="btn btn-primary">Start Practical</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if msg %}
+        <div style="margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 10px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;">{{ msg }}</div>
+      {% endif %}
+      {% if err %}
+        <div style="margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 10px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;">{{ err }}</div>
+      {% endif %}
+
+      <hr style="margin: 1.25rem 0; border: none; border-top: 1px solid #e2e8f0;" />
+      <h2 style="font-size: 1.1rem; margin: 0 0 0.5rem;">Requirements</h2>
+      <ol style="margin: 0 0 1rem 1.25rem; color: #334155; line-height: 1.6;">
+        {% for req in requirements %}
+          <li>{{ req }}</li>
+        {% endfor %}
+      </ol>
+
+      <h2 style="font-size: 1.1rem; margin: 0 0 0.5rem;">Expected Deliverables</h2>
+      <ul style="margin: 0 0 0.5rem 1.25rem; color: #334155; line-height: 1.6;">
+        {% for d in deliverables %}
+          <li>{{ d.label }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card" style="padding: 2rem; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0; margin-bottom: 1.5rem;">
+      <h2 style="margin-top: 0; font-size: 1.2rem; color: #0f172a;">Submit Deliverables</h2>
+      <p style="color: #475569; font-size: 0.92rem;">You may resubmit updated versions until the deadline. Files are validated by content signature.</p>
+      <form method="post" action="/practical/{{ token }}/submit" enctype="multipart/form-data">
+        <div style="display: grid; gap: 1rem;">
+          <div>
+            <label for="source_zip" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Source Code Archive (.zip)</label>
+            <input id="source_zip" name="source_zip" type="file" accept=".zip" />
+          </div>
+          <div>
+            <label for="package_file" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Package File (.zip / .pdf / .txt) or Install Link</label>
+            <input id="package_file" name="package_file" type="file" accept=".zip,.pdf,.txt,.md" />
+            <input name="package_url" type="url" placeholder="https://login.salesforce.com/packaging/installPackage.apexp?..." style="width: 100%; margin-top: 0.35rem; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 8px;" />
+          </div>
+          <div>
+            <label for="readme_file" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">README (.md, .txt, .pdf)</label>
+            <input id="readme_file" name="readme_file" type="file" accept=".md,.txt,.pdf" />
+          </div>
+          <div>
+            <label for="install_guide_file" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Installation &amp; Configuration Guide (.md, .txt, .pdf)</label>
+            <input id="install_guide_file" name="install_guide_file" type="file" accept=".md,.txt,.pdf" />
+          </div>
+          <div>
+            <label for="recording_file" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Session Recording (.mp4, .webm) or Hosted Video Link</label>
+            <input id="recording_file" name="recording_file" type="file" accept=".mp4,.webm" />
+            <input name="recording_url" type="url" placeholder="https://..." style="width: 100%; margin-top: 0.35rem; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 8px;" />
+          </div>
+          <div>
+            <label for="notes" style="display: block; font-weight: 600; margin-bottom: 0.25rem;">Submission Notes</label>
+            <textarea id="notes" name="notes" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 8px;" placeholder="Configuration steps, test credentials, or notes for reviewers..."></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Upload Submission</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    {% if submissions %}
+      <div class="card" style="padding: 1.5rem 2rem; border-radius: 16px; background: #fff; border: 1px solid #e2e8f0;">
+        <h2 style="margin-top: 0; font-size: 1.1rem; color: #0f172a;">Submission History</h2>
+        <ul style="margin: 0; padding-left: 1.25rem; color: #334155;">
+          {% for sub in submissions %}
+            <li><strong>Version v{{ sub.version }}</strong> — submitted {{ sub.submitted_at.strftime('%d %b %Y, %H:%M UTC') }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

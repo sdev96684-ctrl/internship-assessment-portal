@@ -1,0 +1,722 @@
+[
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_clf_metrics",
+    "concept_tags": [
+      "metrics",
+      "classification"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Binary Classification Metrics From Scratch",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: comma-separated y_true (0/1). Line 2: y_pred (0/1). Print precision, recall, f1 (2 decimals each, 0.00 when denom 0).",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\na,b=[list(map(int,l.split(','))) for l in sys.stdin if l.strip()]\ntp=sum(1 for x,y in zip(a,b) if x==1 and y==1)\nfp=sum(1 for x,y in zip(a,b) if x==0 and y==1)\nfn=sum(1 for x,y in zip(a,b) if x==1 and y==0)\npr=tp/(tp+fp) if (tp+fp) else 0.0\nrc=tp/(tp+fn) if (tp+fn) else 0.0\nf1=2*pr*rc/(pr+rc) if (pr+rc) else 0.0\nprint(f'precision={pr:.2f}')\nprint(f'recall={rc:.2f}')\nprint(f'f1={f1:.2f}')\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "1,1,0,0\n1,0,1,0",
+        "output": "precision=0.50\nrecall=0.50\nf1=0.50"
+      },
+      {
+        "input": "0,0\n0,0",
+        "output": "precision=0.00\nrecall=0.00\nf1=0.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "1,1\n1,1",
+        "output": "precision=1.00\nrecall=1.00\nf1=1.00"
+      },
+      {
+        "input": "1,0\n0,1",
+        "output": "precision=0.00\nrecall=0.00\nf1=0.00"
+      },
+      {
+        "input": "1,1,1,0\n1,1,0,0",
+        "output": "precision=1.00\nrecall=0.67\nf1=0.80"
+      },
+      {
+        "input": "0,0,1\n1,1,1",
+        "output": "precision=0.33\nrecall=1.00\nf1=0.50"
+      },
+      {
+        "input": "1,0,1,0\n1,0,1,0",
+        "output": "precision=1.00\nrecall=1.00\nf1=1.00"
+      },
+      {
+        "input": "0,1,0\n0,0,0",
+        "output": "precision=0.00\nrecall=0.00\nf1=0.00"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_cosine_topk",
+    "concept_tags": [
+      "retrieval",
+      "embeddings"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Cosine Similarity Top-K Retriever",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: K. Line 2: query vector (comma floats). Remaining: 'id:v1,v2,...'. Print top K ids sorted by (-cos, id).",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,math\nlines=[l.strip() for l in sys.stdin if l.strip()]\nk=int(lines[0]); q=list(map(float,lines[1].split(',')))\ndef cos(a,b):\n na=math.sqrt(sum(x*x for x in a)); nb=math.sqrt(sum(y*y for y in b))\n return sum(x*y for x,y in zip(a,b))/(na*nb) if na and nb else 0.0\nscores=[]\nfor l in lines[2:]:\n did,vec=l.split(':'); v=list(map(float,vec.split(',')))\n scores.append((cos(q,v),did))\nfor sc,did in sorted(scores, key=lambda x:(-round(x[0],9),x[1]))[:k]: print(did)\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "2\n1,0\nd1:1,0\nd2:0,1\nd3:1,1",
+        "output": "d1\nd3"
+      },
+      {
+        "input": "1\n0,1\na:0,2\nb:1,0",
+        "output": "a"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "1\n1,1\nx:1,1\ny:-1,-1",
+        "output": "x"
+      },
+      {
+        "input": "2\n0,0\na:1,0\nb:0,1",
+        "output": "a\nb"
+      },
+      {
+        "input": "1\n1,2\nd1:2,4\nd2:1,0",
+        "output": "d1"
+      },
+      {
+        "input": "3\n1,0\na:1,0\nb:1,0",
+        "output": "a\nb"
+      },
+      {
+        "input": "2\n1,-1\na:1,1\nb:2,-2\nc:0,1",
+        "output": "b\na"
+      },
+      {
+        "input": "1\n3,4\na:6,8",
+        "output": "a"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_doc_chunker",
+    "concept_tags": [
+      "rag",
+      "chunking"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Overlapping Document Chunker",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: chunk_size overlap. Line 2: whitespace-separated tokens. Print chunks joined by single spaces, one per line.",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nlines=[l.strip() for l in sys.stdin if l.strip()]\ncs,ov=map(int,lines[0].split()); toks=lines[1].split()\nstep=max(1,cs-ov); i=0\nwhile i<len(toks):\n print(' '.join(toks[i:i+cs]))\n if i+cs>=len(toks): break\n i+=step\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "3 1\na b c d e",
+        "output": "a b c\nc d e"
+      },
+      {
+        "input": "2 0\nx y z",
+        "output": "x y\nz"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "4 2\n1 2 3 4 5 6",
+        "output": "1 2 3 4\n3 4 5 6"
+      },
+      {
+        "input": "5 1\na b",
+        "output": "a b"
+      },
+      {
+        "input": "2 1\na b c",
+        "output": "a b\nb c"
+      },
+      {
+        "input": "3 0\na b c d e f",
+        "output": "a b c\nd e f"
+      },
+      {
+        "input": "1 0\na b",
+        "output": "a\nb"
+      },
+      {
+        "input": "3 2\na b c d",
+        "output": "a b c\nb c d"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_minmax_scaler",
+    "concept_tags": [
+      "preprocessing",
+      "scaling"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Min-Max Feature Scaler",
+    "statement": "Python 3 (write from scratch; no starter code). Read space-separated floats. Scale to [0,1] (all 0.00 if constant). Print rounded to 2 decimals, space-separated.",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nv=list(map(float,sys.stdin.read().split()))\nlo,hi=min(v),max(v); d=hi-lo\nprint(' '.join(f'{((x-lo)/d if d else 0.0):.2f}' for x in v))\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "10 20 30",
+        "output": "0.00 0.50 1.00"
+      },
+      {
+        "input": "5 5 5",
+        "output": "0.00 0.00 0.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "0 10",
+        "output": "0.00 1.00"
+      },
+      {
+        "input": "-10 0 10",
+        "output": "0.00 0.50 1.00"
+      },
+      {
+        "input": "1 2 3 4 5",
+        "output": "0.00 0.25 0.50 0.75 1.00"
+      },
+      {
+        "input": "7",
+        "output": "0.00"
+      },
+      {
+        "input": "2 4 6",
+        "output": "0.00 0.50 1.00"
+      },
+      {
+        "input": "100 50 0",
+        "output": "1.00 0.50 0.00"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_softmax",
+    "concept_tags": [
+      "deep_learning",
+      "numerical"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Softmax Probability Distribution",
+    "statement": "Python 3 (write from scratch; no starter code). Read space-separated logits. Apply numerically stable softmax (subtract max) and print probabilities to 4 decimals.",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,math\nz=list(map(float,sys.stdin.read().split()))\nm=max(z); e=[math.exp(x-m) for x in z]; s=sum(e)\nprint(' '.join(f'{x/s:.4f}' for x in e))\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "0 0",
+        "output": "0.5000 0.5000"
+      },
+      {
+        "input": "1 2 3",
+        "output": "0.0900 0.2447 0.6652"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "1000 1000",
+        "output": "0.5000 0.5000"
+      },
+      {
+        "input": "0",
+        "output": "1.0000"
+      },
+      {
+        "input": "-1 0 1",
+        "output": "0.0900 0.2447 0.6652"
+      },
+      {
+        "input": "5 0",
+        "output": "0.9933 0.0067"
+      },
+      {
+        "input": "2 2 2",
+        "output": "0.3333 0.3333 0.3333"
+      },
+      {
+        "input": "10 11",
+        "output": "0.2689 0.7311"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_knn_vote",
+    "concept_tags": [
+      "knn",
+      "classification"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "K-Nearest Neighbors Majority Vote",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: K. Line 2: query x,y. Remaining: 'x,y,label'. Print majority label among K nearest Euclidean points (tie-break: smaller label).",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,math\nfrom collections import Counter\nlines=[l.strip() for l in sys.stdin if l.strip()]\nk=int(lines[0]); qx,qy=map(float,lines[1].split(','))\npts=[]\nfor l in lines[2:]:\n x,y,lb=l.split(','); pts.append((math.hypot(float(x)-qx,float(y)-qy),lb))\npts.sort(key=lambda t:(t[0],t[1]))\nc=Counter(lb for _,lb in pts[:k])\nprint(sorted(c.items(), key=lambda x:(-x[1],x[0]))[0][0])\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "3\n0,0\n1,0,A\n0,1,A\n5,5,B",
+        "output": "A"
+      },
+      {
+        "input": "1\n10,10\n0,0,A\n9,9,B",
+        "output": "B"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "2\n0,0\n1,0,B\n1,0,A",
+        "output": "A"
+      },
+      {
+        "input": "3\n2,2\n2,2,X\n2,3,Y\n2,1,Y",
+        "output": "Y"
+      },
+      {
+        "input": "1\n0,0\n1,1,Z",
+        "output": "Z"
+      },
+      {
+        "input": "3\n5,5\n4,5,C\n5,4,C\n0,0,D",
+        "output": "C"
+      },
+      {
+        "input": "2\n0,0\n1,0,pos\n2,0,pos",
+        "output": "pos"
+      },
+      {
+        "input": "3\n1,1\n0,0,a\n2,2,b\n1,2,a",
+        "output": "a"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_zscore",
+    "concept_tags": [
+      "preprocessing",
+      "statistics"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Z-Score Standardization Pipeline",
+    "statement": "Python 3 (write from scratch; no starter code). Read space-separated floats. Standardize with population std (0.00 if std==0). Print rounded to 2 decimals.",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,math\nv=list(map(float,sys.stdin.read().split()))\nmu=sum(v)/len(v); std=math.sqrt(sum((x-mu)**2 for x in v)/len(v))\nprint(' '.join(f'{((x-mu)/std if std else 0.0):.2f}' for x in v))\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "1 2 3",
+        "output": "-1.22 0.00 1.22"
+      },
+      {
+        "input": "4 4 4",
+        "output": "0.00 0.00 0.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "0 10",
+        "output": "-1.00 1.00"
+      },
+      {
+        "input": "-5 5",
+        "output": "-1.00 1.00"
+      },
+      {
+        "input": "10 20 30 40",
+        "output": "-1.34 -0.45 0.45 1.34"
+      },
+      {
+        "input": "7",
+        "output": "0.00"
+      },
+      {
+        "input": "2 2 4 4",
+        "output": "-1.00 -1.00 1.00 1.00"
+      },
+      {
+        "input": "1 3 5 7",
+        "output": "-1.34 -0.45 0.45 1.34"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_roc_auc",
+    "concept_tags": [
+      "metrics",
+      "ranking"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "ROC-AUC Exact Pairwise Calculation",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: comma y_true (0/1). Line 2: comma y_score floats. Compute exact pairwise ROC-AUC (ties count 0.5), 4 decimals.",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nlines=[l.strip() for l in sys.stdin if l.strip()]\nyt=list(map(int,lines[0].split(','))); ys=list(map(float,lines[1].split(',')))\npos=[s for y,s in zip(yt,ys) if y==1]; neg=[s for y,s in zip(yt,ys) if y==0]\ntot=len(pos)*len(neg)\nw=sum(1.0 if p>n else (0.5 if p==n else 0.0) for p in pos for n in neg)\nprint(f'{(w/tot if tot else 0.0):.4f}')\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "1,0,1,0\n0.9,0.1,0.8,0.2",
+        "output": "1.0000"
+      },
+      {
+        "input": "1,0\n0.5,0.5",
+        "output": "0.5000"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "1,0\n0.1,0.9",
+        "output": "0.0000"
+      },
+      {
+        "input": "1,1,0\n0.7,0.3,0.5",
+        "output": "0.5000"
+      },
+      {
+        "input": "1,0,0\n0.8,0.8,0.2",
+        "output": "0.7500"
+      },
+      {
+        "input": "0,1,0,1\n0.2,0.4,0.6,0.8",
+        "output": "0.7500"
+      },
+      {
+        "input": "1,1\n0.1,0.9",
+        "output": "0.0000"
+      },
+      {
+        "input": "1,0,1\n0.9,0.5,0.6",
+        "output": "1.0000"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_confusion_matrix",
+    "concept_tags": [
+      "metrics",
+      "classification"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Confusion Matrix Counts",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: comma y_true (0/1). Line 2: comma y_pred (0/1). Print 'TP=a FP=b FN=c TN=d'.",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\na,b=[list(map(int,l.split(','))) for l in sys.stdin if l.strip()]\ntp=sum(1 for x,y in zip(a,b) if x==1 and y==1)\nfp=sum(1 for x,y in zip(a,b) if x==0 and y==1)\nfn=sum(1 for x,y in zip(a,b) if x==1 and y==0)\ntn=sum(1 for x,y in zip(a,b) if x==0 and y==0)\nprint(f'TP={tp} FP={fp} FN={fn} TN={tn}')\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "1,0,1,0\n1,1,0,0",
+        "output": "TP=1 FP=1 FN=1 TN=1"
+      },
+      {
+        "input": "1,1\n1,1",
+        "output": "TP=2 FP=0 FN=0 TN=0"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "0,0\n0,0",
+        "output": "TP=0 FP=0 FN=0 TN=2"
+      },
+      {
+        "input": "1,0\n0,1",
+        "output": "TP=0 FP=1 FN=1 TN=0"
+      },
+      {
+        "input": "1,1,0,0\n0,0,1,1",
+        "output": "TP=0 FP=2 FN=2 TN=0"
+      },
+      {
+        "input": "1,0,1\n1,0,1",
+        "output": "TP=2 FP=0 FN=0 TN=1"
+      },
+      {
+        "input": "0,1,0,1\n0,1,1,1",
+        "output": "TP=2 FP=1 FN=0 TN=1"
+      },
+      {
+        "input": "1\n0",
+        "output": "TP=0 FP=0 FN=1 TN=0"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_tf_vector",
+    "concept_tags": [
+      "nlp",
+      "tfidf"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "TF Term Frequency Vectorizer",
+    "statement": "Python 3 (write from scratch; no starter code). Read text lines. Print sorted 'token:count' over lowercased alphanumeric tokens.",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,re\nfrom collections import Counter\ntoks=re.findall(r'[a-z0-9]+', sys.stdin.read().lower())\nc=Counter(toks)\nfor k in sorted(c): print(f'{k}:{c[k]}')\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "Hello world, hello!",
+        "output": "hello:2\nworld:1"
+      },
+      {
+        "input": "AI & ML 101",
+        "output": "101:1\nai:1\nml:1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "a b a c",
+        "output": "a:2\nb:1\nc:1"
+      },
+      {
+        "input": "One two one",
+        "output": "one:2\ntwo:1"
+      },
+      {
+        "input": "Test!",
+        "output": "test:1"
+      },
+      {
+        "input": "x_y x y",
+        "output": "x:2\ny:2"
+      },
+      {
+        "input": "foo BAR bar",
+        "output": "bar:2\nfoo:1"
+      },
+      {
+        "input": "data",
+        "output": "data:1"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_ema",
+    "concept_tags": [
+      "time_series",
+      "optimization"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Exponential Moving Average",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: alpha. Line 2: comma floats. Output EMA values rounded to 2 decimals, comma-separated (ema[0]=x[0]).",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nlines=[l.strip() for l in sys.stdin if l.strip()]\na=float(lines[0]); xs=list(map(float,lines[1].split(',')))\nema=xs[0]; out=[f'{ema:.2f}']\nfor x in xs[1:]: ema=a*x+(1-a)*ema; out.append(f'{ema:.2f}')\nprint(','.join(out))\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "0.5\n10,20,30",
+        "output": "10.00,15.00,22.50"
+      },
+      {
+        "input": "1.0\n5,10,15",
+        "output": "5.00,10.00,15.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "0.0\n5,10,15",
+        "output": "5.00,5.00,5.00"
+      },
+      {
+        "input": "0.2\n10,10,10",
+        "output": "10.00,10.00,10.00"
+      },
+      {
+        "input": "0.5\n100",
+        "output": "100.00"
+      },
+      {
+        "input": "0.3\n0,10,20,30",
+        "output": "0.00,3.00,8.10,14.67"
+      },
+      {
+        "input": "0.8\n1,2,3",
+        "output": "1.00,1.80,2.76"
+      },
+      {
+        "input": "0.5\n4,8,12,16",
+        "output": "4.00,6.00,9.00,12.50"
+      }
+    ]
+  },
+  {
+    "track": "ai_data_science",
+    "category": "ml_ai",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "ai_onehot_encode",
+    "concept_tags": [
+      "preprocessing",
+      "encoding"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "One-Hot Encoder With Fixed Vocabulary",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: comma vocabulary. Remaining lines: category token. Print comma-separated 0/1 row (all 0 for unknown).",
+    "input_format": "Deterministic stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nlines=[l.strip() for l in sys.stdin if l.strip()]\nvocab=lines[0].split(',')\nfor tok in lines[1:]:\n print(','.join('1' if v==tok else '0' for v in vocab))\n",
+    "approach_notes": "Implement cleanly from scratch without external network or randomness.",
+    "sample_cases": [
+      {
+        "input": "cat,dog,bird\ndog\nfish",
+        "output": "0,1,0\n0,0,0"
+      },
+      {
+        "input": "a,b\na\nb",
+        "output": "1,0\n0,1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "x,y,z\nz",
+        "output": "0,0,1"
+      },
+      {
+        "input": "r,g,b\nblue",
+        "output": "0,0,0"
+      },
+      {
+        "input": "a\na\na",
+        "output": "1\n1"
+      },
+      {
+        "input": "1,2,3\n2\n3\n1",
+        "output": "0,1,0\n0,0,1\n1,0,0"
+      },
+      {
+        "input": "p,q\nunknown",
+        "output": "0,0"
+      },
+      {
+        "input": "k,m\nk\nk\nm",
+        "output": "1,0\n1,0\n0,1"
+      }
+    ]
+  }
+]

@@ -1,0 +1,236 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import avatar, chip, empty_state, icon %}
+
+{% block content %}
+<div class="admin-header-row" style="margin-bottom: var(--space-4);">
+  <div>
+    <h2 class="card-title" style="margin: 0;">Candidate Directory</h2>
+    <p class="field-hint" style="margin: var(--space-1) 0 0;">Filter, review, bulk-update, and export candidate assessments.</p>
+  </div>
+  <a class="btn btn-secondary" href="/admin/export.csv?{{ export_query }}">
+    {{ icon("download", 16) }} Export CSV
+  </a>
+</div>
+
+{% if synthetic_count > 0 and not filters.show_synthetic_bool %}
+<div class="ui-card" id="candidates-synthetic-notice" style="margin-bottom: var(--space-4); padding: var(--space-3) var(--space-4);">
+  <span class="field-hint">{{ synthetic_count }} synthetic test candidate(s) hidden by default.</span>
+  <a class="btn btn-ghost" href="/admin/candidates?show_synthetic=1">Show synthetic</a>
+</div>
+{% endif %}
+
+<nav class="quick-chips" id="candidates-quick-chips" aria-label="Quick candidate filters">
+  {% set active_chip = filters.quick_chip or "all" %}
+  <a class="quick-chip {{ 'is-active' if active_chip == 'all' else '' }}" href="/admin/candidates?quick_chip=all">
+    All <span class="quick-chip-count">{{ chip_counts.all }}</span>
+  </a>
+  <a class="quick-chip {{ 'is-active' if active_chip == 'completed' else '' }}" href="/admin/candidates?quick_chip=completed">
+    Completed <span class="quick-chip-count">{{ chip_counts.completed }}</span>
+  </a>
+  <a class="quick-chip {{ 'is-active' if active_chip == 'needs_review' else '' }}" href="/admin/candidates?quick_chip=needs_review">
+    Needs HR Review <span class="quick-chip-count">{{ chip_counts.needs_review }}</span>
+  </a>
+  <a class="quick-chip {{ 'is-active' if active_chip == 'shortlisted' else '' }}" href="/admin/candidates?quick_chip=shortlisted">
+    Shortlisted <span class="quick-chip-count">{{ chip_counts.shortlisted }}</span>
+  </a>
+  <a class="quick-chip {{ 'is-active' if active_chip == 'on_hold' else '' }}" href="/admin/candidates?quick_chip=on_hold">
+    On Hold <span class="quick-chip-count">{{ chip_counts.on_hold }}</span>
+  </a>
+  <a class="quick-chip {{ 'is-active' if active_chip == 'rejected' else '' }}" href="/admin/candidates?quick_chip=rejected">
+    Rejected <span class="quick-chip-count">{{ chip_counts.rejected }}</span>
+  </a>
+</nav>
+
+<section class="ui-card" id="candidates-filter-card" aria-label="Candidate filters" style="margin-bottom: var(--space-4);">
+  <form method="get" action="/admin/candidates" id="candidates-filter-form" class="filter-panel" style="margin: 0;">
+    {% if filters.quick_chip %}
+    <input type="hidden" name="quick_chip" value="{{ filters.quick_chip }}">
+    {% endif %}
+    <div class="filter-row-main">
+      <div>
+        <label class="field-label" for="cand-filter-q">Search</label>
+        <input id="cand-filter-q" class="input-field" type="text" name="q" value="{{ filters.q }}" placeholder="Name, email, phone, college">
+      </div>
+      <div>
+        <label class="field-label" for="cand-filter-track">Track</label>
+        <select id="cand-filter-track" class="select-field" name="track">
+          <option value="">All Tracks</option>
+          {% for tr in track_options %}
+          <option value="{{ tr.key }}" {{ 'selected' if filters.track == tr.key else '' }}>{{ tr.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="cand-filter-admin-status">Decision</label>
+        <select id="cand-filter-admin-status" class="select-field" name="admin_status">
+          <option value="">All Decisions</option>
+          <option value="PENDING" {{ 'selected' if filters.admin_status == 'PENDING' else '' }}>Pending Review</option>
+          <option value="SHORTLISTED" {{ 'selected' if filters.admin_status == 'SHORTLISTED' else '' }}>Shortlisted</option>
+          <option value="ON_HOLD" {{ 'selected' if filters.admin_status == 'ON_HOLD' else '' }}>On Hold</option>
+          <option value="REJECTED" {{ 'selected' if filters.admin_status == 'REJECTED' else '' }}>Rejected</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="cand-filter-integrity">Integrity Level</label>
+        <select id="cand-filter-integrity" class="select-field" name="integrity_level">
+          <option value="">All Levels</option>
+          <option value="Low" {{ 'selected' if filters.integrity_level == 'Low' else '' }}>Low</option>
+          <option value="Moderate" {{ 'selected' if filters.integrity_level == 'Moderate' else '' }}>Moderate</option>
+          <option value="High Review Needed" {{ 'selected' if filters.integrity_level == 'High Review Needed' else '' }}>High Review Needed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-row-sub">
+      <div>
+        <label class="field-label" for="cand-filter-min-score">Min Weighted %</label>
+        <input id="cand-filter-min-score" class="input-field" type="number" step="0.1" min="0" max="100" name="min_score" value="{{ filters.min_score }}" placeholder="0">
+      </div>
+      <div>
+        <label class="field-label" for="cand-filter-max-score">Max Weighted %</label>
+        <input id="cand-filter-max-score" class="input-field" type="number" step="0.1" min="0" max="100" name="max_score" value="{{ filters.max_score }}" placeholder="100">
+      </div>
+      <div>
+        <label class="field-label" for="cand-filter-date-from">From Date</label>
+        <input id="cand-filter-date-from" class="input-field" type="date" name="date_from" value="{{ filters.date_from }}">
+      </div>
+      <div>
+        <label class="field-label" for="cand-filter-date-to">To Date</label>
+        <input id="cand-filter-date-to" class="input-field" type="date" name="date_to" value="{{ filters.date_to }}">
+      </div>
+    </div>
+
+    <div class="admin-header-row">
+      <div style="display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap;">
+        <label style="display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm);">
+          <input type="checkbox" id="cand-filter-needs-review" name="needs_review" value="1" {{ 'checked' if filters.needs_review_bool else '' }}>
+          Needs HR review only
+        </label>
+        <label class="field-label" for="cand-filter-sort-by" style="margin: 0;">Sort</label>
+        <select id="cand-filter-sort-by" class="select-field" name="sort_by" style="width: auto;">
+          <option value="created_at" {{ 'selected' if filters.sort_by == 'created_at' else '' }}>Registered Date</option>
+          <option value="completed_at" {{ 'selected' if filters.sort_by == 'completed_at' else '' }}>Completed Date</option>
+          <option value="overall_score" {{ 'selected' if filters.sort_by == 'overall_score' else '' }}>Weighted Score</option>
+          <option value="full_name" {{ 'selected' if filters.sort_by == 'full_name' else '' }}>Candidate Name</option>
+          <option value="integrity_score" {{ 'selected' if filters.sort_by == 'integrity_score' else '' }}>Integrity Score</option>
+        </select>
+        <select id="cand-filter-sort-dir" class="select-field" name="sort_dir" style="width: auto;" aria-label="Sort direction">
+          <option value="desc" {{ 'selected' if filters.sort_dir == 'desc' else '' }}>Descending</option>
+          <option value="asc" {{ 'selected' if filters.sort_dir == 'asc' else '' }}>Ascending</option>
+        </select>
+      </div>
+      <div style="display: flex; gap: var(--space-2);">
+        <button type="submit" class="btn btn-primary" id="cand-filter-apply">Apply Filters</button>
+        <a href="/admin/candidates" class="btn btn-secondary" id="cand-filter-reset">Reset</a>
+      </div>
+    </div>
+  </form>
+</section>
+
+<div class="bulk-bar" id="candidates-bulk-bar" hidden role="region" aria-label="Bulk candidate actions">
+  <span id="candidates-bulk-count" style="font-weight: 600;">0 selected</span>
+  <div class="bulk-actions">
+    <button type="button" class="btn btn-secondary" data-bulk-action="shortlist">Shortlist</button>
+    <button type="button" class="btn btn-secondary" data-bulk-action="hold">Hold</button>
+    <button type="button" class="btn btn-secondary" data-bulk-action="reject">Reject</button>
+    <button type="button" class="btn btn-primary" data-bulk-action="export_csv">Export Selected CSV</button>
+  </div>
+</div>
+
+<section class="ui-card" id="candidates-table-card" aria-label="Candidates table">
+  {% if rows %}
+  <div class="table-wrap">
+    <table class="data-table" id="candidates-table">
+      <thead>
+        <tr>
+          <th class="col-sticky"><input type="checkbox" id="candidates-select-all" aria-label="Select all candidates on this page"></th>
+          <th>Candidate</th>
+          <th>Track</th>
+          <th>Weighted Score</th>
+          <th>Sections</th>
+          <th>Integrity</th>
+          <th>Status</th>
+          <th>Completed On</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        {% set vm = row.vm %}
+        <tr class="clickable-row" data-href="/admin/candidates/{{ vm.id }}">
+          <td class="col-sticky">
+            <input type="checkbox" class="cand-row-check" value="{{ vm.id }}" aria-label="Select {{ vm.full_name }}">
+          </td>
+          <td>
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              {{ avatar(vm.full_name, loop.index0) }}
+              <div>
+                <a href="/admin/candidates/{{ vm.id }}" style="font-weight: 600; color: var(--color-ink); text-decoration: none;">{{ vm.full_name }}</a>
+                <div class="field-hint">{{ vm.email }}</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ chip(vm.track_label, "info") }}</td>
+          <td>
+            <div class="score-cell">
+              <strong class="mono">{{ vm.weighted_total }}%</strong>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill is-primary" style="width: {{ [vm.weighted_total, 100] | min }}%;"></div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="section-dots" aria-label="Section scores">
+              {% for dot in vm.section_dots %}
+              <span class="section-dot is-{{ dot.tone }}" title="{{ dot.label }}: {{ dot.pct }}%">{{ dot.short }}</span>
+              {% endfor %}
+            </div>
+          </td>
+          <td>{{ chip(vm.integrity_level, vm.integrity_tone) }}</td>
+          <td>{{ chip(vm.admin_status_label, vm.admin_status_tone) }}</td>
+          <td>{{ vm.completed_at_display }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination-bar" id="candidates-pagination">
+    <span class="field-hint">Showing {{ rows | length }} of {{ total_count }} candidate(s) (Page {{ page }} of {{ total_pages }})</span>
+    <div style="display: flex; gap: var(--space-2);">
+      {% if page > 1 %}
+      <a class="btn btn-secondary" href="/admin/candidates?{{ export_query }}&page={{ page - 1 }}">Previous</a>
+      {% endif %}
+      {% if page < total_pages %}
+      <a class="btn btn-secondary" href="/admin/candidates?{{ export_query }}&page={{ page + 1 }}">Next</a>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  {{ empty_state("No candidates match these filters", "Try clearing or relaxing one or more filters to view candidates.", "Reset Filters", "/admin/candidates") }}
+  {% endif %}
+</section>
+
+<div class="modal-backdrop" id="candidates-bulk-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bulk-modal-title">
+  <div class="modal-dialog">
+    <h2 id="bulk-modal-title" class="card-title" style="margin-bottom: var(--space-2);">Confirm Bulk Action</h2>
+    <p id="bulk-modal-desc" class="field-hint" style="margin-bottom: var(--space-4);"></p>
+    <form method="post" action="/admin/candidates/bulk" id="candidates-bulk-form">
+      <input type="hidden" name="action" id="bulk-form-action" value="">
+      <input type="hidden" name="return_query" value="{{ export_query }}&page={{ page }}">
+      <div id="bulk-form-ids"></div>
+      <div id="bulk-reason-wrap" style="margin-bottom: var(--space-4);">
+        <label class="field-label" for="bulk-form-reason">Audit Reason (optional)</label>
+        <input id="bulk-form-reason" class="input-field" type="text" name="reason" placeholder="Reason for audit log">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: var(--space-2);">
+        <button type="button" class="btn btn-secondary" id="bulk-modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="bulk-modal-confirm">Confirm</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/admin/candidates.js"></script>
+{% endblock %}

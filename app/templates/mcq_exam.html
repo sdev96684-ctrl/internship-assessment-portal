@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section_label|default('Multiple Choice Assessment') }} | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<div class="exam-fixed-header" id="mcq-exam-root"
+     data-api-prefix="{{ api_prefix|default('/api/mcq') }}"
+     data-section-key="{{ section_key|default('technical_mcq') }}"
+     data-hide-on-blur="{{ 'true' if settings.hide_content_on_blur else 'false' }}"
+     data-warning-cooldown-ms="{{ settings.copy_warning_cooldown_ms }}"
+     data-repeat-threshold="{{ settings.copy_warning_repeat_threshold }}">
+  <div class="exam-header-inner">
+    <div>
+      <span class="exam-round-label">{{ section_label|default('Round 1: Multiple Choice Assessment') }}</span>
+      <span class="exam-progress-text" id="stage-status-badge" style="margin-right: 10px;"></span>
+      <span class="exam-progress-text" id="exam-progress-text">Loading questions...</span>
+    </div>
+    <div class="exam-timer-box" aria-live="polite">
+      <span class="exam-timer-caption">Time Remaining</span>
+      <span class="exam-timer-value" id="mcq-timer">--:--</span>
+    </div>
+  </div>
+</div>
+
+<div class="exam-layout">
+  <aside class="card exam-navigator" aria-label="Question navigator">
+    <h2 class="nav-title">Questions</h2>
+    <div class="nav-grid" id="question-nav-grid"></div>
+    <div class="nav-legend">
+      <span class="legend-item"><span class="legend-dot is-current"></span> Current</span>
+      <span class="legend-item"><span class="legend-dot is-answered"></span> Answered</span>
+      <span class="legend-item"><span class="legend-dot"></span> Unanswered</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="open-review-btn" style="width: 100%; margin-top: 16px;">
+      Review and Submit
+    </button>
+  </aside>
+
+  <section class="card exam-question-card no-copy-zone" id="question-area">
+    <div id="stage-overview-view" class="hidden">
+      <div class="question-meta">
+        <span class="question-badge" id="stage-overview-badge">Stage Overview</span>
+        <button type="button" class="btn btn-primary" id="start-stage-btn" style="height: 32px; font-size: 13px;">Open Question 1</button>
+      </div>
+      <p class="card-subtitle" id="stage-overview-subtitle" style="margin-bottom: 12px;">
+        Review all questions in this stage below. Click any question to answer or mark it for review before locking this stage.
+      </p>
+      <div id="stage-overview-list" style="display: grid; gap: 10px;"></div>
+    </div>
+
+    <div id="all-questions-view" class="hidden">
+      <div class="question-meta">
+        <span class="question-badge" id="all-questions-badge">All Questions</span>
+        <span class="save-status" id="all-save-status"></span>
+      </div>
+      <p class="card-subtitle" style="margin-bottom: 14px;">
+        All questions are shown below. Answer in any order, mark any question for review, and click Review and Submit when ready.
+      </p>
+      <div id="all-questions-list" style="display: grid; gap: 18px;"></div>
+      <div class="form-actions" style="margin-top: 20px;">
+        <button type="button" class="btn btn-primary" id="all-review-submit-btn">Review and Submit</button>
+      </div>
+    </div>
+
+    <div id="question-view">
+      <div class="question-meta">
+        <span id="q-number-badge" class="question-badge">Question 1</span>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" class="btn btn-secondary hidden" id="open-overview-btn" style="height: 28px; font-size: 12px;">Stage Overview</button>
+          <button type="button" class="btn btn-secondary hidden" id="mark-review-btn" style="height: 28px; font-size: 12px;">Mark for Review</button>
+          <span id="save-status-indicator" class="save-status"></span>
+        </div>
+      </div>
+      <h2 class="question-stem" id="question-stem">Loading...</h2>
+      <div class="options-list" id="options-list" role="radiogroup" aria-labelledby="question-stem"></div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="prev-btn">Previous</button>
+        <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+      </div>
+    </div>
+
+    <div id="review-view" class="hidden">
+      <h2 class="card-title">Review Before Final Submission</h2>
+      <p class="card-subtitle" id="review-summary-text"></p>
+      <div class="review-list" id="review-list"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="back-to-exam-btn">Back to Questions</button>
+        <button type="button" class="btn btn-primary" id="confirm-submit-btn">{{ section_submit_label|default('Submit Section') }}</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <h3 id="modal-title" class="card-title">Confirm Round 1 Submission</h3>
+    <p class="card-subtitle" id="modal-body-text">
+      Once submitted, you cannot return to or modify your MCQ answers.
+    </p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+      <button type="button" class="btn btn-primary" id="modal-confirm-btn">Confirm Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>window.PORTAL_CONFIG = {{ (portal_config or {}) | tojson }};</script>
+<script src="/static/js/proctoring.js"></script>
+<script src="/static/js/mcq_exam.js?v=20261225b"></script>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import chip %}
+
+{% block content %}
+<div class="dashboard-grid" style="margin-bottom: var(--space-5);">
+  <section class="ui-card" id="help-scoring-card">
+    <h2 class="card-title">Weighted Scoring Formula (Live Settings)</h2>
+    <p class="field-hint" style="margin-bottom: var(--space-3);">
+      Candidate weighted total is computed server-side using the active section weights from Settings and rounded half-up to 1 decimal place.
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Section</th><th>Weight</th><th>Included in Total</th></tr></thead>
+        <tbody>
+          {% for sec in sections_info %}
+          <tr>
+            <td><strong>{{ sec.label }}</strong></td>
+            <td class="mono">{{ sec.weight }}%</td>
+            <td>{{ chip("Yes" if sec.in_weighted_total else "No", "success" if sec.in_weighted_total else "neutral") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="field-hint mono" style="margin-top: var(--space-3);">{{ formula_text }}</p>
+  </section>
+
+  <section class="ui-card" id="help-integrity-card">
+    <h2 class="card-title">Integrity Thresholds &amp; Shortcuts</h2>
+    <div style="display: grid; gap: var(--space-2); margin-bottom: var(--space-4);">
+      <div style="display: flex; justify-content: space-between;"><span>{{ chip("Low", "success") }}</span><span class="mono">Score &le; {{ integrity_low_max }}</span></div>
+      <div style="display: flex; justify-content: space-between;"><span>{{ chip("Moderate", "warning") }}</span><span class="mono">{{ integrity_low_max }} &lt; Score &le; {{ integrity_moderate_max }}</span></div>
+      <div style="display: flex; justify-content: space-between;"><span>{{ chip("High Review Needed", "danger") }}</span><span class="mono">Score &gt; {{ integrity_moderate_max }}</span></div>
+    </div>
+    <h3 class="card-title" style="font-size: var(--text-md);">Keyboard Shortcuts</h3>
+    <ul style="margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); font-size: var(--text-sm);">
+      <li><strong>Enter</strong> in Global Search: open top matching candidate</li>
+      <li><strong>Escape</strong>: close open dropdowns, search results, or modals</li>
+      <li><strong>Tab / Shift+Tab</strong>: navigate sidebar, tabs, and modal controls</li>
+    </ul>
+  </section>
+</div>
+
+<section class="ui-card" id="help-glossary-card" style="margin-bottom: var(--space-5);">
+  <h2 class="card-title">Status &amp; Label Glossary</h2>
+  <div class="detail-two-col">
+    <div>
+      <h3 style="font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-2);">HR Decision Statuses</h3>
+      <ul style="margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); font-size: var(--text-sm);">
+        {% for _, lbl in admin_status_labels.items() %}
+        <li>{{ lbl }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-2);">Assessment Lifecycle</h3>
+      <ul style="margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); font-size: var(--text-sm);">
+        {% for _, lbl in exam_status_labels.items() %}
+        <li>{{ lbl }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ui-card" id="help-docs-card">
+  <h2 class="card-title">Documentation &amp; Operations</h2>
+  <ul style="margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-2); font-size: var(--text-sm);">
+    <li><strong>Admin UI Guide:</strong> <code>docs/ADMIN_UI.md</code> (tokens, navigation registry, charts, adding pages)</li>
+    <li><strong>Platform Architecture:</strong> <code>docs/PLATFORM_GUIDE.md</code> (tracks, sections, settings precedence)</li>
+    <li><strong>Demo &amp; Operations Checklist:</strong> <code>docs/DEMO_READY.md</code></li>
+  </ul>
+</section>
+{% endblock %}

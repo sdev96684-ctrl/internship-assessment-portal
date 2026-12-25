@@ -1,0 +1,1769 @@
+[
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "What is the primary purpose of CRM platforms like Salesforce?",
+    "options": [
+      "Managing customer data, sales, and service in one cloud platform",
+      "Compiling native C++ desktop binaries",
+      "Replacing relational database storage engines",
+      "Hosting local Git repositories"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F01: CRM manages customer data, sales, and service in one cloud platform.",
+    "source_fact": "F01",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "Why do organizations adopt Salesforce as their CRM?",
+    "options": [
+      "To unify customer records, sales pipelines, and service workflows in the cloud",
+      "To run offline-only spreadsheet macros",
+      "To eliminate role-based access control",
+      "To manage operating system kernel patches"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F01: Salesforce unifies customer data, sales, and service in one cloud platform.",
+    "source_fact": "F01",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "In Salesforce data terminology, what do an object, a field, and a record correspond to in a relational database?",
+    "options": [
+      "Table, column, and row",
+      "Row, table, and index",
+      "Schema, trigger, and view",
+      "Database, primary key, and query"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F02: Object = table, field = column, record = row.",
+    "source_fact": "F02",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "If Account is analogous to a database table, what represents a single Account entry such as 'Acme Corp'?",
+    "options": [
+      "A record (row)",
+      "A field (column)",
+      "A permission set",
+      "A sandbox"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F02: A record corresponds to a row in a table.",
+    "source_fact": "F02",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "How can you distinguish a custom object from a standard object by its API name in Salesforce?",
+    "options": [
+      "Custom object API names end with __c, while standard objects like Account are built in",
+      "Standard objects end with __s, while custom objects have no suffix",
+      "Custom objects start with custom_, while standard objects start with std_",
+      "Both use identical suffixes and cannot be distinguished"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F03: Standard objects are built in (Account, Contact); custom objects are user-created and end in __c.",
+    "source_fact": "F03",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "Which of the following is a built-in standard object rather than a user-created custom object?",
+    "options": [
+      "Contact",
+      "Invoice__c",
+      "Project_Task__c",
+      "Candidate_Score__c"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F03: Contact and Account are built-in standard objects; custom objects end in __c.",
+    "source_fact": "F03",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "How do a Lead, a Contact, and an Opportunity differ in the Salesforce sales lifecycle?",
+    "options": [
+      "A Lead is an unqualified prospect, a Contact is a known person, and an Opportunity is a potential deal",
+      "A Lead is a closed deal, a Contact is a product SKU, and an Opportunity is a support ticket",
+      "A Lead is a system user, a Contact is a role, and an Opportunity is a sandbox",
+      "A Lead and Opportunity are identical, while Contact stores Apex code"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F04: Lead = unqualified prospect, Contact = known person, Opportunity = potential deal.",
+    "source_fact": "F04",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "medium",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 2,
+    "question_text": "A sales rep receives an inbound web inquiry from someone who has not yet been qualified. Which object represents this person initially?",
+    "options": [
+      "Lead",
+      "Opportunity",
+      "Junction Object",
+      "Permission Set"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F04: An unqualified prospect is represented as a Lead.",
+    "source_fact": "F04",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "medium",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 2,
+    "question_text": "What happens when a Lead is converted in Salesforce?",
+    "options": [
+      "It creates or links an Account and Contact, and optionally creates an Opportunity",
+      "It deletes the Lead and moves the data into a Case only",
+      "It exports the record to a sandbox org",
+      "It converts the Lead into a custom __c metadata type"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F05: Converting a Lead creates or links an Account and Contact, and optionally an Opportunity.",
+    "source_fact": "F05",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "medium",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 2,
+    "question_text": "During Lead conversion, which record is optional to create alongside the Account and Contact?",
+    "options": [
+      "Opportunity",
+      "Account",
+      "Contact",
+      "User Profile"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F05: Lead conversion creates or links Account and Contact, and optionally an Opportunity.",
+    "source_fact": "F05",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "What is a Salesforce sandbox used for?",
+    "options": [
+      "A copy of the org used for development and testing",
+      "A production-only billing ledger",
+      "A replacement for field-level security",
+      "A tool that runs SQLite queries locally"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F06: A sandbox is a copy of the org for development and testing.",
+    "source_fact": "F06",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "difficulty": "easy",
+    "primary_skill": "Salesforce Fundamentals",
+    "secondary_skill": "sf_fundamentals",
+    "difficulty_level": 1,
+    "question_text": "Why should new Apex triggers and Flows be built in a sandbox before production?",
+    "options": [
+      "A sandbox provides an isolated copy of the org for safe development and testing",
+      "Production orgs do not support Flow",
+      "Sandboxes bypass all governor limits permanently",
+      "Custom objects cannot be created in production"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F06: A sandbox is an org copy for development and testing.",
+    "source_fact": "F06",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "How does a Master-Detail relationship differ from a Lookup relationship?",
+    "options": [
+      "Master-Detail is tightly linked with cascade delete, inherited sharing, and roll-up summary support",
+      "Lookup enforces cascade delete and inherited sharing by default",
+      "Master-Detail cannot reference a parent record",
+      "Lookup automatically creates roll-up summary fields"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F07: Lookup is loosely linked; Master-Detail is tightly linked with cascade delete, inherited sharing, and roll-ups.",
+    "source_fact": "F07",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "If deleting a parent record must automatically delete its child records and let the child inherit sharing from the parent, which relationship should you choose?",
+    "options": [
+      "Master-Detail relationship",
+      "Lookup relationship",
+      "External ID field",
+      "Formula field"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F07: Master-Detail provides cascade delete and inherited sharing.",
+    "source_fact": "F07",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "How do you model a many-to-many relationship between two objects in Salesforce?",
+    "options": [
+      "Create a junction object with two Master-Detail fields",
+      "Add two roll-up summary fields on one object",
+      "Enable OWD Public Read/Write on both objects",
+      "Use a single Lookup field on the child"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F08: A many-to-many relationship uses a junction object with two Master-Detail fields.",
+    "source_fact": "F08",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "A Course can have many Students and a Student can enroll in many Courses. What object connects them?",
+    "options": [
+      "An Enrollment junction object with Master-Detail fields to Course and Student",
+      "A formula field on Student",
+      "A validation rule on Course",
+      "A permission set"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F08: A junction object with two Master-Detail fields models many-to-many relationships.",
+    "source_fact": "F08",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "Which aggregate operations can a Roll-Up Summary field compute on a master record?",
+    "options": [
+      "COUNT, SUM, MIN, or MAX of child records",
+      "AVG and MEDIAN only",
+      "JOIN and GROUP BY across unrelated objects",
+      "Full-text SOSL ranking"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F09: Roll-up summary fields compute COUNT, SUM, MIN, or MAX of child records.",
+    "source_fact": "F09",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "Where is a Roll-Up Summary field defined and displayed?",
+    "options": [
+      "On the master object in a Master-Detail relationship",
+      "On the child object in a Lookup relationship",
+      "Inside a Lightning Web Component CSS file",
+      "On a user's Role hierarchy node"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F09: Roll-up summary fields are shown on the master record.",
+    "source_fact": "F09",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "What is an External ID field primarily used for in Salesforce?",
+    "options": [
+      "Matching records during upserts and external system integrations",
+      "Encrypting user passwords at rest",
+      "Replacing Salesforce record Ids in triggers",
+      "Hiding fields from page layouts"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F10: External ID is used for matching records in upserts and integrations.",
+    "source_fact": "F10",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "When syncing Accounts from an ERP system via upsert, which field attribute lets Salesforce match existing records without knowing their Salesforce Id?",
+    "options": [
+      "External ID",
+      "Roll-Up Summary",
+      "Before-Save Flow",
+      "Page Layout"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F10: External IDs match records during upserts and integrations.",
+    "source_fact": "F10",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "easy",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 1,
+    "question_text": "How do a formula field and a validation rule differ?",
+    "options": [
+      "A formula field calculates a read-only value; a validation rule blocks an invalid save",
+      "A formula field blocks saves; a validation rule computes read-only text",
+      "Both execute only after a record is deleted",
+      "Both are types of asynchronous Apex"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F11: A formula calculates a read-only value; a validation rule blocks an invalid save.",
+    "source_fact": "F11",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_data_model",
+    "difficulty_level": 2,
+    "question_text": "You want to display an Account's annual discount tier dynamically without users editing it. Which feature fits best?",
+    "options": [
+      "A formula field",
+      "A validation rule",
+      "An External ID",
+      "A scheduled Apex job"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F11: Formula fields calculate read-only values.",
+    "source_fact": "F11",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "easy",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 1,
+    "question_text": "How do a Profile and a Permission Set differ for a Salesforce user?",
+    "options": [
+      "Each user has one required profile; permission sets add optional extra access",
+      "Each user can have multiple profiles and at most one permission set",
+      "Permission sets restrict access granted by profiles",
+      "Profiles only control record ownership"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F12: Each user has one required profile; permission sets add optional extra access.",
+    "source_fact": "F12",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "If three users share one Profile but only one needs extra edit access to a custom object, how should you grant it?",
+    "options": [
+      "Assign a Permission Set to that single user",
+      "Clone the Profile for every user in the org",
+      "Change Organization-Wide Defaults to Public Read/Write",
+      "Move the field on the page layout"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F12: Profiles are one per user; permission sets grant optional extra access.",
+    "source_fact": "F12",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "What do Organization-Wide Defaults (OWD) define?",
+    "options": [
+      "The baseline access to records a user does not own",
+      "The maximum number of SOQL queries in a transaction",
+      "Which Apex classes run asynchronously",
+      "Which tabs appear in an LWC bundle"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F13: OWD defines the baseline access to records a user does not own.",
+    "source_fact": "F13",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "Which security setting establishes the most restrictive baseline record visibility before sharing rules are evaluated?",
+    "options": [
+      "Organization-Wide Defaults (OWD)",
+      "Page Layouts",
+      "Formula Fields",
+      "External IDs"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F13: OWD sets the baseline access to records a user does not own.",
+    "source_fact": "F13",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "How do a Role and a Profile differ in Salesforce security?",
+    "options": [
+      "A role affects record visibility through the hierarchy; a profile sets object, field, and system permissions",
+      "A role sets field-level security; a profile sets sharing hierarchy",
+      "A role is required for every record save; a profile is optional",
+      "Roles and profiles are interchangeable"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F14: Role affects record visibility via hierarchy; profile sets object, field, and system permissions.",
+    "source_fact": "F14",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "Which configuration controls whether a user can create or delete Lead records at the object level?",
+    "options": [
+      "Profile (or Permission Set)",
+      "Role hierarchy",
+      "OWD Private setting",
+      "Apex Trigger.old"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F14: Object, field, and system permissions come from Profiles (and Permission Sets).",
+    "source_fact": "F14",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "When OWD for an object is Private, which mechanisms can open up record access to other users?",
+    "options": [
+      "Role hierarchy, sharing rules, teams, manual sharing, or Apex sharing",
+      "Page layouts and formula fields only",
+      "Validation rules and External IDs",
+      "LWC @track decorators"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F15: Role hierarchy, sharing rules, teams, manual sharing, or Apex sharing open access when OWD is Private.",
+    "source_fact": "F15",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "A manager needs to view records owned by subordinates when OWD is Private. Which feature grants that automatically?",
+    "options": [
+      "Role hierarchy",
+      "Field-level security",
+      "Validation rule",
+      "Before-save Flow"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F15: Role hierarchy opens record visibility upward when OWD is Private.",
+    "source_fact": "F15",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "What is the secure way to hide a sensitive field from certain users in Salesforce?",
+    "options": [
+      "Use Field-Level Security (FLS), not just removing it from the page layout",
+      "Remove the field from the page layout only",
+      "Use a formula field to blank the label",
+      "Rename the field with __c"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F16: Hide fields via Field-Level Security (FLS), not just the page layout.",
+    "source_fact": "F16",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "Why is removing a field from a page layout alone insufficient to hide sensitive data?",
+    "options": [
+      "Users can still access the field via reports, APIs, or list views unless Field-Level Security restricts it",
+      "Page layouts only apply to sandboxes",
+      "Page layouts grant Modify All Data",
+      "FLS only works for custom objects"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F16: FLS enforces field access across the platform, unlike page layouts.",
+    "source_fact": "F16",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "easy",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 1,
+    "question_text": "Which set lists the five main types of Salesforce Flow?",
+    "options": [
+      "Screen, record-triggered, scheduled, platform event-triggered, and autolaunched",
+      "Before-trigger, after-trigger, future, batch, and queueable",
+      "Profile, role, OWD, sharing rule, and FLS",
+      "Lookup, master-detail, junction, formula, and roll-up"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F17: Screen, record-triggered, scheduled, platform event-triggered, and autolaunched.",
+    "source_fact": "F17",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "medium",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 2,
+    "question_text": "Which Flow type is designed to guide a user through interactive screens and inputs?",
+    "options": [
+      "Screen Flow",
+      "Scheduled Flow",
+      "Platform Event-Triggered Flow",
+      "Batch Apex"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F17: Screen Flow is one of the main Flow types for interactive UI.",
+    "source_fact": "F17",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "medium",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 2,
+    "question_text": "When should you choose a before-save Flow instead of an after-save Flow?",
+    "options": [
+      "For fast field updates to the same record that triggered the Flow",
+      "When creating related child records or sending emails",
+      "When calling external REST endpoints synchronously",
+      "When running weekly scheduled cleanups"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F18: Before-save for fast updates to the same record; after-save for related records and other actions.",
+    "source_fact": "F18",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "medium",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 2,
+    "question_text": "A record-triggered Flow needs to create a follow-up Task on a related Contact after an Opportunity is saved. Which Flow timing is appropriate?",
+    "options": [
+      "After-save Flow",
+      "Before-save Flow",
+      "Validation rule",
+      "Formula field"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F18: After-save Flows handle related records and other actions.",
+    "source_fact": "F18",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "easy",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 1,
+    "question_text": "Which declarative automation tool should you use for new Salesforce automation today?",
+    "options": [
+      "Flow (Workflow Rules and Process Builder are legacy)",
+      "Workflow Rules",
+      "Process Builder",
+      "Visualforce Controllers"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F19: Use Flow for new automation; Workflow Rules and Process Builder are legacy.",
+    "source_fact": "F19",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "easy",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 1,
+    "question_text": "What is the status of Workflow Rules and Process Builder compared to Flow?",
+    "options": [
+      "They are legacy tools and new automation should be built in Flow",
+      "They are newer replacements for Flow",
+      "They run faster than before-save Flows",
+      "They are required for LWC reactivity"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F19: Workflow Rules and Process Builder are legacy; Flow is standard.",
+    "source_fact": "F19",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "medium",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 2,
+    "question_text": "When is Apex preferred over Flow for automation?",
+    "options": [
+      "For complex logic, large data volumes, or advanced error handling",
+      "For simple same-record field defaults",
+      "For hiding a field on a layout",
+      "For creating a standard object"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F20: Choose Apex over Flow for complex logic, large data volumes, or advanced error handling.",
+    "source_fact": "F20",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "difficulty": "medium",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_automation_flow",
+    "difficulty_level": 2,
+    "question_text": "Which requirement strongly favors Apex over a declarative Flow?",
+    "options": [
+      "Complex algorithmic processing with custom exception handling over large data volumes",
+      "Setting a single checkbox on a new Lead",
+      "Making Phone required when Lead Source is Web",
+      "Adding a tab to a Lightning App"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F20: Complex logic, large data volumes, or advanced error handling favor Apex.",
+    "source_fact": "F20",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "easy",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 1,
+    "question_text": "How do a List, a Set, and a Map differ in Apex?",
+    "options": [
+      "List is ordered with duplicates allowed; Set stores unique values; Map stores key-value pairs",
+      "List stores unique values; Set is ordered with duplicates; Map stores only integers",
+      "All three disallow duplicate values",
+      "Map is an ordered array without keys"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F21: List = ordered, duplicates allowed; Set = unique values; Map = key-value pairs.",
+    "source_fact": "F21",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "Which Apex collection should you use to collect unique Account Ids without duplicates?",
+    "options": [
+      "Set<Id>",
+      "List<Id>",
+      "Trigger.old",
+      "Database.SaveResult"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F21: A Set holds unique values.",
+    "source_fact": "F21",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "easy",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 1,
+    "question_text": "How do SOQL and SOSL differ?",
+    "options": [
+      "SOQL queries an object and its related objects; SOSL is a text search across many objects",
+      "SOSL queries one object by Id; SOQL searches text across all objects",
+      "SOQL modifies records in place; SOSL deletes records",
+      "They are identical aliases"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F22: SOQL queries an object and related objects; SOSL is a text search across many objects.",
+    "source_fact": "F22",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 2,
+    "question_text": "You need to search for the keyword 'Acme' across Accounts, Contacts, and Leads at once. Which query language fits?",
+    "options": [
+      "SOSL",
+      "SOQL",
+      "Validation Rule",
+      "Roll-Up Summary"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F22: SOSL is a text search across many objects.",
+    "source_fact": "F22",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "What are the synchronous per-transaction governor limits for SOQL queries and DML statements in Apex?",
+    "options": [
+      "100 synchronous SOQL queries and 150 DML statements",
+      "150 synchronous SOQL queries and 100 DML statements",
+      "500 SOQL queries and 500 DML statements",
+      "Unlimited SOQL queries in before triggers"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F23: 100 synchronous SOQL queries and 150 DML statements.",
+    "source_fact": "F23",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 2,
+    "question_text": "Why do governor limits exist in Salesforce Apex transactions?",
+    "options": [
+      "To enforce per-transaction resource limits such as 100 synchronous SOQL queries and 150 DML statements on a shared multi-tenant platform",
+      "To disable asynchronous Apex",
+      "To prevent unit tests from using assertions",
+      "To limit LWC files to CSS only"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F23: Governor limits are per-transaction limits (e.g., 100 SOQL, 150 DML).",
+    "source_fact": "F23",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "What does bulkification mean in Apex development?",
+    "options": [
+      "Handling many records at once with no SOQL or DML inside loops",
+      "Running one SOQL query per record inside a for-loop",
+      "Disabling triggers during data loads",
+      "Converting all Lists into Strings"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F24: Bulkification means handling many records at once, with no SOQL or DML inside loops.",
+    "source_fact": "F24",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 2,
+    "question_text": "A trigger runs a SOQL query inside a `for (Account a : Trigger.new)` loop. What happens when 200 records are inserted in one batch?",
+    "options": [
+      "It exceeds the 100 synchronous SOQL query governor limit and fails",
+      "Salesforce automatically caches the query so it counts as 1",
+      "Only the first 100 records fail silently",
+      "It switches to SOSL automatically"
+    ],
+    "correct_index": 0,
+    "explanation": "Facts F23 & F24: SOQL inside a loop hits the 100 synchronous SOQL limit on 200 records.",
+    "source_fact": "F24",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "When should you use a before trigger versus an after trigger?",
+    "options": [
+      "Before trigger to change fields on the same record before saving; after trigger to access generated record IDs and update related records",
+      "Before trigger for related records; after trigger to mutate Trigger.new without DML",
+      "Before trigger only runs on delete; after trigger only runs on insert",
+      "Both behave identically and cannot access Ids"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F25: Before trigger changes the same record before saving; after trigger works with record IDs and related records.",
+    "source_fact": "F25",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "You need the newly generated Account Id to create a child Contact automatically. Which trigger timing must you use?",
+    "options": [
+      "After insert trigger",
+      "Before insert trigger",
+      "Before delete trigger",
+      "Formula field"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F25: Use an after trigger when you need the saved record IDs and related records.",
+    "source_fact": "F25",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "How do `Trigger.new` and `Trigger.old` differ in an update trigger?",
+    "options": [
+      "Trigger.new holds the new versions of the records; Trigger.old holds the previous versions",
+      "Trigger.old holds the new versions; Trigger.new holds deleted records",
+      "Both hold identical copies of the database state",
+      "Trigger.old is populated only in after insert"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F26: Trigger.new = new versions; Trigger.old = previous versions.",
+    "source_fact": "F26",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 2,
+    "question_text": "In a before-update trigger, how do you check whether an Account's AnnualRevenue changed compared to its prior value?",
+    "options": [
+      "Compare the record in Trigger.new against its previous version in Trigger.oldMap/Trigger.old",
+      "Run a SOSL search across all org records",
+      "Check Trigger.new against a sandbox copy",
+      "Use @wire in an LWC"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F26: Trigger.old stores previous versions and Trigger.new stores new versions.",
+    "source_fact": "F26",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 2,
+    "question_text": "How do `insert records;` and `Database.insert(records, false);` differ?",
+    "options": [
+      "insert is all-or-nothing; Database.insert(records, false) allows partial success",
+      "Database.insert(records, false) rolls back the entire batch on one error",
+      "insert skips validation rules",
+      "Database.insert cannot be used in triggers"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F27: insert is all-or-nothing; Database.insert(records, false) allows partial success.",
+    "source_fact": "F27",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 2,
+    "question_text": "During a bulk Apex insert of 50 Contacts, 2 fail validation and you want the other 48 to succeed. Which DML call should you use?",
+    "options": [
+      "Database.insert(contacts, false)",
+      "insert contacts",
+      "upsert contacts",
+      "delete contacts"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F27: Database.insert(records, false) allows partial success.",
+    "source_fact": "F27",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "What Apex test coverage is required for a production deployment?",
+    "options": [
+      "At least 75% overall coverage, plus some coverage on every trigger (with meaningful assertions)",
+      "100% coverage on every class and 0% on triggers",
+      "50% overall coverage with no assertions required",
+      "Only LWC Jest tests are checked"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F28: At least 75% overall and some coverage on every trigger; good tests use assertions.",
+    "source_fact": "F28",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "Your org has 82% Apex class coverage, but one active trigger has 0% coverage. Can you deploy to production?",
+    "options": [
+      "No, every trigger must have some test coverage in addition to >= 75% overall",
+      "Yes, because overall coverage exceeds 75%",
+      "Yes, if you disable assertions",
+      "Only if deployed via SOSL"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F28: Production deployment needs >= 75% overall AND some coverage on every trigger.",
+    "source_fact": "F28",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_apex",
+    "difficulty_level": 2,
+    "question_text": "Which four mechanisms make up asynchronous Apex?",
+    "options": [
+      "Future, Queueable, Batch, and Scheduled",
+      "Before-save, After-save, Screen, and Autolaunched",
+      "List, Set, Map, and SObject",
+      "SOQL, SOSL, DML, and Validation"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F29: Future, Queueable, Batch, and Scheduled.",
+    "source_fact": "F29",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_soql_dml",
+    "difficulty_level": 2,
+    "question_text": "Which asynchronous Apex type is designed to process very large record sets in chunks?",
+    "options": [
+      "Batch Apex",
+      "Future method",
+      "Before trigger",
+      "Formula field"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F29: Batch Apex is one of the four asynchronous Apex types (Future, Queueable, Batch, Scheduled).",
+    "source_fact": "F29",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "easy",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 1,
+    "question_text": "Which files make up a Lightning Web Component (LWC) bundle?",
+    "options": [
+      "HTML, JS, and js-meta.xml, with optional CSS",
+      "Apex class, Visualforce page, and XML",
+      "Python, SQL, and JSON",
+      "Aura cmp, controller, and helper"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F30: HTML, JS, and js-meta.xml, with optional CSS.",
+    "source_fact": "F30",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "easy",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 1,
+    "question_text": "Which file in an LWC bundle is optional?",
+    "options": [
+      "CSS file",
+      "HTML template",
+      "JavaScript controller",
+      "js-meta.xml configuration file"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F30: HTML, JS, and js-meta.xml are core; CSS is optional.",
+    "source_fact": "F30",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "In LWC, what is the role of `@api`, `@wire`, and `@track`?",
+    "options": [
+      "@api exposes a public property, @wire connects to reactive data service, @track tracks changes inside objects and arrays (fields are reactive by default)",
+      "@track is required for every primitive string or number property",
+      "@wire makes a property public to parent components",
+      "@api queries SQLite directly"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F31: @api = public property; @wire = reactive data service; @track = deep tracking for objects/arrays (fields are reactive by default).",
+    "source_fact": "F31",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "When do you need `@track` on an LWC property?",
+    "options": [
+      "Only when tracking mutations inside nested properties of an object or elements of an array",
+      "On every boolean and string field",
+      "To expose a property to a parent component",
+      "To call an imperative Apex method"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F31: Fields are reactive by default; @track matters for mutations inside objects and arrays.",
+    "source_fact": "F31",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "How do parent and child Lightning Web Components communicate?",
+    "options": [
+      "Down from parent to child through @api properties; up from child to parent through custom events",
+      "Down through custom events; up through @api properties",
+      "Via Trigger.new and Trigger.old",
+      "Via Database.insert(records, false)"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F32: Down via @api properties, up via custom events.",
+    "source_fact": "F32",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "A child LWC needs to notify its parent component that a user selected a Lead row. What should the child do?",
+    "options": [
+      "Dispatch a CustomEvent",
+      "Mutate the parent's private field directly",
+      "Write to js-meta.xml",
+      "Run a before-save Flow"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F32: Child-to-parent communication uses custom events.",
+    "source_fact": "F32",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "How do wired Apex calls and imperative Apex calls differ in LWC?",
+    "options": [
+      "Wired calls are automatic and reactive; imperative calls are invoked on demand",
+      "Imperative calls run automatically on load; wired calls only run on button click",
+      "Wired calls bypass FLS; imperative calls enforce OWD",
+      "Both can only return void"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F33: Wired is automatic and reactive; imperative is called on demand.",
+    "source_fact": "F33",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "You want an LWC to call an Apex method only when the user clicks a 'Save' button. Which pattern should you use?",
+    "options": [
+      "Imperative Apex call",
+      "Wired Apex property",
+      "Scheduled Apex",
+      "Junction object"
+    ],
+    "correct_index": 0,
+    "explanation": "Fact F33: Imperative Apex calls are invoked on demand (e.g. button click).",
+    "source_fact": "F33",
+    "review_status": "approved"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "Which Apex annotation exposes a class as a custom Salesforce REST endpoint?",
+    "options": [
+      "@RestResource(urlMapping='...')",
+      "@AuraEnabled(cacheable=true)",
+      "@InvocableMethod",
+      "@IsTest"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 7): @RestResource exposes an Apex class as a REST endpoint.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "In an Apex `@RestResource` class, which annotation marks the method handling HTTP POST requests?",
+    "options": [
+      "@HttpPost",
+      "@HttpGet",
+      "@RestPost",
+      "@PostMapping"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 7): @HttpPost handles POST requests in Apex REST.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "When a custom Apex REST endpoint creates a Lead successfully, which HTTP status code best signals resource creation?",
+    "options": [
+      "201 Created (or 200 OK)",
+      "400 Bad Request",
+      "401 Unauthorized",
+      "500 Internal Server Error"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 7): Meaningful success status codes such as 201 Created.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "If an external caller sends invalid JSON or missing required fields to an Apex REST endpoint, what HTTP status code should be returned?",
+    "options": [
+      "400 Bad Request",
+      "200 OK",
+      "201 Created",
+      "302 Found"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 7): 400 Bad Request with a clear error message for invalid payloads.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "How should an external application authenticate before calling a Salesforce Apex REST endpoint?",
+    "options": [
+      "Obtain an OAuth 2.0 access token via a Connected App and pass it as a Bearer token",
+      "Pass the Salesforce admin password in a query string parameter",
+      "Embed the user's Profile name in HTML",
+      "Disable HTTPS on the endpoint"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 7): External callers authenticate via OAuth 2.0 Bearer tokens.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "What is a key difference between First-Generation (1GP) and Second-Generation (2GP) Salesforce packaging?",
+    "options": [
+      "2GP is source-driven (CLI/VCS) with multiple packages per namespace, while 1GP is org-based",
+      "1GP requires LWC while 2GP only supports Visualforce",
+      "2GP skips Apex test coverage checks",
+      "1GP cannot include custom objects"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 8): 2GP is source-driven via Salesforce CLI; 1GP is packaging-org-based.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "What does a Salesforce package install link contain to identify the exact build being installed?",
+    "options": [
+      "A package version Id (starting with 04t)",
+      "A Lead record Id (starting with 00Q)",
+      "A User Session cookie",
+      "An External ID field"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 8): Package install links reference a package version Id (04t...).",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "Which CLI tool is used to deploy metadata and manage 2GP package versions in Salesforce?",
+    "options": [
+      "Salesforce CLI (sf / sfdx)",
+      "pip install",
+      "npm audit",
+      "sqlite3"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 8): Salesforce CLI deploys metadata and builds package versions.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "When packaging a custom Lead management app, what should an Installation Guide include?",
+    "options": [
+      "Package install URL, post-install permission set assignments, and OWD/sharing configuration steps",
+      "Only the developer's local password",
+      "Raw SQLite database dumps",
+      "Production user session tokens"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 8): Include install link and required post-install config steps.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "Why should custom Apex REST endpoints validate input and catch exceptions cleanly?",
+    "options": [
+      "To return meaningful HTTP error responses instead of exposing unhandled stack traces",
+      "To bypass governor limits",
+      "To disable CRUD checks",
+      "To allow duplicate Leads"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Tasks 7 & 9): Proper exception handling returns clear API error responses.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "In a Lightning App for a project, what should be configured for smooth navigation?",
+    "options": [
+      "App Manager navigation items (tabs) and assigned user profiles/permission sets",
+      "Only a CSS file",
+      "A deletion trigger",
+      "A hardcoded sandbox URL"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 1): App setup includes navigation tabs and profile/permission assignments.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "difficulty": "medium",
+    "primary_skill": "Integration and Deployment",
+    "secondary_skill": "sf_integration_deployment",
+    "difficulty_level": 2,
+    "question_text": "Why should reusable helper/service classes be separated from Apex triggers?",
+    "options": [
+      "To keep triggers logic-free, testable, bulk-safe, and maintainable",
+      "Because triggers cannot call Apex classes",
+      "To avoid 75% test coverage",
+      "To turn off sharing rules"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 9): Reusable service/handler classes follow Salesforce best practices.",
+    "source_fact": "external:sf_integration_deployment",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "How do Matching Rules and Duplicate Rules work together to prevent duplicate Leads?",
+    "options": [
+      "A Matching Rule defines how records are compared; a Duplicate Rule defines the action (Block or Alert) when a match is found",
+      "A Duplicate Rule defines field matching; a Matching Rule sends emails",
+      "Matching Rules only run in LWC",
+      "Duplicate Rules replace validation rules for required fields"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 2): Matching Rules compare fields; Duplicate Rules control Block/Alert behavior.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Apex and SOQL",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "During a bulk Data Loader import of 200 Leads, how do Duplicate Rules or a bulk-safe trigger behave?",
+    "options": [
+      "They evaluate the whole batch without per-record SOQL loops and block/flag duplicates",
+      "They only check the first record in the CSV",
+      "They disable OWD for all users",
+      "They convert every Lead automatically"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 2): Bulk import duplicate prevention must handle batches safely.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Automation (Flow)",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "When a Lead is assigned to a Sales Representative, how can Salesforce notify the user declaratively?",
+    "options": [
+      "Use a record-triggered Flow (when OwnerId changes) with a Send Custom Notification or Email action",
+      "Use a formula field on Lead",
+      "Use an External ID",
+      "Use CSS in LWC"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 3): Record-triggered Flow on OwnerId change sends custom notification/email.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "In Apex classes that serve Lead data to a Sales Rep LWC, which sharing keyword should be declared by default?",
+    "options": [
+      "with sharing",
+      "without sharing",
+      "global static",
+      "transient"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 5): 'with sharing' enforces the running user's record-level sharing rules.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "To restrict Sales Representatives to only the Leads assigned to them, how should OWD and UI visibility be configured?",
+    "options": [
+      "Set Lead OWD to Private and gate custom UI/actions with custom permissions or profile/permission set assignments",
+      "Set Lead OWD to Public Read/Write",
+      "Hide the tab using CSS display:none only",
+      "Use without sharing in Apex"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 5): Private OWD + 'with sharing' + permission-gated UI.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "Why is checking only the `.pdf` filename extension insufficient for secure PDF file upload?",
+    "options": [
+      "An attacker can rename an executable or script to .pdf; validating the `%PDF-` magic-byte signature is required",
+      "Salesforce strips all file extensions automatically",
+      "PDF files do not have extensions",
+      "Extension checks exceed 100 SOQL queries"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 6): Validate content signature (magic bytes), not just filename extension.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "Besides checking PDF magic bytes, what Salesforce security checks should an Apex file-upload controller enforce?",
+    "options": [
+      "Object CRUD and Field-Level Security (FLS) plus `with sharing`",
+      "Disable all validation rules",
+      "Use `without sharing` and skip size checks",
+      "Store raw bytes in a formula field"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 6): Enforce CRUD, FLS, and `with sharing`.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "When building an LWC Lead list with search, sorting, and pagination, how should UX during server calls be handled?",
+    "options": [
+      "Show a loading spinner while fetching and display clear success/error toast messages",
+      "Freeze the browser tab with alert()",
+      "Reload the entire Salesforce org on every keystroke",
+      "Suppress all Apex errors silently"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 4): Use loading indicators and proper success/error handling.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_scenarios",
+    "difficulty_level": 2,
+    "question_text": "Why should an LWC Lead search input debounce user typing or paginate results via Apex?",
+    "options": [
+      "To avoid excessive server round-trips and keep Apex queries bounded",
+      "Because LWC cannot accept text inputs",
+      "To bypass OWD Private rules",
+      "Because @wire only supports 1 record"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Tasks 4 & 9): Debounced search and server-side pagination scale cleanly.",
+    "source_fact": "external:sf_scenarios",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "In an LWC `lightning-datatable` displaying Leads, which attributes support client or server sorting?",
+    "options": [
+      "`sorted-by`, `sorted-direction`, and `onsort` handler",
+      "`@track` on CSS",
+      "`js-meta.xml` only",
+      "`Database.insert`"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 4): Datatable sorting uses sorted-by, sorted-direction, and onsort.",
+    "source_fact": "external:sf_lwc",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "How does an LWC display toast notifications for success or error feedback?",
+    "options": [
+      "Dispatch `ShowToastEvent` from `lightning/platformShowToastEvent`",
+      "Call `System.debug()` in JavaScript",
+      "Use `window.alert()`",
+      "Modify `Trigger.old`"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 4): ShowToastEvent provides standard success/error feedback.",
+    "source_fact": "external:sf_lwc",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "difficulty": "medium",
+    "primary_skill": "Lightning Web Components",
+    "secondary_skill": "sf_lwc",
+    "difficulty_level": 2,
+    "question_text": "How can a custom LWC be hidden from profiles or users who should not access it on a Lightning page?",
+    "options": [
+      "Set component visibility filters (e.g., Custom Permission) in Lightning App Builder and enforce permissions in Apex",
+      "Use a bright background color",
+      "Only rename the HTML file",
+      "Put it inside a formula field"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 5): Show custom UI only where appropriate via permissions/visibility + Apex enforcement.",
+    "source_fact": "external:sf_lwc",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "How can Apex enforce object CRUD and FLS when querying or inserting records in user mode?",
+    "options": [
+      "Use `WITH USER_MODE` / `Security.stripInaccessible` / Schema describe checks",
+      "Use `without sharing`",
+      "Ignore `Database.SaveResult` errors",
+      "Use a Screen Flow without inputs"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Tasks 6 & 9): Enforce CRUD/FLS in Apex.",
+    "source_fact": "external:sf_security",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "When a Sales Rep only has access to their own Leads (OWD Private), what happens if they request another rep's Lead Id via a `with sharing` Apex method?",
+    "options": [
+      "The query returns no record (or throws an access error) because sharing is enforced",
+      "The Apex method returns the record anyway",
+      "OWD is overridden by the page layout",
+      "The record is deleted"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 5): `with sharing` respects OWD Private.",
+    "source_fact": "external:sf_security",
+    "review_status": "pending"
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "difficulty": "medium",
+    "primary_skill": "Data Model and Security",
+    "secondary_skill": "sf_security",
+    "difficulty_level": 2,
+    "question_text": "What magic-byte header identifies a valid PDF file during server-side content validation?",
+    "options": [
+      "`%PDF-` at the start of the file",
+      "`PK` at the start of the file",
+      "`.pdf` at the end of the filename",
+      "`<!DOCTYPE html>`"
+    ],
+    "correct_index": 0,
+    "explanation": "External (PDF Task 6): PDF files begin with the `%PDF-` signature.",
+    "source_fact": "external:sf_security",
+    "review_status": "pending"
+  }
+]

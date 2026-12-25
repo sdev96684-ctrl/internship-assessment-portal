@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Round 1 Submitted | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Round 1 Submitted</h1>
+    <p class="card-subtitle">
+      Your multiple-choice responses have been recorded.
+    </p>
+  </div>
+
+  <div class="alert alert-info">
+    Round 2 (Coding Assessment) will connect here in Phase 5.
+  </div>
+
+  <dl class="summary-list">
+    <dt>Candidate</dt>
+    <dd>{{ candidate.full_name }}</dd>
+    <dt>Current Status</dt>
+    <dd>{{ candidate.exam_status }}</dd>
+  </dl>
+</section>
+{% endblock %}

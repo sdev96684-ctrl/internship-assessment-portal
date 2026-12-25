@@ -1,0 +1,734 @@
+[
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_linq_txn_agg",
+    "concept_tags": [
+      "linq",
+      "aggregation"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "LINQ Transaction Summary",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Read CSV lines 'account,amount'. Using LINQ, group by account, sum amounts, and print sorted 'account:total' (2 decimals, InvariantCulture).",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Globalization;\nusing System.Linq;\nusing System.Collections.Generic;\nvar lines = new List<string>();\nstring? l;\nwhile ((l = Console.ReadLine()) != null) if (!string.IsNullOrWhiteSpace(l)) lines.Add(l.Trim());\nvar groups = lines.Skip(1)\n    .Select(x => x.Split(','))\n    .GroupBy(p => p[0].Trim())\n    .OrderBy(g => g.Key, StringComparer.Ordinal)\n    .Select(g => $\"{g.Key}:{g.Sum(p => decimal.Parse(p[1], CultureInfo.InvariantCulture)).ToString(\"F2\", CultureInfo.InvariantCulture)}\");\nConsole.WriteLine(string.Join(\"\\n\", groups));\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "account,amount\nA,10.50\nB,5.00\nA,4.50",
+        "output": "A:15.00\nB:5.00"
+      },
+      {
+        "input": "account,amount\nZ,100\nM,25.25",
+        "output": "M:25.25\nZ:100.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "account,amount\nA,0",
+        "output": "A:0.00"
+      },
+      {
+        "input": "account,amount\nB,1.25\nB,2.75\nA,10",
+        "output": "A:10.00\nB:4.00"
+      },
+      {
+        "input": "account,amount\nX,3.33\nX,6.67",
+        "output": "X:10.00"
+      },
+      {
+        "input": "account,amount\nc,1\nb,2\na,3",
+        "output": "a:3.00\nb:2.00\nc:1.00"
+      },
+      {
+        "input": "account,amount\nU,99.99\nU,0.01",
+        "output": "U:100.00"
+      },
+      {
+        "input": "account,amount\nK,50\nK,-10",
+        "output": "K:40.00"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_async_whenall",
+    "concept_tags": [
+      "async",
+      "tasks"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Async Batch Fan-Out Simulation",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Line 1: timeout_ms. Line 2: comma-separated job durations (ms). Using Task.WhenAll and CancellationTokenSource, print DONE if all finish within timeout, else TIMEOUT.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Linq;\nusing System.Threading;\nusing System.Threading.Tasks;\nvar timeout = int.Parse((Console.ReadLine() ?? \"0\").Trim());\nvar durations = (Console.ReadLine() ?? \"\").Split(',', StringSplitOptions.RemoveEmptyEntries).Select(s => int.Parse(s.Trim())).ToArray();\nusing var cts = new CancellationTokenSource(timeout);\nvar tasks = durations.Select(d => Task.Delay(d, cts.Token)).ToArray();\ntry {\n    await Task.WhenAll(tasks);\n    Console.WriteLine(\"DONE\");\n} catch (OperationCanceledException) {\n    Console.WriteLine(\"TIMEOUT\");\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "200\n10,20,30",
+        "output": "DONE"
+      },
+      {
+        "input": "30\n500,600",
+        "output": "TIMEOUT"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "250\n5,5",
+        "output": "DONE"
+      },
+      {
+        "input": "20\n400",
+        "output": "TIMEOUT"
+      },
+      {
+        "input": "300\n10,15",
+        "output": "DONE"
+      },
+      {
+        "input": "25\n350,450",
+        "output": "TIMEOUT"
+      },
+      {
+        "input": "200\n0,10",
+        "output": "DONE"
+      },
+      {
+        "input": "15\n300,10",
+        "output": "TIMEOUT"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_ttl_cache",
+    "concept_tags": [
+      "generics",
+      "caching"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Generic Cache With Expiry",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Process commands 'PUT k v ttl' (valid while ts < ttl) and 'GET k ts' using a generic Cache<TKey,TValue>. Print value or MISS for each GET.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Collections.Generic;\nclass Cache<TKey, TValue> where TKey : notnull {\n    private readonly Dictionary<TKey, (TValue val, long ttl)> _map = new();\n    public void Put(TKey k, TValue v, long ttl) => _map[k] = (v, ttl);\n    public bool TryGet(TKey k, long ts, out TValue? val) {\n        if (_map.TryGetValue(k, out var e) && ts < e.ttl) { val = e.val; return true; }\n        val = default; return false;\n    }\n}\nclass Program {\n    static void Main() {\n        var c = new Cache<string, string>();\n        string? l;\n        while ((l = Console.ReadLine()) != null) {\n            if (string.IsNullOrWhiteSpace(l)) continue;\n            var p = l.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);\n            if (p[0] == \"PUT\") c.Put(p[1], p[2], long.Parse(p[3]));\n            else if (p[0] == \"GET\") Console.WriteLine(c.TryGet(p[1], long.Parse(p[2]), out var v) ? v : \"MISS\");\n        }\n    }\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "PUT a 10 100\nGET a 50\nGET a 100",
+        "output": "10\nMISS"
+      },
+      {
+        "input": "GET x 0\nPUT x ok 10\nGET x 9",
+        "output": "MISS\nok"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "PUT k v1 5\nPUT k v2 20\nGET k 10",
+        "output": "v2"
+      },
+      {
+        "input": "PUT a 1 10\nGET b 1",
+        "output": "MISS"
+      },
+      {
+        "input": "PUT m hi 1\nGET m 0\nGET m 1",
+        "output": "hi\nMISS"
+      },
+      {
+        "input": "PUT z 42 50\nGET z 49\nGET z 51",
+        "output": "42\nMISS"
+      },
+      {
+        "input": "PUT a 7 100\nPUT b 8 5\nGET b 6\nGET a 6",
+        "output": "MISS\n7"
+      },
+      {
+        "input": "PUT k 99 1000\nGET k 999",
+        "output": "99"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_events_pipeline",
+    "concept_tags": [
+      "delegates",
+      "events"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Event-Driven Alert Pipeline",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Line 1: threshold integer. Remaining lines: sensor readings. Raise a C# event whenever reading > threshold and print 'ALERT:<value>'.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nclass Monitor {\n    public event Action<int>? ThresholdExceeded;\n    private readonly int _limit;\n    public Monitor(int limit) { _limit = limit; }\n    public void Push(int v) { if (v > _limit) ThresholdExceeded?.Invoke(v); }\n}\nclass Program {\n    static void Main() {\n        var limit = int.Parse((Console.ReadLine() ?? \"0\").Trim());\n        var mon = new Monitor(limit);\n        mon.ThresholdExceeded += v => Console.WriteLine($\"ALERT:{v}\");\n        string? l;\n        while ((l = Console.ReadLine()) != null) {\n            if (string.IsNullOrWhiteSpace(l)) continue;\n            mon.Push(int.Parse(l.Trim()));\n        }\n    }\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "10\n5\n12\n10\n20",
+        "output": "ALERT:12\nALERT:20"
+      },
+      {
+        "input": "0\n-1\n1",
+        "output": "ALERT:1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "5\n6\n7",
+        "output": "ALERT:6\nALERT:7"
+      },
+      {
+        "input": "100\n101",
+        "output": "ALERT:101"
+      },
+      {
+        "input": "50\n10\n55\n49\n60",
+        "output": "ALERT:55\nALERT:60"
+      },
+      {
+        "input": "3\n4",
+        "output": "ALERT:4"
+      },
+      {
+        "input": "-5\n-10\n-4",
+        "output": "ALERT:-4"
+      },
+      {
+        "input": "1\n0\n2\n3",
+        "output": "ALERT:2\nALERT:3"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_repo_di",
+    "concept_tags": [
+      "di",
+      "patterns"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Repository With Constructor DI",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Implement IUserRepository and InMemoryUserRepository injected into UserService. Commands: 'ADD id name' or 'GET id' (print name or NOT_FOUND).",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Collections.Generic;\ninterface IUserRepository { void Add(string id, string name); string? Get(string id); }\nclass InMemoryUserRepository : IUserRepository {\n    private readonly Dictionary<string, string> _d = new();\n    public void Add(string id, string name) => _d[id] = name;\n    public string? Get(string id) => _d.TryGetValue(id, out var n) ? n : null;\n}\nclass UserService {\n    private readonly IUserRepository _repo;\n    public UserService(IUserRepository repo) { _repo = repo; }\n    public void Add(string id, string name) => _repo.Add(id, name);\n    public string Lookup(string id) => _repo.Get(id) ?? \"NOT_FOUND\";\n}\nclass Program {\n    static void Main() {\n        var svc = new UserService(new InMemoryUserRepository());\n        string? l;\n        while ((l = Console.ReadLine()) != null) {\n            if (string.IsNullOrWhiteSpace(l)) continue;\n            var p = l.Trim().Split(' ', 3, StringSplitOptions.RemoveEmptyEntries);\n            if (p[0] == \"ADD\") svc.Add(p[1], p[2]);\n            else if (p[0] == \"GET\") Console.WriteLine(svc.Lookup(p[1]));\n        }\n    }\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "ADD 1 Alice\nGET 1\nGET 2",
+        "output": "Alice\nNOT_FOUND"
+      },
+      {
+        "input": "GET 9\nADD 9 Bob\nGET 9",
+        "output": "NOT_FOUND\nBob"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "ADD 1 A\nADD 1 B\nGET 1",
+        "output": "B"
+      },
+      {
+        "input": "ADD x Jane\nGET x",
+        "output": "Jane"
+      },
+      {
+        "input": "GET missing",
+        "output": "NOT_FOUND"
+      },
+      {
+        "input": "ADD 10 Leo\nADD 20 Mia\nGET 20\nGET 10",
+        "output": "Mia\nLeo"
+      },
+      {
+        "input": "ADD 7 Z\nGET 8\nGET 7",
+        "output": "NOT_FOUND\nZ"
+      },
+      {
+        "input": "ADD a One\nGET b\nGET a",
+        "output": "NOT_FOUND\nOne"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_custom_exception",
+    "concept_tags": [
+      "exceptions",
+      "validation"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Custom Domain Exception Handler",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Line 1: initial balance. Remaining lines: 'DEBIT amt' or 'CREDIT amt'. Throw custom InsufficientFundsException on overdraft and print 'ERR:INSUFFICIENT'; otherwise print updated balance.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nclass InsufficientFundsException : Exception { public InsufficientFundsException(string m) : base(m) {} }\nclass Account {\n    public int Balance { get; private set; }\n    public Account(int b) { Balance = b; }\n    public void Credit(int a) => Balance += a;\n    public void Debit(int a) { if (a > Balance) throw new InsufficientFundsException(\"low\"); Balance -= a; }\n}\nclass Program {\n    static void Main() {\n        var acct = new Account(int.Parse((Console.ReadLine() ?? \"0\").Trim()));\n        string? l;\n        while ((l = Console.ReadLine()) != null) {\n            if (string.IsNullOrWhiteSpace(l)) continue;\n            var p = l.Trim().Split(' ');\n            var amt = int.Parse(p[1]);\n            try {\n                if (p[0] == \"CREDIT\") acct.Credit(amt); else acct.Debit(amt);\n                Console.WriteLine(acct.Balance);\n            } catch (InsufficientFundsException) {\n                Console.WriteLine(\"ERR:INSUFFICIENT\");\n            }\n        }\n    }\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "100\nDEBIT 40\nDEBIT 80",
+        "output": "60\nERR:INSUFFICIENT"
+      },
+      {
+        "input": "0\nCREDIT 50\nDEBIT 50",
+        "output": "50\n0"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "10\nDEBIT 11",
+        "output": "ERR:INSUFFICIENT"
+      },
+      {
+        "input": "50\nDEBIT 20\nCREDIT 5\nDEBIT 35",
+        "output": "30\n35\n0"
+      },
+      {
+        "input": "0\nDEBIT 1",
+        "output": "ERR:INSUFFICIENT"
+      },
+      {
+        "input": "100\nCREDIT 100\nDEBIT 150",
+        "output": "200\n50"
+      },
+      {
+        "input": "25\nDEBIT 25\nDEBIT 1",
+        "output": "0\nERR:INSUFFICIENT"
+      },
+      {
+        "input": "5\nCREDIT 10\nDEBIT 7",
+        "output": "15\n8"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_strategy_pattern",
+    "concept_tags": [
+      "patterns",
+      "oop"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Order Discount Strategy Pattern",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Read lines 'TYPE AMOUNT VALUE' where TYPE is PCT (percent off) or FLAT (fixed off, min 0). Use IDiscountStrategy and print final amount to 2 decimals (InvariantCulture).",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Globalization;\ninterface IDiscountStrategy { decimal Apply(decimal amount, decimal value); }\nclass PctDiscount : IDiscountStrategy { public decimal Apply(decimal a, decimal v) => Math.Max(0m, a * (1m - v / 100m)); }\nclass FlatDiscount : IDiscountStrategy { public decimal Apply(decimal a, decimal v) => Math.Max(0m, a - v); }\nclass Program {\n    static void Main() {\n        string? l;\n        while ((l = Console.ReadLine()) != null) {\n            if (string.IsNullOrWhiteSpace(l)) continue;\n            var p = l.Trim().Split(' ');\n            IDiscountStrategy s = p[0] == \"PCT\" ? new PctDiscount() : new FlatDiscount();\n            var res = s.Apply(decimal.Parse(p[1], CultureInfo.InvariantCulture), decimal.Parse(p[2], CultureInfo.InvariantCulture));\n            Console.WriteLine(res.ToString(\"F2\", CultureInfo.InvariantCulture));\n        }\n    }\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "PCT 100 20\nFLAT 50 15",
+        "output": "80.00\n35.00"
+      },
+      {
+        "input": "FLAT 10 25",
+        "output": "0.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "PCT 200 50",
+        "output": "100.00"
+      },
+      {
+        "input": "PCT 100 0",
+        "output": "100.00"
+      },
+      {
+        "input": "FLAT 100 100",
+        "output": "0.00"
+      },
+      {
+        "input": "PCT 80 12.5",
+        "output": "70.00"
+      },
+      {
+        "input": "FLAT 42.50 2.50",
+        "output": "40.00"
+      },
+      {
+        "input": "PCT 50 110",
+        "output": "0.00"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_deferred_linq",
+    "concept_tags": [
+      "linq",
+      "parsing"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Log Severity Filter With Deferred IEnumerable",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Line 1: service filter. Remaining lines: 'LEVEL SERVICE MSG'. Using a yield-return iterator, print only WARN or ERROR lines matching the service.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Collections.Generic;\nstatic IEnumerable<string> Filter(IEnumerable<string> lines, string svc) {\n    foreach (var l in lines) {\n        var p = l.Split(' ', 3);\n        if (p.Length >= 3 && (p[0] == \"WARN\" || p[0] == \"ERROR\") && p[1] == svc) yield return l;\n    }\n}\nvar svc = (Console.ReadLine() ?? \"\").Trim();\nvar all = new List<string>();\nstring? line;\nwhile ((line = Console.ReadLine()) != null) if (!string.IsNullOrWhiteSpace(line)) all.Add(line.Trim());\nforeach (var r in Filter(all, svc)) Console.WriteLine(r);\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "api\nINFO api ok\nERROR api boom\nWARN db slow\nWARN api retry",
+        "output": "ERROR api boom\nWARN api retry"
+      },
+      {
+        "input": "auth\nERROR auth bad_token",
+        "output": "ERROR auth bad_token"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "db\nERROR db timeout",
+        "output": "ERROR db timeout"
+      },
+      {
+        "input": "svc\nWARN svc high_mem\nINFO svc ok",
+        "output": "WARN svc high_mem"
+      },
+      {
+        "input": "web\nERROR web 500",
+        "output": "ERROR web 500"
+      },
+      {
+        "input": "a\nWARN a m1\nERROR a m2",
+        "output": "WARN a m1\nERROR a m2"
+      },
+      {
+        "input": "x\nERROR x fail",
+        "output": "ERROR x fail"
+      },
+      {
+        "input": "q\nWARN q lag",
+        "output": "WARN q lag"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_stack_validator",
+    "concept_tags": [
+      "collections",
+      "stack"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Bracket Balance Validator Using Stack<char>",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Read one line containing (), [], {} brackets (and optional other chars). Print VALID if properly balanced and nested, else INVALID.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Collections.Generic;\nvar s = Console.ReadLine() ?? \"\";\nvar st = new Stack<char>();\nvar match = new Dictionary<char, char> { {')','('}, {']','['}, {'}','{'} };\nbool ok = true;\nforeach (var ch in s) {\n    if (ch is '(' or '[' or '{') st.Push(ch);\n    else if (match.TryGetValue(ch, out var open)) {\n        if (st.Count == 0 || st.Pop() != open) { ok = false; break; }\n    }\n}\nConsole.WriteLine(ok && st.Count == 0 ? \"VALID\" : \"INVALID\");\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "({[]})",
+        "output": "VALID"
+      },
+      {
+        "input": "([)]",
+        "output": "INVALID"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "((()))",
+        "output": "VALID"
+      },
+      {
+        "input": "(((",
+        "output": "INVALID"
+      },
+      {
+        "input": ")))",
+        "output": "INVALID"
+      },
+      {
+        "input": "a+(b*[c-d])",
+        "output": "VALID"
+      },
+      {
+        "input": "{[()]}[]",
+        "output": "VALID"
+      },
+      {
+        "input": "{[(])}",
+        "output": "INVALID"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_rate_limiter_cs",
+    "concept_tags": [
+      "systems",
+      "collections"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Deterministic Rate Limiter Service",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Line 1: 'limit window'. Remaining lines: 'user ts' in non-decreasing order. Allow if fewer than limit prior allowed requests have ts - prev < window. Print ALLOW or DENY.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Collections.Generic;\nvar cfg = (Console.ReadLine() ?? \"1 1\").Trim().Split(' ');\nint L = int.Parse(cfg[0]), W = int.Parse(cfg[1]);\nvar map = new Dictionary<string, Queue<long>>();\nstring? l;\nwhile ((l = Console.ReadLine()) != null) {\n    if (string.IsNullOrWhiteSpace(l)) continue;\n    var p = l.Trim().Split(' ');\n    var u = p[0]; var ts = long.Parse(p[1]);\n    if (!map.TryGetValue(u, out var q)) { q = new Queue<long>(); map[u] = q; }\n    while (q.Count > 0 && ts - q.Peek() >= W) q.Dequeue();\n    if (q.Count < L) { q.Enqueue(ts); Console.WriteLine(\"ALLOW\"); }\n    else Console.WriteLine(\"DENY\");\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "2 10\nu1 0\nu1 5\nu1 6\nu1 10",
+        "output": "ALLOW\nALLOW\nDENY\nALLOW"
+      },
+      {
+        "input": "1 5\na 1\nb 1\na 5\na 6",
+        "output": "ALLOW\nALLOW\nDENY\nALLOW"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "2 5\nu 0\nu 0\nu 0",
+        "output": "ALLOW\nALLOW\nDENY"
+      },
+      {
+        "input": "1 10\nu 1\nu 10\nu 11",
+        "output": "ALLOW\nDENY\nALLOW"
+      },
+      {
+        "input": "3 4\nx 1\nx 2\nx 3\nx 4",
+        "output": "ALLOW\nALLOW\nALLOW\nDENY"
+      },
+      {
+        "input": "2 1\nu 1\nu 1\nu 1\nu 2",
+        "output": "ALLOW\nALLOW\nDENY\nALLOW"
+      },
+      {
+        "input": "1 100\na 1\nb 2",
+        "output": "ALLOW\nALLOW"
+      },
+      {
+        "input": "2 6\nu 0\nu 5\nu 6\nu 10",
+        "output": "ALLOW\nALLOW\nALLOW\nDENY"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_hashset_dedupe",
+    "concept_tags": [
+      "collections",
+      "strings"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "Duplicate Email Detector With HashSet<string>",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Read one email per line. Using HashSet<string> with OrdinalIgnoreCase, print UNIQUE or DUPLICATE for each non-empty trimmed email.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Collections.Generic;\nvar seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);\nstring? l;\nwhile ((l = Console.ReadLine()) != null) {\n    var e = l.Trim();\n    if (e.Length == 0) continue;\n    Console.WriteLine(seen.Add(e) ? \"UNIQUE\" : \"DUPLICATE\");\n}\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "a@x.com\nA@X.COM\nb@x.com",
+        "output": "UNIQUE\nDUPLICATE\nUNIQUE"
+      },
+      {
+        "input": "u@y.io\nu@y.io",
+        "output": "UNIQUE\nDUPLICATE"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "x@a.com",
+        "output": "UNIQUE"
+      },
+      {
+        "input": "a@b.com\nA@b.com\na@B.com",
+        "output": "UNIQUE\nDUPLICATE\nDUPLICATE"
+      },
+      {
+        "input": "p@q.com\nr@s.com",
+        "output": "UNIQUE\nUNIQUE"
+      },
+      {
+        "input": "1@x.com\n2@x.com\n1@X.com",
+        "output": "UNIQUE\nUNIQUE\nDUPLICATE"
+      },
+      {
+        "input": "m@n.org\nm@n.org\nm@n.org",
+        "output": "UNIQUE\nDUPLICATE\nDUPLICATE"
+      },
+      {
+        "input": "z@z.com\n y@y.com \nz@z.com",
+        "output": "UNIQUE\nUNIQUE\nDUPLICATE"
+      }
+    ],
+    "review_status": "approved"
+  },
+  {
+    "track": "dotnet_developer",
+    "category": "coding",
+    "problem_type": "csharp",
+    "slot": "track_code",
+    "language": "csharp",
+    "estimated_minutes": 18,
+    "concept_tag": "dn_stringbuilder_csv",
+    "concept_tags": [
+      "strings",
+      "formatting"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 4,
+    "primary_skill": "C# Fundamentals",
+    "title": "CSV Report Builder With StringBuilder",
+    "statement": "C# (.NET 8, write from scratch; no starter code). Read lines 'item qty price'. Using StringBuilder and InvariantCulture, output 'item,qty,total' (2 decimals) followed by 'GRAND_TOTAL,amount'.",
+    "input_format": "Lines on standard input.",
+    "output_format": "Deterministic lines on standard output.",
+    "constraints": "Standard library only; offline .NET 8 sandbox (compile 20s, run 5s).",
+    "starter_code": "",
+    "reference_solution": "using System;\nusing System.Globalization;\nusing System.Text;\nvar sb = new StringBuilder();\ndecimal grand = 0m;\nstring? l;\nwhile ((l = Console.ReadLine()) != null) {\n    if (string.IsNullOrWhiteSpace(l)) continue;\n    var p = l.Trim().Split(' ');\n    var qty = int.Parse(p[1]);\n    var price = decimal.Parse(p[2], CultureInfo.InvariantCulture);\n    var tot = qty * price;\n    grand += tot;\n    sb.AppendLine($\"{p[0]},{qty},{tot.ToString(\"F2\", CultureInfo.InvariantCulture)}\");\n}\nsb.Append($\"GRAND_TOTAL,{grand.ToString(\"F2\", CultureInfo.InvariantCulture)}\");\nConsole.WriteLine(sb.ToString());\n",
+    "approach_notes": "Implement using idiomatic C# 8+ features, proper null handling, and InvariantCulture.",
+    "sample_cases": [
+      {
+        "input": "Book 2 15.50\nPen 4 1.25",
+        "output": "Book,2,31.00\nPen,4,5.00\nGRAND_TOTAL,36.00"
+      },
+      {
+        "input": "Hat 1 20",
+        "output": "Hat,1,20.00\nGRAND_TOTAL,20.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "A 3 10",
+        "output": "A,3,30.00\nGRAND_TOTAL,30.00"
+      },
+      {
+        "input": "X 0 99.99",
+        "output": "X,0,0.00\nGRAND_TOTAL,0.00"
+      },
+      {
+        "input": "P 1 0.50\nQ 2 0.25",
+        "output": "P,1,0.50\nQ,2,0.50\nGRAND_TOTAL,1.00"
+      },
+      {
+        "input": "Item 5 2.20",
+        "output": "Item,5,11.00\nGRAND_TOTAL,11.00"
+      },
+      {
+        "input": "M 10 1.00",
+        "output": "M,10,10.00\nGRAND_TOTAL,10.00"
+      },
+      {
+        "input": "Z 2 3.33",
+        "output": "Z,2,6.66\nGRAND_TOTAL,6.66"
+      }
+    ],
+    "review_status": "approved"
+  }
+]

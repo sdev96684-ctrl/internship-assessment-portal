@@ -1,0 +1,722 @@
+[
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 18,
+    "concept_tag": "py_lru_cache",
+    "concept_tags": [
+      "caching",
+      "data_structures"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 5,
+    "primary_skill": "Python",
+    "title": "LRU Cache Command Processor",
+    "statement": "Python 3 (write from scratch; no starter code). Implement an LRU cache driven by commands. First line: capacity C. Remaining lines: 'PUT k v' or 'GET k'. Print value or -1 for each GET.",
+    "input_format": "Line 1: integer C. Following lines: PUT k v or GET k.",
+    "output_format": "One integer per GET command.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nfrom collections import OrderedDict\nlines=[l.strip() for l in sys.stdin if l.strip()]\ncap=int(lines[0])\nod=OrderedDict()\nfor l in lines[1:]:\n parts=l.split()\n if parts[0]=='PUT':\n  k,v=parts[1],int(parts[2])\n  if k in od: od.move_to_end(k)\n  od[k]=v\n  if len(od)>cap: od.popitem(last=False)\n elif parts[0]=='GET':\n  k=parts[1]\n  if k in od:\n   od.move_to_end(k); print(od[k])\n  else: print(-1)\n",
+    "approach_notes": "Use OrderedDict.move_to_end and popitem(last=False) for O(1) LRU operations.",
+    "sample_cases": [
+      {
+        "input": "2\nPUT a 1\nPUT b 2\nGET a\nPUT c 3\nGET b\nGET c",
+        "output": "1\n-1\n3"
+      },
+      {
+        "input": "1\nPUT x 10\nPUT y 20\nGET x\nGET y",
+        "output": "-1\n20"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "2\nGET missing",
+        "output": "-1"
+      },
+      {
+        "input": "2\nPUT a 1\nPUT a 9\nGET a",
+        "output": "9"
+      },
+      {
+        "input": "3\nPUT a 1\nPUT b 2\nPUT c 3\nGET a\nPUT d 4\nGET b\nGET a",
+        "output": "1\n-1\n1"
+      },
+      {
+        "input": "2\nPUT a 1\nPUT b 2\nGET b\nPUT c 3\nGET a\nGET b",
+        "output": "2\n-1\n2"
+      },
+      {
+        "input": "1\nPUT a 5\nPUT a 7\nGET a",
+        "output": "7"
+      },
+      {
+        "input": "2\nPUT k1 0\nGET k1\nPUT k2 1\nPUT k3 2\nGET k1",
+        "output": "0\n-1"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 18,
+    "concept_tag": "py_topological_sort",
+    "concept_tags": [
+      "graphs",
+      "scheduling"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 5,
+    "primary_skill": "Python",
+    "title": "Task Dependency Scheduler With Cycle Detection",
+    "statement": "Python 3 (write from scratch; no starter code). Given tasks and directed edges 'u->v' (u before v), output lexicographically smallest valid execution order joined by commas, or CYCLE if impossible.",
+    "input_format": "Line 1: comma-separated task names. Remaining lines: u->v.",
+    "output_format": "Comma-separated order or CYCLE.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,heapq\nlines=[l.strip() for l in sys.stdin if l.strip()]\ntasks=lines[0].split(',')\nadj={t:[] for t in tasks}; indeg={t:0 for t in tasks}\nfor l in lines[1:]:\n u,v=l.split('->')\n adj[u].append(v); indeg[v]+=1\nh=[t for t in tasks if indeg[t]==0]; heapq.heapify(h)\nout=[]\nwhile h:\n cur=heapq.heappop(h); out.append(cur)\n for nxt in adj[cur]:\n  indeg[nxt]-=1\n  if indeg[nxt]==0: heapq.heappush(h,nxt)\nprint(','.join(out) if len(out)==len(tasks) else 'CYCLE')\n",
+    "approach_notes": "Kahn's algorithm with a min-heap for deterministic lexicographical order.",
+    "sample_cases": [
+      {
+        "input": "a,b,c\na->b\nb->c",
+        "output": "a,b,c"
+      },
+      {
+        "input": "a,b\na->b\nb->a",
+        "output": "CYCLE"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "d,b,a,c",
+        "output": "a,b,c,d"
+      },
+      {
+        "input": "a,b,c,d\na->c\nb->c\nc->d",
+        "output": "a,b,c,d"
+      },
+      {
+        "input": "a,b,c\na->b\nb->c\nc->a",
+        "output": "CYCLE"
+      },
+      {
+        "input": "x,y,z\nz->y\ny->x",
+        "output": "z,y,x"
+      },
+      {
+        "input": "m,n,p,q\nm->p\nn->p",
+        "output": "m,n,p,q"
+      },
+      {
+        "input": "solo",
+        "output": "solo"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "py_rate_limiter",
+    "concept_tags": [
+      "systems",
+      "sliding_window"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Per-User Sliding Window Rate Limiter",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: limit L and window W (inclusive span: t - prev < W). Each next line: 'user ts' in non-decreasing ts order. Print ALLOW or DENY.",
+    "input_format": "Line 1: L W. Following lines: user timestamp.",
+    "output_format": "ALLOW or DENY per request line.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nfrom collections import deque,defaultdict\nlines=[l.strip() for l in sys.stdin if l.strip()]\nL,W=map(int,lines[0].split())\nq=defaultdict(deque)\nfor l in lines[1:]:\n u,ts=l.split(); t=int(ts)\n dq=q[u]\n while dq and t-dq[0]>=W: dq.popleft()\n if len(dq)<L: dq.append(t); print('ALLOW')\n else: print('DENY')\n",
+    "approach_notes": "Maintain per-user deque of accepted timestamps and evict expired entries.",
+    "sample_cases": [
+      {
+        "input": "2 10\nu1 0\nu1 5\nu1 6\nu1 10",
+        "output": "ALLOW\nALLOW\nDENY\nALLOW"
+      },
+      {
+        "input": "1 5\na 1\nb 1\na 5\na 6",
+        "output": "ALLOW\nALLOW\nDENY\nALLOW"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "2 5\nu 0\nu 0\nu 0",
+        "output": "ALLOW\nALLOW\nDENY"
+      },
+      {
+        "input": "1 10\nu 100\nu 109\nu 110",
+        "output": "ALLOW\nDENY\nALLOW"
+      },
+      {
+        "input": "3 4\nx 1\nx 2\nx 3\nx 4\nx 5",
+        "output": "ALLOW\nALLOW\nALLOW\nDENY\nALLOW"
+      },
+      {
+        "input": "2 1\nu 1\nu 1\nu 1\nu 2",
+        "output": "ALLOW\nALLOW\nDENY\nALLOW"
+      },
+      {
+        "input": "1 100\na 1\nb 2\nc 3",
+        "output": "ALLOW\nALLOW\nALLOW"
+      },
+      {
+        "input": "2 6\nu 0\nu 5\nu 6\nu 10",
+        "output": "ALLOW\nALLOW\nALLOW\nDENY"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 15,
+    "concept_tag": "py_log_analyzer",
+    "concept_tags": [
+      "parsing",
+      "heaps"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Top-K Error Routes Log Analyzer",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: K. Remaining lines: 'STATUS ROUTE'. Count routes with STATUS >= 500 and print top K as 'ROUTE:COUNT' sorted by (-count, route).",
+    "input_format": "Line 1: integer K. Remaining lines: status route.",
+    "output_format": "Top K lines formatted as route:count.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nfrom collections import Counter\nlines=[l.strip() for l in sys.stdin if l.strip()]\nk=int(lines[0])\nc=Counter()\nfor l in lines[1:]:\n st,rt=l.split()\n if int(st)>=500: c[rt]+=1\nfor rt,cnt in sorted(c.items(), key=lambda x:(-x[1],x[0]))[:k]:\n print(f'{rt}:{cnt}')\n",
+    "approach_notes": "Filter 5xx statuses, count by route, sort by (-count, route).",
+    "sample_cases": [
+      {
+        "input": "2\n500 /a\n200 /b\n503 /a\n500 /c",
+        "output": "/a:2\n/c:1"
+      },
+      {
+        "input": "1\n502 /z\n500 /a",
+        "output": "/a:1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "3\n200 /ok\n500 /err\n404 /nf",
+        "output": "/err:1"
+      },
+      {
+        "input": "2\n500 /x\n500 /x\n500 /y\n500 /y\n500 /a",
+        "output": "/x:2\n/y:2"
+      },
+      {
+        "input": "1\n500 /api/v1",
+        "output": "/api/v1:1"
+      },
+      {
+        "input": "2\n499 /a\n500 /b\n501 /b\n504 /c",
+        "output": "/b:2\n/c:1"
+      },
+      {
+        "input": "5\n500 /a\n500 /b",
+        "output": "/a:1\n/b:1"
+      },
+      {
+        "input": "2\n503 /p\n503 /q\n503 /r",
+        "output": "/p:1\n/q:1"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "py_json_flatten",
+    "concept_tags": [
+      "json",
+      "recursion"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Flatten Nested JSON Object",
+    "statement": "Python 3 (write from scratch; no starter code). Read one JSON object from stdin and flatten nested dicts with '.' separator (lists become 'key[0]'). Print 'path=value' sorted by path.",
+    "input_format": "Single JSON object on stdin.",
+    "output_format": "Sorted path=value lines.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,json\ndata=json.loads(sys.stdin.read())\nout={}\ndef walk(node,prefix):\n if isinstance(node,dict):\n  for k,v in node.items(): walk(v,f'{prefix}.{k}' if prefix else k)\n elif isinstance(node,list):\n  for i,v in enumerate(node): walk(v,f'{prefix}[{i}]')\n else: out[prefix]=json.dumps(node) if isinstance(node,(bool,type(None))) else str(node)\nwalk(data,'')\nfor k in sorted(out): print(f'{k}={out[k]}')\n",
+    "approach_notes": "Recurse over dicts and lists, emitting deterministic leaf paths.",
+    "sample_cases": [
+      {
+        "input": "{\"a\":{\"b\":1},\"c\":[10,20]}",
+        "output": "a.b=1\nc[0]=10\nc[1]=20"
+      },
+      {
+        "input": "{\"x\":true,\"y\":null}",
+        "output": "x=true\ny=null"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "{\"z\":1,\"a\":2}",
+        "output": "a=2\nz=1"
+      },
+      {
+        "input": "{\"arr\":[{\"k\":\"v\"}]}",
+        "output": "arr[0].k=v"
+      },
+      {
+        "input": "{\"a\":{\"b\":{\"c\":\"hi\"}}}",
+        "output": "a.b.c=hi"
+      },
+      {
+        "input": "{\"n\":0,\"f\":false}",
+        "output": "f=false\nn=0"
+      },
+      {
+        "input": "{\"u\":{\"v\":[1,2]}}",
+        "output": "u.v[0]=1\nu.v[1]=2"
+      },
+      {
+        "input": "{\"k\":\"val\"}",
+        "output": "k=val"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 15,
+    "concept_tag": "py_merge_intervals",
+    "concept_tags": [
+      "intervals",
+      "sorting"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Merge Overlapping Maintenance Windows",
+    "statement": "Python 3 (write from scratch; no starter code). Each line is 'start,end'. Merge overlapping or touching intervals and print merged 'start,end' sorted by start.",
+    "input_format": "Lines of start,end integer pairs.",
+    "output_format": "Merged sorted start,end lines.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nivs=[tuple(map(int,l.split(','))) for l in sys.stdin if l.strip()]\nivs.sort()\nout=[]\nfor s,e in ivs:\n if out and s<=out[-1][1]: out[-1]=(out[-1][0],max(out[-1][1],e))\n else: out.append((s,e))\nfor s,e in out: print(f'{s},{e}')\n",
+    "approach_notes": "Sort by start time and greedily merge when next start <= current end.",
+    "sample_cases": [
+      {
+        "input": "1,4\n2,6\n8,10",
+        "output": "1,6\n8,10"
+      },
+      {
+        "input": "5,7\n1,3\n3,5",
+        "output": "1,7"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "1,10\n2,3\n4,5",
+        "output": "1,10"
+      },
+      {
+        "input": "10,12\n1,2",
+        "output": "1,2\n10,12"
+      },
+      {
+        "input": "0,0\n0,1",
+        "output": "0,1"
+      },
+      {
+        "input": "1,2\n3,4\n5,6",
+        "output": "1,2\n3,4\n5,6"
+      },
+      {
+        "input": "4,8\n1,5\n7,9",
+        "output": "1,9"
+      },
+      {
+        "input": "2,2",
+        "output": "2,2"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 18,
+    "concept_tag": "py_expr_eval",
+    "concept_tags": [
+      "parsing",
+      "stack"
+    ],
+    "difficulty": "hard",
+    "difficulty_level": 5,
+    "primary_skill": "Python",
+    "title": "Integer Arithmetic Expression Evaluator",
+    "statement": "Python 3 (write from scratch; no starter code). Evaluate an integer expression containing +, -, *, / (truncating toward zero) without using eval().",
+    "input_format": "One arithmetic expression line.",
+    "output_format": "Single integer result.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\ns=sys.stdin.read().replace(' ','').strip()\nstack=[]; num=0; op='+'\nfor i,ch in enumerate(s):\n if ch.isdigit(): num=num*10+int(ch)\n if (not ch.isdigit()) or i==len(s)-1:\n  if op=='+': stack.append(num)\n  elif op=='-': stack.append(-num)\n  elif op=='*': stack.append(stack.pop()*num)\n  elif op=='/': stack.append(int(stack.pop()/num))\n  op=ch; num=0\nprint(sum(stack))\n",
+    "approach_notes": "Single-pass stack evaluator handling operator precedence and truncation toward zero.",
+    "sample_cases": [
+      {
+        "input": "3+2*2",
+        "output": "7"
+      },
+      {
+        "input": "14-3/2",
+        "output": "13"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": " 3 + 5 / 2 ",
+        "output": "5"
+      },
+      {
+        "input": "100-20*3+5",
+        "output": "45"
+      },
+      {
+        "input": "7/3",
+        "output": "2"
+      },
+      {
+        "input": "0*5+9",
+        "output": "9"
+      },
+      {
+        "input": "10-2*3-1",
+        "output": "3"
+      },
+      {
+        "input": "42",
+        "output": "42"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 15,
+    "concept_tag": "py_semver_sort",
+    "concept_tags": [
+      "sorting",
+      "parsing"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Semantic Version Sorter",
+    "statement": "Python 3 (write from scratch; no starter code). Read semantic versions 'MAJOR.MINOR.PATCH' (one per line) and print them sorted ascending numerically.",
+    "input_format": "One version per line.",
+    "output_format": "Sorted versions, one per line.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nvs=[l.strip() for l in sys.stdin if l.strip()]\nvs.sort(key=lambda v:tuple(map(int,v.split('.'))))\nprint('\\n'.join(vs))\n",
+    "approach_notes": "Parse into integer tuples so 1.10.0 > 1.2.0.",
+    "sample_cases": [
+      {
+        "input": "1.10.0\n1.2.0\n1.2.1",
+        "output": "1.2.0\n1.2.1\n1.10.0"
+      },
+      {
+        "input": "2.0.0\n0.9.9\n1.0.0",
+        "output": "0.9.9\n1.0.0\n2.0.0"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "0.0.1\n0.0.0",
+        "output": "0.0.0\n0.0.1"
+      },
+      {
+        "input": "10.0.0\n2.9.9",
+        "output": "2.9.9\n10.0.0"
+      },
+      {
+        "input": "1.1.10\n1.1.2\n1.1.0",
+        "output": "1.1.0\n1.1.2\n1.1.10"
+      },
+      {
+        "input": "3.0.1\n3.0.0",
+        "output": "3.0.0\n3.0.1"
+      },
+      {
+        "input": "1.2.3",
+        "output": "1.2.3"
+      },
+      {
+        "input": "2.10.1\n2.2.9",
+        "output": "2.2.9\n2.10.1"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 15,
+    "concept_tag": "py_config_diff",
+    "concept_tags": [
+      "dicts",
+      "diffing"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Environment Config Diff Generator",
+    "statement": "Python 3 (write from scratch; no starter code). Read two JSON objects (line 1 = old, line 2 = new). Print sorted diff lines: '+k=v', '-k', or '~k=old->new'.",
+    "input_format": "Two JSON object lines.",
+    "output_format": "Sorted diff lines (or NO_CHANGES).",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,json\nlines=[l.strip() for l in sys.stdin if l.strip()]\na,b=json.loads(lines[0]),json.loads(lines[1])\nout=[]\nfor k in sorted(set(a)|set(b)):\n if k not in a: out.append(f'+{k}={b[k]}')\n elif k not in b: out.append(f'-{k}')\n elif a[k]!=b[k]: out.append(f'~{k}={a[k]}->{b[k]}')\nprint('\\n'.join(out) if out else 'NO_CHANGES')\n",
+    "approach_notes": "Iterate union of keys in sorted order and classify added/removed/changed.",
+    "sample_cases": [
+      {
+        "input": "{\"a\":1,\"b\":2}\n{\"a\":1,\"b\":3,\"c\":4}",
+        "output": "~b=2->3\n+c=4"
+      },
+      {
+        "input": "{\"x\":1}\n{\"x\":1}",
+        "output": "NO_CHANGES"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "{}\n{\"a\":\"hi\"}",
+        "output": "+a=hi"
+      },
+      {
+        "input": "{\"a\":1}\n{}",
+        "output": "-a"
+      },
+      {
+        "input": "{\"b\":2,\"a\":1}\n{\"a\":9,\"c\":3}",
+        "output": "~a=1->9\n-b\n+c=3"
+      },
+      {
+        "input": "{\"k\":0}\n{\"k\":1}",
+        "output": "~k=0->1"
+      },
+      {
+        "input": "{\"p\":\"old\"}\n{\"p\":\"new\"}",
+        "output": "~p=old->new"
+      },
+      {
+        "input": "{\"a\":1,\"b\":2}\n{\"b\":2,\"a\":1}",
+        "output": "NO_CHANGES"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 15,
+    "concept_tag": "py_csv_dedupe",
+    "concept_tags": [
+      "csv",
+      "aggregation"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "CSV Event Deduplicator By Latest Timestamp",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV lines 'id,ts,status' (with header). Keep the latest row per id (tie-break: last seen), print sorted 'id,status'.",
+    "input_format": "CSV with header id,ts,status.",
+    "output_format": "Sorted id,status lines (no header).",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nr=csv.DictReader(l for l in sys.stdin if l.strip())\nbest={}\nfor row in r:\n k=row['id']; t=int(row['ts'])\n if k not in best or t>=best[k][0]: best[k]=(t,row['status'])\nfor k in sorted(best): print(f'{k},{best[k][1]}')\n",
+    "approach_notes": "Track (ts, status) per id using >= so ties keep the latest seen row.",
+    "sample_cases": [
+      {
+        "input": "id,ts,status\nu1,10,open\nu1,20,closed\nu2,5,open",
+        "output": "u1,closed\nu2,open"
+      },
+      {
+        "input": "id,ts,status\na,1,x\na,1,y",
+        "output": "a,y"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "id,ts,status\nb,5,ok\na,1,new",
+        "output": "a,new\nb,ok"
+      },
+      {
+        "input": "id,ts,status\nx,9,a\nx,3,b",
+        "output": "x,a"
+      },
+      {
+        "input": "id,ts,status\nk,1,one",
+        "output": "k,one"
+      },
+      {
+        "input": "id,ts,status\nm,2,p\nn,3,q\nm,4,r",
+        "output": "m,r\nn,q"
+      },
+      {
+        "input": "id,ts,status\nz,10,old\nz,10,mid\nz,10,new",
+        "output": "z,new"
+      },
+      {
+        "input": "id,ts,status\nu,0,init",
+        "output": "u,init"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "py_ledger_batch",
+    "concept_tags": [
+      "state",
+      "validation"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Ledger Transfer Batch Validator",
+    "statement": "Python 3 (write from scratch; no starter code). Line 1: initial balances JSON. Remaining lines: 'SRC DST AMT'. Apply only if SRC has sufficient funds (AMT>0). Print final sorted 'ACC=BAL'.",
+    "input_format": "Line 1: JSON map of account->int. Remaining: SRC DST AMT.",
+    "output_format": "Sorted ACC=BAL lines.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,json\nlines=[l.strip() for l in sys.stdin if l.strip()]\nbal=json.loads(lines[0])\nfor l in lines[1:]:\n s,d,amt=l.split(); a=int(amt)\n if a>0 and bal.get(s,0)>=a and d in bal:\n  bal[s]-=a; bal[d]+=a\nfor k in sorted(bal): print(f'{k}={bal[k]}')\n",
+    "approach_notes": "Validate positive amount, destination existence, and sufficient source balance before mutating.",
+    "sample_cases": [
+      {
+        "input": "{\"A\":100,\"B\":50}\nA B 30\nB A 90",
+        "output": "A=70\nB=80"
+      },
+      {
+        "input": "{\"X\":10,\"Y\":0}\nX Y 10\nX Y 5",
+        "output": "X=0\nY=10"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "{\"A\":50,\"B\":50}\nA B -10",
+        "output": "A=50\nB=50"
+      },
+      {
+        "input": "{\"A\":50,\"B\":50}\nA Z 10",
+        "output": "A=50\nB=50"
+      },
+      {
+        "input": "{\"A\":10,\"B\":20}\nA B 10\nB A 30",
+        "output": "A=30\nB=0"
+      },
+      {
+        "input": "{\"A\":0,\"B\":0}",
+        "output": "A=0\nB=0"
+      },
+      {
+        "input": "{\"C\":5,\"A\":5}\nC A 1\nA C 6",
+        "output": "A=0\nC=10"
+      },
+      {
+        "input": "{\"A\":100,\"B\":0}\nA B 50\nA B 50",
+        "output": "A=0\nB=100"
+      }
+    ]
+  },
+  {
+    "track": "python",
+    "category": "coding",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 15,
+    "concept_tag": "py_interval_schedule",
+    "concept_tags": [
+      "greedy",
+      "intervals"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Python",
+    "title": "Maximize Non-Overlapping Bookings",
+    "statement": "Python 3 (write from scratch; no starter code). Each line is 'start,end'. Print the maximum number of non-overlapping bookings (end <= next start).",
+    "input_format": "Lines of start,end integers.",
+    "output_format": "Single integer count.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nivs=[tuple(map(int,l.split(','))) for l in sys.stdin if l.strip()]\nivs.sort(key=lambda x:(x[1],x[0]))\ncnt=0; last=-10**18\nfor s,e in ivs:\n if s>=last: cnt+=1; last=e\nprint(cnt)\n",
+    "approach_notes": "Classic activity selection: sort by end time ascending and greedily pick compatible bookings.",
+    "sample_cases": [
+      {
+        "input": "1,3\n2,4\n3,5",
+        "output": "2"
+      },
+      {
+        "input": "1,10\n2,3\n3,4\n4,5",
+        "output": "3"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "0,1\n1,2\n2,3",
+        "output": "3"
+      },
+      {
+        "input": "1,5\n1,5\n1,5",
+        "output": "1"
+      },
+      {
+        "input": "5,6\n1,2\n3,4",
+        "output": "3"
+      },
+      {
+        "input": "1,2",
+        "output": "1"
+      },
+      {
+        "input": "1,4\n2,3\n3,6\n5,7",
+        "output": "2"
+      },
+      {
+        "input": "0,10\n1,2\n4,5",
+        "output": "2"
+      }
+    ]
+  }
+]

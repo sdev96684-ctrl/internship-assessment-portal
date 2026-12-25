@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Candidate Registration | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Step 1: Candidate Registration</h1>
+    <p class="card-subtitle">
+      Enter your academic and contact details. You may complete only one assessment attempt.
+    </p>
+  </div>
+
+  <form method="post" action="/register" id="register-form"
+        data-min-year="{{ min_year | default(2025) }}"
+        data-max-year="{{ max_year | default(2032) }}"
+        data-phone-prefix="{{ settings.phone_country_prefix }}"
+        data-phone-digits-len="{{ settings.phone_digits_length }}"
+        data-phone-starts="{{ settings.phone_start_digits }}"
+        novalidate>
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="form-label" for="full_name">
+          Full Name<span class="required-mark">*</span>
+        </label>
+        <input
+          class="form-input {% if errors.get('full_name') %}has-error{% endif %}"
+          type="text"
+          id="full_name"
+          name="full_name"
+          value="{{ form_data.get('full_name', '') }}"
+          placeholder="e.g., Aarav Sharma"
+          required
+        >
+        <span class="field-error {% if not errors.get('full_name') %}hidden{% endif %}" id="err-full_name" data-server-error="{{ errors.get('full_name', '') }}">{{ errors.get('full_name', '') }}</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="email">
+          Email Address<span class="required-mark">*</span>
+        </label>
+        <input
+          class="form-input {% if errors.get('email') %}has-error{% endif %}"
+          type="email"
+          id="email"
+          name="email"
+          value="{{ form_data.get('email', '') }}"
+          placeholder="name@example.com"
+          required
+        >
+        <span class="field-error {% if not errors.get('email') %}hidden{% endif %}" id="err-email" data-server-error="{{ errors.get('email', '') }}">{{ errors.get('email', '') }}</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="phone">
+          Phone Number<span class="required-mark">*</span>
+        </label>
+        <input
+          class="form-input {% if errors.get('phone') %}has-error{% endif %}"
+          type="tel"
+          inputmode="numeric"
+          id="phone"
+          name="phone"
+          value="{{ form_data.get('phone', '') }}"
+          placeholder="+91 9876543210 or 9876543210"
+          required
+        >
+        <span class="field-error {% if not errors.get('phone') %}hidden{% endif %}" id="err-phone" data-server-error="{{ errors.get('phone', '') }}">{{ errors.get('phone', '') }}</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="college">
+          College or University<span class="required-mark">*</span>
+        </label>
+        <input
+          class="form-input {% if errors.get('college') %}has-error{% endif %}"
+          type="text"
+          id="college"
+          name="college"
+          value="{{ form_data.get('college', '') }}"
+          placeholder="Institute Name"
+          required
+        >
+        <span class="field-error {% if not errors.get('college') %}hidden{% endif %}" id="err-college" data-server-error="{{ errors.get('college', '') }}">{{ errors.get('college', '') }}</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="degree">
+          Degree and Branch<span class="required-mark">*</span>
+        </label>
+        <input
+          class="form-input {% if errors.get('degree') %}has-error{% endif %}"
+          type="text"
+          id="degree"
+          name="degree"
+          value="{{ form_data.get('degree', '') }}"
+          placeholder="e.g., B.Tech Computer Science"
+          required
+        >
+        <span class="field-error {% if not errors.get('degree') %}hidden{% endif %}" id="err-degree" data-server-error="{{ errors.get('degree', '') }}">{{ errors.get('degree', '') }}</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="graduation_year">
+          Graduation Year<span class="required-mark">*</span>
+        </label>
+        <input
+          class="form-input {% if errors.get('graduation_year') %}has-error{% endif %}"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          id="graduation_year"
+          name="graduation_year"
+          value="{{ form_data.get('graduation_year', '') }}"
+          placeholder="2026"
+          required
+        >
+        <span class="field-error {% if not errors.get('graduation_year') %}hidden{% endif %}" id="err-graduation_year" data-server-error="{{ errors.get('graduation_year', '') }}">{{ errors.get('graduation_year', '') }}</span>
+      </div>
+
+      <div class="form-field full-width">
+        <label class="form-label" for="cgpa_or_percentage">
+          CGPA or Percentage<span class="required-mark">*</span>
+        </label>
+        <input
+          class="form-input {% if errors.get('cgpa_or_percentage') %}has-error{% endif %}"
+          type="text"
+          inputmode="decimal"
+          id="cgpa_or_percentage"
+          name="cgpa_or_percentage"
+          value="{{ form_data.get('cgpa_or_percentage', '') }}"
+          placeholder="e.g., 8.4 CGPA or 84%"
+          required
+        >
+        <span class="field-error {% if not errors.get('cgpa_or_percentage') %}hidden{% endif %}" id="err-cgpa_or_percentage" data-server-error="{{ errors.get('cgpa_or_percentage', '') }}">{{ errors.get('cgpa_or_percentage', '') }}</span>
+      </div>
+
+      <div class="form-field full-width">
+        <div class="consent-box">
+          <label class="checkbox-row" for="consent_given">
+            <input
+              type="checkbox"
+              id="consent_given"
+              name="consent_given"
+              value="true"
+              {% if form_data.get('consent_given') %}checked{% endif %}
+            >
+            <span>
+              I consent to {{ settings.company_name }} processing my resume, technical skills,
+              assessment responses, and privacy-respecting integrity signals (browser focus, copy attempts,
+              and session IP consistency; no webcam or screen recording) for internship evaluation. Data is
+              retained for up to {{ settings.data_retention_days }} days in accordance with company policy.
+            </span>
+          </label>
+          {% if errors.get('consent_given') %}
+            <div class="field-error" style="margin-top: 8px;">{{ errors['consent_given'] }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <span class="field-hint">All fields marked with * are required.</span>
+      <button type="submit" id="register-submit-btn" class="btn btn-primary" disabled>Continue to Resume Upload</button>
+    </div>
+  </form>
+</section>
+<script src="/static/js/register_validation.js"></script>
+{% endblock %}

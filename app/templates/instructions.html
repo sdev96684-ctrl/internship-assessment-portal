@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Instructions | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Step 4: Assessment Overview and Instructions</h1>
+    <p class="card-subtitle">
+      Your profile, resume, and track selection have been recorded. Review the assessment details below.
+    </p>
+  </div>
+
+  <div class="alert alert-info status-banner" id="prep-status-banner" data-resume-status="{{ candidate.resume_status }}" data-exam-status="{{ candidate.exam_status }}">
+    <span class="status-pulse {% if candidate.exam_status in ['READY', 'MCQ_IN_PROGRESS'] %}is-ready{% endif %}"></span>
+    <div>
+      <strong>Preparation Status:</strong>
+      <span id="prep-status-text">
+        {% if candidate.exam_status == 'READY' %}
+          Exam questions are generated and ready. You may start Round 1 when ready.
+        {% elif candidate.exam_status == 'MCQ_IN_PROGRESS' %}
+          Round 1 is currently in progress. Click below to resume within your remaining time.
+        {% elif candidate.resume_status in ['UPLOADED', 'PARSING'] %}
+          Analysing resume in the background — you can start Aptitude and Theory immediately.
+        {% else %}
+          Tailored questions are preparing in the background — you can start immediately.
+        {% endif %}
+      </span>
+      <div style="margin-top: 8px; height: 6px; background: #dbeafe; border-radius: 999px; overflow: hidden; max-width: 360px;">
+        <div id="prep-progress-bar" style="height: 100%; background: #1d4ed8; transition: width 0.3s ease; width: {{ '100%' if candidate.exam_status in ['READY', 'MCQ_IN_PROGRESS'] else ('35%' if candidate.resume_status in ['UPLOADED', 'PARSING'] else '75%') }};"></div>
+      </div>
+    </div>
+  </div>
+
+  <dl class="summary-list">
+    <dt>Candidate</dt>
+    <dd>{{ candidate.full_name }} ({{ candidate.email }})</dd>
+
+    <dt>Academic Details</dt>
+    <dd>{{ candidate.degree }}, {{ candidate.college }} ({{ candidate.graduation_year }})</dd>
+
+    <dt>Selected Track</dt>
+    <dd><strong>{{ track_info.get('title', candidate.track) }}</strong></dd>
+
+    <dt>Resume File</dt>
+    <dd>{{ candidate.resume_original_name or "Uploaded" }} (Status: {{ candidate.resume_status }})</dd>
+
+    <dt>Skills (from resume)</dt>
+    <dd>
+      <div class="tag-list-readonly">
+        {% for tag in resume_skills %}
+          <span class="tag-chip">{{ tag }}</span>
+        {% else %}
+          <span class="field-hint">Extracting from resume...</span>
+        {% endfor %}
+      </div>
+    </dd>
+
+    <dt>Assessment Structure</dt>
+    <dd>
+      {% for sec in enabled_sections %}
+        <strong>{{ sec.label }}</strong> ({{ sec.question_count }} {% if sec.key == 'coding' %}Problems{% else %}Questions{% endif %}, {{ sec.time_limit_minutes }} min){% if not loop.last %} &nbsp;|&nbsp; {% endif %}
+      {% endfor %}
+    </dd>
+  </dl>
+
+  {% set resume_extracted = candidate.exam_status in ['READY', 'APTITUDE_IN_PROGRESS', 'THEORY_IN_PROGRESS', 'MCQ_IN_PROGRESS'] or candidate.resume_status in ['READY', 'FALLBACK', 'FAILED'] %}
+  <div class="alert alert-info" style="margin-top: 16px;">
+    <strong>Monitoring Notice:</strong>
+    Copy and screenshot attempts, tab and window focus changes, and coding activity are recorded during the assessment for human review. No webcam or screen recording is used.
+    <label style="display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; cursor: pointer;">
+      <input type="checkbox" id="monitoring-consent-checkbox" {% if candidate.exam_status == 'MCQ_IN_PROGRESS' %}checked{% endif %} {% if not resume_extracted %}disabled{% endif %}>
+      <span>I understand that copy/screenshot attempts, window focus changes, and code activity are recorded during this assessment.</span>
+    </label>
+    <p id="monitoring-wait-hint" class="field-hint" style="margin: 6px 0 0; {% if resume_extracted %}display: none;{% endif %}">
+      Start Exam will unlock automatically once your resume/CV extraction finishes.
+    </p>
+  </div>
+
+  <div class="form-actions">
+    <div style="display: flex; gap: 10px;">
+      <a href="/track" class="btn btn-secondary">Change Track</a>
+    </div>
+    <form method="post" action="/exam/start" style="margin: 0;">
+      <button
+        type="submit"
+        id="start-exam-btn"
+        class="btn btn-primary"
+        {% if not resume_extracted %}disabled{% endif %}
+      >
+        {% if candidate.exam_status == 'MCQ_IN_PROGRESS' %}
+          Resume MCQ Round
+        {% else %}
+          Start Exam
+        {% endif %}
+      </button>
+    </form>
+  </div>
+</section>
+<script>
+  (function () {
+    const cb = document.getElementById("monitoring-consent-checkbox");
+    const btn = document.getElementById("start-exam-btn");
+    const banner = document.getElementById("prep-status-banner");
+    const waitHint = document.getElementById("monitoring-wait-hint");
+    if (!cb || !btn || !banner) return;
+    function syncStartBtn() {
+      const st = banner.dataset.examStatus;
+      const rst = banner.dataset.resumeStatus;
+      const canStart =
+        st === "READY" ||
+        st === "APTITUDE_IN_PROGRESS" ||
+        st === "THEORY_IN_PROGRESS" ||
+        st === "MCQ_IN_PROGRESS" ||
+        rst === "READY" ||
+        rst === "FALLBACK" ||
+        rst === "FAILED" ||
+        !cb.disabled;
+      if (canStart) {
+        cb.disabled = false;
+        if (waitHint) waitHint.style.display = "none";
+      } else {
+        cb.disabled = true;
+        if (waitHint) waitHint.style.display = "block";
+      }
+      btn.disabled = !(canStart && cb.checked);
+    }
+    cb.addEventListener("change", syncStartBtn);
+    syncStartBtn();
+  })();
+</script>
+{% endblock %}

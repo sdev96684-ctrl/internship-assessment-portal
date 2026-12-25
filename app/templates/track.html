@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Select Internship Track | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Step 3: Select Internship Track</h1>
+    <p class="card-subtitle">
+      Choose the internship role you are applying for. Both the MCQ and coding rounds will be tailored to this track.
+    </p>
+  </div>
+
+  <form method="post" action="/track" novalidate>
+    <div class="track-grid">
+      {% for key, info in tracks.items() %}
+        <label class="track-option" for="track_{{ key }}">
+          <input
+            type="radio"
+            id="track_{{ key }}"
+            name="track"
+            value="{{ key }}"
+            {% if candidate.track == key %}checked{% endif %}
+          >
+          <div class="track-card">
+            <div class="track-header">
+              <span class="track-title">{{ info.title }}</span>
+              <span class="track-subtitle">{{ info.subtitle }}</span>
+            </div>
+            <p class="track-desc">{{ info.description }}</p>
+          </div>
+        </label>
+      {% endfor %}
+    </div>
+
+    {% if errors.get('track') %}
+      <div class="field-error" style="margin-top: 12px;">{{ errors['track'] }}</div>
+    {% endif %}
+
+    <div class="form-actions">
+      <a href="/resume" class="btn btn-secondary">Back to Resume</a>
+      <button type="submit" class="btn btn-primary">Save Track and Continue</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

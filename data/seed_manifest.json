@@ -1,0 +1,21 @@
+{
+  "mcq_bank": "data/seed_mcq.json",
+  "coding_bank": "data/seed_coding.json",
+  "extra_mcq_banks": [
+    "data/salesforce/mcq.json",
+    "data/dotnet/mcq.json"
+  ],
+  "extra_coding_banks": [
+    "data/salesforce/coding.json",
+    "data/dotnet/coding.json",
+    "data/seed_sql_slot.json",
+    "data/seed_track_code_python.json",
+    "data/seed_track_code_data_analyst.json",
+    "data/seed_track_code_ai_data_science.json",
+    "data/salesforce/apex_coding.json"
+  ],
+  "extra_theory_banks": [
+    "data/salesforce/theory.json",
+    "data/dotnet/theory.json"
+  ]
+}

@@ -1,0 +1,130 @@
+{% macro icon(name, size=20, cls="") -%}
+<svg width="{{ size }}" height="{{ size }}" class="{{ cls }}" aria-hidden="true"><use href="#icon-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro chip(text, tone="neutral", icon_name="") -%}
+<span class="chip chip-{{ tone }}">
+  {% if icon_name %}{{ icon(icon_name, 14) }}{% endif %}
+  <span>{{ text }}</span>
+</span>
+{%- endmacro %}
+
+{% macro avatar(name, index=0) -%}
+{% set initials = (name or "?")[:2] | upper %}
+{% set bucket = (name | length + index) % 5 %}
+<span class="avatar-badge avatar-bg-{{ bucket }}" aria-hidden="true">{{ initials }}</span>
+{%- endmacro %}
+
+{% macro kpi_card(label, value, icon_name="users", delta="", delta_tone="info", caption="") -%}
+<div class="kpi-card">
+  <div class="kpi-head">
+    <span class="kpi-icon-chip">{{ icon(icon_name, 18) }}</span>
+    <span class="kpi-label">{{ label }}</span>
+  </div>
+  <div class="kpi-row">
+    <span class="kpi-value" data-countup="{{ value }}">{{ value }}</span>
+    <div class="kpi-meta">
+      {% if delta %}
+        <span class="chip chip-{{ delta_tone }}">
+          {% if delta_tone == 'success' %}{{ icon('arrow-up-right', 13) }}{% elif delta_tone == 'danger' %}{{ icon('arrow-down-right', 13) }}{% endif %}
+          <span>{{ delta }}</span>
+        </span>
+      {% endif %}
+      {% if caption %}<span class="kpi-caption">{{ caption }}</span>{% endif %}
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro progress_bar(pct, tone="primary", aria_label="") -%}
+<div class="progress-track" role="progressbar" aria-label="{{ aria_label or ('Score ' ~ pct ~ '%') }}" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-fill is-{{ tone }}" style="width: {{ pct }}%;"></div>
+</div>
+{%- endmacro %}
+
+{% macro score_bar(label, score_text, pct, weight="") -%}
+<div class="metric-row">
+  <div class="metric-label-line">
+    <span>{{ label }}{% if weight %} <span class="field-hint">({{ weight }})</span>{% endif %}</span>
+    <strong class="mono">{{ score_text }}</strong>
+  </div>
+  {{ progress_bar(pct, "primary") }}
+</div>
+{%- endmacro %}
+
+{% macro list_row(href, name, subtitle, right_text="", idx=0) -%}
+<a class="list-row-link" href="{{ href }}">
+  <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+    {{ avatar(name, idx) }}
+    <div style="min-width: 0;">
+      <div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ name }}</div>
+      <div class="field-hint" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ subtitle }}</div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+    {% if right_text %}<span class="chip chip-info mono">{{ right_text }}</span>{% endif %}
+    {{ icon('chevron-right', 18) }}
+  </div>
+</a>
+{%- endmacro %}
+
+{% macro cta_card(title, message, button_label, button_href, icon_name="clipboard-check") -%}
+<div class="cta-card">
+  <span class="kpi-icon-chip" style="width: 48px; height: 48px;">{{ icon(icon_name, 24) }}</span>
+  <div>
+    <h3 class="card-title" style="font-size: var(--text-md);">{{ title }}</h3>
+    <p class="card-subtitle">{{ message }}</p>
+  </div>
+  <a href="{{ button_href }}" class="btn btn-primary">{{ button_label }}</a>
+</div>
+{%- endmacro %}
+
+{% macro empty_state(title, message, action_label="", action_href="") -%}
+<div class="ui-card" style="text-align: center; padding: var(--space-8);">
+  <h3 class="card-title">{{ title }}</h3>
+  <p class="card-subtitle" style="margin-bottom: var(--space-4);">{{ message }}</p>
+  {% if action_label and action_href %}
+    <a href="{{ action_href }}" class="btn btn-primary">{{ action_label }}</a>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro error_state(title, message, retry_href="") -%}
+<div class="ui-card" style="border-color: var(--color-danger-tint);">
+  <h3 class="card-title" style="color: var(--color-danger-text);">{{ title }}</h3>
+  <p class="card-subtitle" style="margin-bottom: var(--space-3);">{{ message }}</p>
+  {% if retry_href %}
+    <a href="{{ retry_href }}" class="btn btn-secondary">Retry</a>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro loading_state(rows=3) -%}
+<div class="ui-card" style="display: grid; gap: var(--space-3);" aria-busy="true">
+  {% for _ in range(rows) %}
+    <div class="skeleton-block" style="height: 22px; width: {{ 95 - loop.index0 * 12 }}%;"></div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro tabs(items) -%}
+<nav class="ui-tabs" aria-label="Section tabs">
+  {% for t in items %}
+    <a href="{{ t.href }}" class="ui-tab {% if t.active %}is-active{% endif %}" {% if t.active %}aria-current="page"{% endif %}>{{ t.label }}</a>
+  {% endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro pagination(page, total_pages, base_url) -%}
+{% if total_pages > 1 %}
+<nav aria-label="Pagination" style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+  {% if page > 1 %}
+    <a class="btn btn-secondary" href="{{ base_url }}page={{ page - 1 }}">Previous</a>
+  {% endif %}
+  <span class="field-hint mono">Page {{ page }} of {{ total_pages }}</span>
+  {% if page < total_pages %}
+    <a class="btn btn-secondary" href="{{ base_url }}page={{ page + 1 }}">Next</a>
+  {% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}

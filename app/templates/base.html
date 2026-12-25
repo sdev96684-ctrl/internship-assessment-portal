@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ request.state.csrf_token | default('') }}">
+  <title>{% block title %}{{ settings.app_name }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#2563EB"/>
+          <path d="M10 21L16 10L22 21H10Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-company">{{ settings.company_name }}</span>
+          <span class="brand-portal">{{ settings.app_name }}</span>
+        </span>
+      </a>
+      <span class="topbar-meta">Candidate Assessment</span>
+    </div>
+  </header>
+
+  <main class="{% block container_class %}page-container{% endblock %}">
+    {% set steps = stepper_steps if stepper_steps is defined else [
+      (1, "Details"),
+      (2, "Resume"),
+      (3, "Track"),
+      (4, "Aptitude"),
+      (5, "Theory"),
+      (6, "Technical MCQ"),
+      (7, "Coding"),
+      (8, "Complete")
+    ] %}
+    <nav class="stepper" aria-label="Assessment progress">
+      {% for step_num, step_label in steps %}
+        {% set state_class = "is-active" if current_step == step_num else ("is-done" if current_step > step_num else "") %}
+        <div class="step-item {{ state_class }}" {% if current_step == step_num %}aria-current="step"{% endif %}>
+          <span class="step-badge">
+            {% if current_step > step_num %}
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            {% else %}
+              {{ step_num }}
+            {% endif %}
+          </span>
+          <span class="step-label">{{ step_label }}</span>
+        </div>
+      {% endfor %}
+    </nav>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    (function () {
+      const meta = document.querySelector('meta[name="csrf-token"]');
+      const token = meta ? meta.getAttribute("content") : "";
+      if (!token) return;
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('form[method="post"], form[method="POST"]').forEach(function (form) {
+          if (!form.querySelector('input[name="csrf_token"]')) {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "csrf_token";
+            input.value = token;
+            form.appendChild(input);
+          }
+        });
+      });
+      const origFetch = window.fetch;
+      window.fetch = function (resource, init) {
+        const opts = init ? Object.assign({}, init) : {};
+        const method = (opts.method || "GET").toUpperCase();
+        if (!["GET", "HEAD", "OPTIONS", "TRACE"].includes(method)) {
+          opts.headers = Object.assign({}, opts.headers || {}, { "X-CSRF-Token": token });
+        }
+        return origFetch.call(this, resource, opts);
+      };
+    })();
+  </script>
+  <script src="/static/js/main.js?v=20261225"></script>
+</body>
+</html>

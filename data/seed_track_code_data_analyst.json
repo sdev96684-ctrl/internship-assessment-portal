@@ -1,0 +1,722 @@
+[
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_currency_clean",
+    "concept_tags": [
+      "cleaning",
+      "aggregation"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Dirty Currency Revenue Cleaner",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV lines 'region,amount' where amount may contain '$', commas, spaces, or blanks. Sum valid amounts per region and print sorted 'region:total' (2 decimals).",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv,re\nr=csv.DictReader(l for l in sys.stdin if l.strip())\ntot={}\nfor row in r:\n raw=(row['amount'] or '').replace('$','').replace(',','').strip()\n if not raw: continue\n try: val=float(raw)\n except ValueError: continue\n k=row['region'].strip().title()\n tot[k]=tot.get(k,0.0)+val\nfor k in sorted(tot): print(f'{k}:{tot[k]:.2f}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "region,amount\nnorth,$1,200.50\nNORTH, 99.50\nsouth,\nsouth,abc",
+        "output": "North:100.50"
+      },
+      {
+        "input": "region,amount\neast,$50\nwest,$25.25",
+        "output": "East:50.00\nWest:25.25"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "region,amount\na,10\na,20",
+        "output": "A:30.00"
+      },
+      {
+        "input": "region,amount\n x , $100 \nX,50",
+        "output": "X:150.00"
+      },
+      {
+        "input": "region,amount\nN,0\nS,$0.00",
+        "output": "N:0.00\nS:0.00"
+      },
+      {
+        "input": "region,amount\nr1,$1,000\nr2,$2,000",
+        "output": "R1:1.00\nR2:2.00"
+      },
+      {
+        "input": "region,amount\nwest,12.345",
+        "output": "West:12.35"
+      },
+      {
+        "input": "region,amount\nA,bad\nB,1.5",
+        "output": "B:1.50"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_kpi_summary",
+    "concept_tags": [
+      "kpis",
+      "aggregation"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Order KPI Summary Report",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV 'order_id,status,amount'. For completed orders print 'count=N', 'revenue=X.XX', 'aov=Y.YY'.",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nr=csv.DictReader(l for l in sys.stdin if l.strip())\nvals=[float(row['amount']) for row in r if row['status'].strip().lower()=='completed']\ncnt=len(vals); rev=sum(vals); aov=rev/cnt if cnt else 0.0\nprint(f'count={cnt}')\nprint(f'revenue={rev:.2f}')\nprint(f'aov={aov:.2f}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "order_id,status,amount\n1,completed,100\n2,cancelled,500\n3,COMPLETED,200",
+        "output": "count=2\nrevenue=300.00\naov=150.00"
+      },
+      {
+        "input": "order_id,status,amount\n1,refunded,50",
+        "output": "count=0\nrevenue=0.00\naov=0.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "order_id,status,amount\n1,completed,10.5",
+        "output": "count=1\nrevenue=10.50\naov=10.50"
+      },
+      {
+        "input": "order_id,status,amount\n1,completed,10\n2,completed,20\n3,completed,30",
+        "output": "count=3\nrevenue=60.00\naov=20.00"
+      },
+      {
+        "input": "order_id,status,amount\n1,open,99",
+        "output": "count=0\nrevenue=0.00\naov=0.00"
+      },
+      {
+        "input": "order_id,status,amount\n1,completed,0",
+        "output": "count=1\nrevenue=0.00\naov=0.00"
+      },
+      {
+        "input": "order_id,status,amount\n1,completed,99.99\n2,completed,0.01",
+        "output": "count=2\nrevenue=100.00\naov=50.00"
+      },
+      {
+        "input": "order_id,status,amount\n1,completed,7\n2,completed,8",
+        "output": "count=2\nrevenue=15.00\naov=7.50"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_churn_rate",
+    "concept_tags": [
+      "cohorts",
+      "metrics"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Customer Churn Rate By Plan",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV 'plan,active' (active is 1 or 0). Print churn percentage (active==0 / total * 100, 2 decimals) sorted by plan as 'plan:pct'.",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nfrom collections import defaultdict\nr=csv.DictReader(l for l in sys.stdin if l.strip())\ntot=defaultdict(int); ch=defaultdict(int)\nfor row in r:\n pl=row['plan'].strip()\n tot[pl]+=1\n if row['active'].strip()=='0': ch[pl]+=1\nfor pl in sorted(tot): print(f'{pl}:{(100.0*ch[pl]/tot[pl]):.2f}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "plan,active\nPro,1\nPro,0\nBasic,1\nBasic,1",
+        "output": "Basic:0.00\nPro:50.00"
+      },
+      {
+        "input": "plan,active\nFree,0\nFree,0",
+        "output": "Free:100.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "plan,active\nA,1",
+        "output": "A:0.00"
+      },
+      {
+        "input": "plan,active\nA,0",
+        "output": "A:100.00"
+      },
+      {
+        "input": "plan,active\nX,1\nX,0\nX,0",
+        "output": "X:66.67"
+      },
+      {
+        "input": "plan,active\nB,1\nA,0",
+        "output": "A:100.00\nB:0.00"
+      },
+      {
+        "input": "plan,active\nP,1\nP,1\nP,0",
+        "output": "P:33.33"
+      },
+      {
+        "input": "plan,active\nZ,0\nZ,1",
+        "output": "Z:50.00"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_trimmed_mean",
+    "concept_tags": [
+      "statistics",
+      "outliers"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Trimmed Mean Robust Metric",
+    "statement": "Python 3 (write from scratch; no starter code). Read space-separated floats. Drop the single smallest and single largest value when n>=3, then print mean rounded to 2 decimals.",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nvals=sorted(map(float,sys.stdin.read().split()))\nif len(vals)>=3: vals=vals[1:-1]\nprint(f'{(sum(vals)/len(vals)):.2f}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "1 10 20 30 1000",
+        "output": "20.00"
+      },
+      {
+        "input": "5 15",
+        "output": "10.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "10",
+        "output": "10.00"
+      },
+      {
+        "input": "1 2 3",
+        "output": "2.00"
+      },
+      {
+        "input": "100 10 10 10 0",
+        "output": "10.00"
+      },
+      {
+        "input": "-10 0 10 20",
+        "output": "5.00"
+      },
+      {
+        "input": "5 5 5 5",
+        "output": "5.00"
+      },
+      {
+        "input": "2 4 6 8",
+        "output": "5.00"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_pivot_quarter",
+    "concept_tags": [
+      "pivot",
+      "aggregation"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Pivot Channel By Quarter",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV 'channel,quarter,rev'. Print sorted 'channel|Q1=X,Q2=Y' totals (integer rounding or 2 decimals).",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nfrom collections import defaultdict\nr=csv.DictReader(l for l in sys.stdin if l.strip())\nd=defaultdict(lambda:{'Q1':0.0,'Q2':0.0})\nfor row in r:\n d[row['channel']][row['quarter']]+=float(row['rev'])\nfor ch in sorted(d): print(f\"{ch}|Q1={d[ch]['Q1']:.2f},Q2={d[ch]['Q2']:.2f}\")\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "channel,quarter,rev\nweb,Q1,10\nweb,Q2,20\napp,Q1,5",
+        "output": "app|Q1=5.00,Q2=0.00\nweb|Q1=10.00,Q2=20.00"
+      },
+      {
+        "input": "channel,quarter,rev\nweb,Q1,100",
+        "output": "web|Q1=100.00,Q2=0.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "channel,quarter,rev\na,Q2,7.5",
+        "output": "a|Q1=0.00,Q2=7.50"
+      },
+      {
+        "input": "channel,quarter,rev\nb,Q1,1\na,Q1,2\na,Q2,3",
+        "output": "a|Q1=2.00,Q2=3.00\nb|Q1=1.00,Q2=0.00"
+      },
+      {
+        "input": "channel,quarter,rev\nx,Q1,0",
+        "output": "x|Q1=0.00,Q2=0.00"
+      },
+      {
+        "input": "channel,quarter,rev\nw,Q1,10\nw,Q1,15",
+        "output": "w|Q1=25.00,Q2=0.00"
+      },
+      {
+        "input": "channel,quarter,rev\nc,Q2,50\nc,Q2,25",
+        "output": "c|Q1=0.00,Q2=75.00"
+      },
+      {
+        "input": "channel,quarter,rev\nm,Q1,4\nm,Q2,6",
+        "output": "m|Q1=4.00,Q2=6.00"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_rolling_avg",
+    "concept_tags": [
+      "time_series",
+      "window"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Rolling 3-Day Sales Average",
+    "statement": "Python 3 (write from scratch; no starter code). Read comma-separated numbers. Output trailing 3-element average at each position rounded to 2 decimals, comma-separated.",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nvals=list(map(float,sys.stdin.read().strip().split(',')))\nout=[f'{sum(vals[max(0,i-2):i+1])/len(vals[max(0,i-2):i+1]):.2f}' for i in range(len(vals))]\nprint(','.join(out))\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "10,20,30,40",
+        "output": "10.00,15.00,20.00,30.00"
+      },
+      {
+        "input": "5,15",
+        "output": "5.00,10.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "10",
+        "output": "10.00"
+      },
+      {
+        "input": "0,0,0",
+        "output": "0.00,0.00,0.00"
+      },
+      {
+        "input": "1,2,3,4,5",
+        "output": "1.00,1.50,2.00,3.00,4.00"
+      },
+      {
+        "input": "10,0,20,30",
+        "output": "10.00,5.00,10.00,16.67"
+      },
+      {
+        "input": "100,200,300",
+        "output": "100.00,150.00,200.00"
+      },
+      {
+        "input": "3,6,9,12",
+        "output": "3.00,4.50,6.00,9.00"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_iqr_outliers",
+    "concept_tags": [
+      "statistics",
+      "outliers"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Median Absolute Deviation Outliers",
+    "statement": "Python 3 (write from scratch; no starter code). Read space-separated numbers. Compute Q1 (median of lower half) and Q3 (median of upper half), print count of values < Q1 - 1.5*IQR or > Q3 + 1.5*IQR.",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,statistics\nv=sorted(map(float,sys.stdin.read().split()))\nn=len(v); m=n//2\nlo=v[:m]; hi=v[m:] if n%2==0 else v[m+1:]\nq1=statistics.median(lo); q3=statistics.median(hi); iqr=q3-q1\nprint(sum(1 for x in v if x<q1-1.5*iqr or x>q3+1.5*iqr))\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "10 11 12 13 14 15 100",
+        "output": "1"
+      },
+      {
+        "input": "1 2 3 4 5 6",
+        "output": "0"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "-100 10 11 12 13 14",
+        "output": "1"
+      },
+      {
+        "input": "5 5 5 5",
+        "output": "0"
+      },
+      {
+        "input": "1 2 3 4 5 6 7 50",
+        "output": "1"
+      },
+      {
+        "input": "10 12 14 16",
+        "output": "0"
+      },
+      {
+        "input": "0 0 0 0 100",
+        "output": "0"
+      },
+      {
+        "input": "2 3 4 5 6 7",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_null_report",
+    "concept_tags": [
+      "data_quality",
+      "cleaning"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Missing Value Column Report",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV with header. Print 'col:missing_count' for every column in header order (empty or 'NA' or 'NULL' counts as missing).",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nlines=[l for l in sys.stdin if l.strip()]\nr=csv.DictReader(lines)\nmiss={c:0 for c in r.fieldnames}\nfor row in r:\n for c in r.fieldnames:\n  if (row[c] or '').strip().upper() in ('','NA','NULL'): miss[c]+=1\nfor c in r.fieldnames: print(f'{c}:{miss[c]}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "a,b,c\n1,NA,3\n,2,null",
+        "output": "a:1\nb:1\nc:1"
+      },
+      {
+        "input": "x,y\n1,2\n3,4",
+        "output": "x:0\ny:0"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "a,b\nNA,NA",
+        "output": "a:1\nb:1"
+      },
+      {
+        "input": "k,v\n1,\n2,na",
+        "output": "k:0\nv:2"
+      },
+      {
+        "input": "c1,c2\nhello,world",
+        "output": "c1:0\nc2:0"
+      },
+      {
+        "input": "a,b\nNULL,1\n2,NULL",
+        "output": "a:1\nb:1"
+      },
+      {
+        "input": "x\n\n\n1",
+        "output": "x:0"
+      },
+      {
+        "input": "p,q\n1,2\n,NA",
+        "output": "p:1\nq:1"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_funnel_rates",
+    "concept_tags": [
+      "funnels",
+      "kpis"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Funnel Conversion Step Rates",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV 'stage,users' in funnel order. Print 'stage:pct' conversion vs previous stage (first stage is 100.00).",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nr=list(csv.DictReader(l for l in sys.stdin if l.strip()))\nprev=None\nfor row in r:\n u=float(row['users'])\n pct=100.0 if prev is None else (100.0*u/prev if prev else 0.0)\n print(f\"{row['stage']}:{pct:.2f}\")\n prev=u\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "stage,users\nvisit,1000\nsignup,250\nbuy,50",
+        "output": "visit:100.00\nsignup:25.00\nbuy:20.00"
+      },
+      {
+        "input": "stage,users\na,100\nb,50",
+        "output": "a:100.00\nb:50.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "stage,users\nx,0\ny,0",
+        "output": "x:100.00\ny:0.00"
+      },
+      {
+        "input": "stage,users\nvisit,500",
+        "output": "visit:100.00"
+      },
+      {
+        "input": "stage,users\ns1,200\ns2,100\ns3,25",
+        "output": "s1:100.00\ns2:50.00\ns3:25.00"
+      },
+      {
+        "input": "stage,users\na,10\nb,10",
+        "output": "a:100.00\nb:100.00"
+      },
+      {
+        "input": "stage,users\na,40\nb,10\nc,5",
+        "output": "a:100.00\nb:25.00\nc:50.00"
+      },
+      {
+        "input": "stage,users\nstart,80\nend,20",
+        "output": "start:100.00\nend:25.00"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_top_product",
+    "concept_tags": [
+      "ranking",
+      "aggregation"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Top Product Per Category",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV 'category,product,sales'. Print sorted 'category:product' for highest sales (tie-break: lexicographically smaller product).",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nr=csv.DictReader(l for l in sys.stdin if l.strip())\nbest={}\nfor row in r:\n c,pr,s=row['category'],row['product'],float(row['sales'])\n if c not in best or s>best[c][0] or (s==best[c][0] and pr<best[c][1]): best[c]=(s,pr)\nfor c in sorted(best): print(f'{c}:{best[c][1]}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "category,product,sales\nTech,Phone,500\nTech,Laptop,800\nHome,Lamp,100",
+        "output": "Home:Lamp\nTech:Laptop"
+      },
+      {
+        "input": "category,product,sales\nA,z,10\nA,a,10",
+        "output": "A:a"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "category,product,sales\nX,p,1",
+        "output": "X:p"
+      },
+      {
+        "input": "category,product,sales\nB,b,20\nA,a,30",
+        "output": "A:a\nB:b"
+      },
+      {
+        "input": "category,product,sales\nC,m,5\nC,n,9",
+        "output": "C:n"
+      },
+      {
+        "input": "category,product,sales\nT,x,0\nT,y,0",
+        "output": "T:x"
+      },
+      {
+        "input": "category,product,sales\nK,p1,100\nK,p2,99",
+        "output": "K:p1"
+      },
+      {
+        "input": "category,product,sales\nZ,item,42",
+        "output": "Z:item"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_weighted_avg",
+    "concept_tags": [
+      "metrics",
+      "math"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Weighted Average Score Calculator",
+    "statement": "Python 3 (write from scratch; no starter code). Read CSV 'value,weight'. Print weighted average rounded to 2 decimals (0.00 if total weight is 0).",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys,csv\nr=csv.DictReader(l for l in sys.stdin if l.strip())\nnum=0.0; den=0.0\nfor row in r:\n v,w=float(row['value']),float(row['weight'])\n num+=v*w; den+=w\nprint(f'{(num/den if den else 0.0):.2f}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "value,weight\n80,0.4\n90,0.6",
+        "output": "86.00"
+      },
+      {
+        "input": "value,weight\n10,0",
+        "output": "0.00"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "value,weight\n100,1",
+        "output": "100.00"
+      },
+      {
+        "input": "value,weight\n50,2\n100,2",
+        "output": "75.00"
+      },
+      {
+        "input": "value,weight\n0,5\n10,5",
+        "output": "5.00"
+      },
+      {
+        "input": "value,weight\n70,1\n80,3",
+        "output": "77.50"
+      },
+      {
+        "input": "value,weight\n20,0.2\n40,0.8",
+        "output": "36.00"
+      },
+      {
+        "input": "value,weight\n5,10",
+        "output": "5.00"
+      }
+    ]
+  },
+  {
+    "track": "data_analyst",
+    "category": "data_analysis",
+    "problem_type": "python",
+    "slot": "track_code",
+    "language": "python",
+    "estimated_minutes": 16,
+    "concept_tag": "da_domain_freq",
+    "concept_tags": [
+      "text",
+      "aggregation"
+    ],
+    "difficulty": "medium",
+    "difficulty_level": 4,
+    "primary_skill": "Pandas and Data Cleaning",
+    "title": "Email Domain Frequency Table",
+    "statement": "Python 3 (write from scratch; no starter code). Read one email per line (ignore blanks/invalid without '@'). Print top counts 'domain:count' sorted by (-count, domain).",
+    "input_format": "Structured CSV/text on stdin.",
+    "output_format": "Deterministic stdout.",
+    "constraints": "Deterministic stdin/stdout; standard execution limits apply.",
+    "starter_code": "",
+    "reference_solution": "import sys\nfrom collections import Counter\nc=Counter()\nfor l in sys.stdin:\n s=l.strip().lower()\n if '@' in s: c[s.split('@',1)[1]]+=1\nfor d,n in sorted(c.items(), key=lambda x:(-x[1],x[0])): print(f'{d}:{n}')\n",
+    "approach_notes": "Use stdlib csv/collections/statistics cleanly with edge-case guards.",
+    "sample_cases": [
+      {
+        "input": "a@gmail.com\nB@GMAIL.COM\nc@yahoo.com",
+        "output": "gmail.com:2\nyahoo.com:1"
+      },
+      {
+        "input": "x@co.io\ny@ab.io",
+        "output": "ab.io:1\nco.io:1"
+      }
+    ],
+    "hidden_cases": [
+      {
+        "input": "invalid\na@b.com",
+        "output": "b.com:1"
+      },
+      {
+        "input": "u@x.com\nv@x.com\nw@x.com",
+        "output": "x.com:3"
+      },
+      {
+        "input": "a@a.com",
+        "output": "a.com:1"
+      },
+      {
+        "input": "1@b.com\n2@a.com",
+        "output": "a.com:1\nb.com:1"
+      },
+      {
+        "input": "p@q.org\nr@q.org\ns@z.org",
+        "output": "q.org:2\nz.org:1"
+      },
+      {
+        "input": "m@n.net",
+        "output": "n.net:1"
+      }
+    ]
+  }
+]

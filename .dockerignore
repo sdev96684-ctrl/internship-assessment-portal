@@ -1,0 +1,16 @@
+.venv
+.git
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+portal.db
+portal.db-shm
+portal.db-wal
+test_*.db
+uploads/
+data/chroma_db/
+.env
+.env.*
+!.env.example
+logs/

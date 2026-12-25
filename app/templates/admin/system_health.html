@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import chip, kpi_card %}
+
+{% block content %}
+<div class="admin-header-row" style="margin-bottom: var(--space-4);">
+  <div>
+    <h1 class="page-title" style="margin: 0;">System Health</h1>
+    <p class="field-hint" style="margin: var(--space-1) 0 0;">Live database, question pool, background job queue, and AI pipeline readiness.</p>
+  </div>
+</div>
+
+<div class="kpi-grid" style="margin-bottom: var(--space-4);">
+  {{ kpi_card("Database", db_info.dialect ~ (" (" ~ db_info.journal_mode ~ ")" if db_info.journal_mode else ""), "cpu", "OK" if db_info.ok else "Error", "success" if db_info.ok else "danger") }}
+  {{ kpi_card("Pool Health", (pool_health.tracks | length - pool_health.critical_tracks) ~ "/" ~ (pool_health.tracks | length) ~ " Ready", "shield-check", (pool_health.critical_tracks ~ " critical") if pool_health.critical_tracks else "All selectable", "danger" if pool_health.critical_tracks else "success") }}
+  {{ kpi_card("Pending Jobs", job_stats.pending, "clock", (job_stats.failed ~ " failed") if job_stats.failed else "Queue clear", "danger" if job_stats.failed else "success") }}
+  {{ kpi_card("AI Resume Gen (7d)", ai_stats.pct ~ "%", "activity", ai_stats.ok ~ " of " ~ ai_stats.total ~ " exams", "success" if ai_stats.pct >= 70 else "warning") }}
+</div>
+
+<div class="detail-two-col" style="align-items: start; margin-bottom: var(--space-4);">
+  <section class="ui-card">
+    <h3 class="card-title">Background Job Queue</h3>
+    <div style="display: grid; gap: var(--space-2);">
+      <div style="display: flex; justify-content: space-between;"><span>Pending / Queued</span><strong class="mono">{{ job_stats.pending }}</strong></div>
+      <div style="display: flex; justify-content: space-between;"><span>Running</span><strong class="mono">{{ job_stats.running }}</strong></div>
+      <div style="display: flex; justify-content: space-between;"><span>Failed</span><strong class="mono">{{ job_stats.failed }}</strong></div>
+      <div style="display: flex; justify-content: space-between;"><span>Completed (24h)</span><strong class="mono">{{ job_stats.completed_24h }}</strong></div>
+    </div>
+    <div style="margin-top: var(--space-3);">
+      <a class="btn btn-secondary" href="/admin/jobs">Open Background Jobs</a>
+    </div>
+  </section>
+
+  <section class="ui-card">
+    <h3 class="card-title">Shared SQL &amp; Track Pools</h3>
+    <div style="display: grid; gap: var(--space-2);">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span>Shared SQL Coding Pool</span>
+        {{ chip(pool_health.shared_sql_count ~ " active (" ~ pool_health.shared_sql_status ~ ")", "success" if pool_health.shared_sql_status == "ok" else ("warning" if pool_health.shared_sql_status == "warning" else "danger")) }}
+      </div>
+      {% for tr in pool_health.tracks %}
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span>{{ tr.title }}</span>
+        {{ chip(tr.overall | title, "success" if tr.overall == "ok" else ("warning" if tr.overall == "warning" else "danger")) }}
+      </div>
+      {% endfor %}
+    </div>
+    <div style="margin-top: var(--space-3);">
+      <a class="btn btn-secondary" href="/admin/pool-health">Open Pool Health Details</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

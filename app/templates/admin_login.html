@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ request.state.csrf_token | default('') }}">
+  <title>Admin Sign In | {{ settings.app_name }}</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <main class="admin-login-shell">
+    <section class="card admin-login-card">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+        <span class="brand-mark-box" aria-hidden="true">C</span>
+        <div>
+          <h1 class="card-title" style="font-size: var(--text-lg);">Admin Sign In</h1>
+          <p class="card-subtitle">{{ settings.company_name }}</p>
+        </div>
+      </div>
+
+      {% if error %}
+        <div class="alert alert-danger" style="margin-bottom: 16px;" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" action="/admin/login" style="display: grid; gap: 14px;">
+        <div>
+          <label class="kpi-label" for="username" style="display: block; margin-bottom: 6px;">Username</label>
+          <input class="form-input" type="text" id="username" name="username" required autofocus>
+        </div>
+        <div>
+          <label class="kpi-label" for="password" style="display: block; margin-bottom: 6px;">Password</label>
+          <input class="form-input" type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Sign In</button>
+      </form>
+    </section>
+  </main>
+  <script src="/static/js/admin/shell.js"></script>
+</body>
+</html>

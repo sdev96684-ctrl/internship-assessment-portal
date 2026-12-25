@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Preparing Technical MCQ | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card" style="max-width: 640px; margin: 40px auto;">
+  <div class="card-header">
+    <h1 class="card-title">Preparing Your Technical Questions</h1>
+    <p class="card-subtitle">
+      Personalizing your technical MCQ section from your resume. This will take at most {{ wait_cap_seconds | int }} seconds.
+    </p>
+  </div>
+
+  <div class="alert alert-info status-banner" id="mcq-prep-banner">
+    <span class="status-pulse"></span>
+    <div>
+      <strong>Status:</strong>
+      <span id="mcq-prep-text">Finalizing personalized technical questions...</span>
+      <div style="margin-top: 8px; height: 6px; background: #dbeafe; border-radius: 999px; overflow: hidden; max-width: 360px;">
+        <div id="mcq-prep-bar" style="height: 100%; background: #1d4ed8; transition: width 0.3s ease; width: 45%;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    const startMs = Date.now();
+    const maxWaitMs = {{ (wait_cap_seconds * 1000) | int }};
+    const bar = document.getElementById("mcq-prep-bar");
+    const txt = document.getElementById("mcq-prep-text");
+
+    async function poll() {
+      const elapsedMs = Date.now() - startMs;
+      const pct = Math.min(95, Math.round(45 + (elapsedMs / Math.max(1000, maxWaitMs)) * 50));
+      if (bar) bar.style.width = pct + "%";
+
+      if (elapsedMs >= maxWaitMs) {
+        if (txt) txt.textContent = "Opening Technical MCQ section...";
+        window.location.href = "/exam/mcq?proceed=1";
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/mcq/prep-status", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.ready) {
+            if (bar) bar.style.width = "100%";
+            if (txt) txt.textContent = "Technical questions ready. Redirecting...";
+            window.location.href = "/exam/mcq?proceed=1";
+            return;
+          }
+        }
+      } catch (_err) {
+        // Keep polling until maxWaitMs
+      }
+      setTimeout(poll, 1000);
+    }
+
+    setTimeout(poll, 1000);
+  })();
+</script>
+{% endblock %}

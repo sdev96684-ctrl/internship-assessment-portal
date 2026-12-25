@@ -1,0 +1,1256 @@
+[
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F01",
+    "review_status": "approved",
+    "question_text": "Where is a value-type field declared inside a C# class stored at runtime?",
+    "options": [
+      "Inline inside the class instance on the managed heap",
+      "In a separate unmanaged OS thread table",
+      "Inside the static metadata assembly only",
+      "As a boxed System.Object on the stack"
+    ],
+    "correct_index": 0,
+    "explanation": "F01: value types are stored inline where declared; fields of classes live on the heap."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F01",
+    "review_status": "approved",
+    "question_text": "What happens when you assign one reference-type variable to another in C#?",
+    "options": [
+      "Both variables refer to the same heap object",
+      "The heap object is deep-copied automatically",
+      "The original variable becomes null",
+      "A compile error occurs unless ref is used"
+    ],
+    "correct_index": 0,
+    "explanation": "F01: reference-type assignment copies the reference."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F02",
+    "review_status": "approved",
+    "question_text": "What exception is thrown when unboxing an object containing an int directly to a double?",
+    "options": [
+      "InvalidCastException",
+      "NullReferenceException",
+      "ArgumentOutOfRangeException",
+      "FormatException"
+    ],
+    "correct_index": 0,
+    "explanation": "F02: unboxing to the wrong type throws InvalidCastException."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F02",
+    "review_status": "approved",
+    "question_text": "What does boxing do in C#?",
+    "options": [
+      "Wraps a value type in a System.Object allocation on the heap",
+      "Converts a string to a UTF-8 byte array",
+      "Compiles C# code into native assembly",
+      "Marks a class as immutable"
+    ],
+    "correct_index": 0,
+    "explanation": "F02: boxing allocates an object wrapper on the heap."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F03",
+    "review_status": "approved",
+    "question_text": "Which access modifier restricts access to derived classes within the same assembly only?",
+    "options": [
+      "private protected",
+      "protected internal",
+      "internal",
+      "protected"
+    ],
+    "correct_index": 0,
+    "explanation": "F03: private protected = derived AND same assembly."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F03",
+    "review_status": "approved",
+    "question_text": "Which access modifier allows access from any code in the same assembly OR derived classes in another assembly?",
+    "options": [
+      "protected internal",
+      "private protected",
+      "private",
+      "public"
+    ],
+    "correct_index": 0,
+    "explanation": "F03: protected internal = derived OR same assembly."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F04",
+    "review_status": "approved",
+    "question_text": "Why is StringBuilder preferred over string concatenation inside a large loop?",
+    "options": [
+      "StringBuilder mutates an internal buffer instead of allocating a new string each iteration",
+      "StringBuilder stores text in unmanaged stack memory only",
+      "string cannot hold more than 256 characters",
+      "StringBuilder skips Unicode encoding validation"
+    ],
+    "correct_index": 0,
+    "explanation": "F04: string is immutable; StringBuilder mutates its buffer."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F04",
+    "review_status": "approved",
+    "question_text": "What does calling s.ToUpper() on a C# string s do to s itself?",
+    "options": [
+      "Leaves s unchanged and returns a new string",
+      "Modifies s in place on the heap",
+      "Converts s into a StringBuilder",
+      "Clears s if it contains spaces"
+    ],
+    "correct_index": 0,
+    "explanation": "F04: strings are immutable."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F05",
+    "review_status": "approved",
+    "question_text": "How does the == operator behave on two C# string instances with the same characters?",
+    "options": [
+      "Compares their character values and returns true",
+      "Compares only their memory addresses",
+      "Throws InvalidOperationException",
+      "Compares hash codes ignoring characters"
+    ],
+    "correct_index": 0,
+    "explanation": "F05: == on string compares values."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F05",
+    "review_status": "approved",
+    "question_text": "By default on a custom class without overrides, what does == compare?",
+    "options": [
+      "Reference identity",
+      "Every public property value",
+      "JSON serialized text",
+      "Hash table bucket index"
+    ],
+    "correct_index": 0,
+    "explanation": "F05: default reference equality compares identity."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F06",
+    "review_status": "approved",
+    "question_text": "What is a C# nullable reference type annotation like string??",
+    "options": [
+      "A compile-time static analysis annotation indicating null is allowed",
+      "A runtime struct wrapper similar to Nullable<T>",
+      "A garbage collector flag disabling collection",
+      "An automatic empty-string initializer"
+    ],
+    "correct_index": 0,
+    "explanation": "F06: nullable reference types are compile-time annotations."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F06",
+    "review_status": "approved",
+    "question_text": "Which properties does Nullable<int> (int?) expose to inspect whether a value is present?",
+    "options": [
+      "HasValue and Value",
+      "IsSet and Data",
+      "Exists and Inner",
+      "Present and Raw"
+    ],
+    "correct_index": 0,
+    "explanation": "F06: Nullable<T> exposes HasValue and Value."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F07",
+    "review_status": "approved",
+    "question_text": "Where can a non-const readonly field in C# be assigned?",
+    "options": [
+      "At declaration or inside a constructor of the declaring type",
+      "Inside any public instance method",
+      "Only as a compile-time literal expression",
+      "Inside a finally block only"
+    ],
+    "correct_index": 0,
+    "explanation": "F07: readonly can be assigned at declaration or in a constructor."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F07",
+    "review_status": "approved",
+    "question_text": "Which statement accurately describes a const field in C#?",
+    "options": [
+      "It is a compile-time constant implicitly treated as static",
+      "It can be assigned inside an instance constructor",
+      "Its value is computed at runtime from config files",
+      "It allows mutable reference objects like List<int>"
+    ],
+    "correct_index": 0,
+    "explanation": "F07: const is compile-time and implicitly static."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F08",
+    "review_status": "approved",
+    "question_text": "What rule applies to an out parameter inside a C# method?",
+    "options": [
+      "It must be definitely assigned before the method returns",
+      "It must be initialized by the caller before the call",
+      "It cannot be written to inside the method",
+      "It is passed by value copy only"
+    ],
+    "correct_index": 0,
+    "explanation": "F08: out must be assigned before return."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_fundamentals",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F08",
+    "review_status": "approved",
+    "question_text": "What is the purpose of the in parameter modifier in C#?",
+    "options": [
+      "Pass by read-only reference to avoid copying without allowing mutation",
+      "Allow the method to reassign the caller variable",
+      "Force heap allocation of a struct",
+      "Require the caller to leave the variable uninitialized"
+    ],
+    "correct_index": 0,
+    "explanation": "F08: in passes a read-only reference."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F09",
+    "review_status": "approved",
+    "question_text": "Which OOP pillar hides internal object state behind controlled public methods or properties?",
+    "options": [
+      "Encapsulation",
+      "Polymorphism",
+      "Inheritance",
+      "Compilation"
+    ],
+    "correct_index": 0,
+    "explanation": "F09: encapsulation controls access to internal state."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F09",
+    "review_status": "approved",
+    "question_text": "Which OOP pillar lets callers interact with multiple concrete types through a shared base or interface?",
+    "options": [
+      "Polymorphism",
+      "Encapsulation",
+      "Serialization",
+      "Boxing"
+    ],
+    "correct_index": 0,
+    "explanation": "F09: polymorphism enables uniform handling."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F10",
+    "review_status": "approved",
+    "question_text": "Which capability does an abstract class have that a C# 8+ interface still cannot declare?",
+    "options": [
+      "Instance fields holding object state",
+      "Default method implementations",
+      "Method signatures",
+      "Property declarations"
+    ],
+    "correct_index": 0,
+    "explanation": "F10: interfaces cannot declare instance fields."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F10",
+    "review_status": "approved",
+    "question_text": "How many abstract base classes versus interfaces can a single C# class inherit/implement?",
+    "options": [
+      "One base class and multiple interfaces",
+      "Multiple base classes and one interface",
+      "One base class and one interface",
+      "Multiple base classes and multiple interfaces"
+    ],
+    "correct_index": 0,
+    "explanation": "F10: single class inheritance, multiple interface implementation."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F11",
+    "review_status": "approved",
+    "question_text": "When is method overloading resolved in C#?",
+    "options": [
+      "At compile time based on the parameter list",
+      "At runtime based on the heap object type",
+      "By the garbage collector during compaction",
+      "Inside the JIT finalizer thread"
+    ],
+    "correct_index": 0,
+    "explanation": "F11: overloading is compile-time."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F11",
+    "review_status": "approved",
+    "question_text": "Which keyword pair enables runtime polymorphic method overriding in C#?",
+    "options": [
+      "virtual in base class and override in derived class",
+      "static in base class and new in derived class",
+      "const in base class and readonly in derived class",
+      "sealed in base class and abstract in derived class"
+    ],
+    "correct_index": 0,
+    "explanation": "F11: virtual/override enables runtime dispatch."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F12",
+    "review_status": "approved",
+    "question_text": "If Animal a = new Dog(); and Speak() is virtual on Animal and overridden on Dog, which Speak() runs?",
+    "options": [
+      "Dog.Speak() at runtime",
+      "Animal.Speak() at compile time",
+      "Both execute sequentially",
+      "A compile error occurs"
+    ],
+    "correct_index": 0,
+    "explanation": "F12: runtime dispatch calls Dog.Speak()."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F13",
+    "review_status": "approved",
+    "question_text": "What does marking a C# class as sealed prevent?",
+    "options": [
+      "Other classes from inheriting from it",
+      "Instantiating the class with new",
+      "Declaring public properties inside it",
+      "Implementing any interface"
+    ],
+    "correct_index": 0,
+    "explanation": "F13: sealed prevents inheritance."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F13",
+    "review_status": "approved",
+    "question_text": "What does sealed override on a method achieve?",
+    "options": [
+      "Prevents further subclasses from overriding that method",
+      "Makes the method accessible only inside the file",
+      "Converts the method into a compile-time constant",
+      "Allows multiple return values"
+    ],
+    "correct_index": 0,
+    "explanation": "F13: sealed override stops further overriding."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F14",
+    "review_status": "approved",
+    "question_text": "Which C# mechanism uses late (runtime) binding?",
+    "options": [
+      "Virtual method dispatch or reflection",
+      "Calling a static utility method directly",
+      "Resolving method overloads with literal args",
+      "Reading a const field"
+    ],
+    "correct_index": 0,
+    "explanation": "F14: late binding resolves at runtime."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_memory_gc",
+    "primary_skill": "Memory and Resources",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F20",
+    "review_status": "approved",
+    "question_text": "What does the managed heap store in .NET?",
+    "options": [
+      "Reference-type objects reclaimed by the garbage collector",
+      "CPU registers for arithmetic",
+      "Compile-time preprocessor macros",
+      "Only local integer loop counters"
+    ],
+    "correct_index": 0,
+    "explanation": "F20: managed heap holds reference objects."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_memory_gc",
+    "primary_skill": "Memory and Resources",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F20",
+    "review_status": "approved",
+    "question_text": "Which memory region holds active method call frames in LIFO order?",
+    "options": [
+      "The thread stack",
+      "The large object heap",
+      "The SQL buffer pool",
+      "The GAC cache"
+    ],
+    "correct_index": 0,
+    "explanation": "F20: call frames live on the stack."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_memory_gc",
+    "primary_skill": "Memory and Resources",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F25",
+    "review_status": "approved",
+    "question_text": "What does a C# using statement guarantee for an IDisposable resource?",
+    "options": [
+      "Dispose() is called when leaving scope even if an exception occurs",
+      "The object is promoted to Gen 2 immediately",
+      "All exceptions inside the block are silently ignored",
+      "The object is serialized to disk"
+    ],
+    "correct_index": 0,
+    "explanation": "F25: using ensures Dispose() runs."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_async_delegates",
+    "primary_skill": "Async and Delegates",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F21",
+    "review_status": "approved",
+    "question_text": "How does an event restrict access compared to a plain public delegate field?",
+    "options": [
+      "External callers can only subscribe (+=) or unsubscribe (-=), not invoke or overwrite it",
+      "Events run on a dedicated OS kernel thread",
+      "Events cannot accept lambda expressions",
+      "Events bypass compile-time signature checks"
+    ],
+    "correct_index": 0,
+    "explanation": "F21: event protects invoke/assignment."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_async_delegates",
+    "primary_skill": "Async and Delegates",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F21",
+    "review_status": "approved",
+    "question_text": "What is a C# delegate?",
+    "options": [
+      "A type-safe reference to methods matching a specific signature",
+      "A database transaction isolation level",
+      "A compiler directive for unsafe pointers",
+      "A readonly configuration dictionary"
+    ],
+    "correct_index": 0,
+    "explanation": "F21: type-safe method reference."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_async_delegates",
+    "primary_skill": "Async and Delegates",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F22",
+    "review_status": "approved",
+    "question_text": "What is the primary benefit of async/await for I/O-bound work in ASP.NET Core?",
+    "options": [
+      "Frees the request thread during I/O waits, improving scalability",
+      "Makes CPU-bound math execute with fewer instructions",
+      "Bypasses TLS encryption on HTTP calls",
+      "Runs every line sequentially on one global lock"
+    ],
+    "correct_index": 0,
+    "explanation": "F22: non-blocking I/O improves scalability."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_generics_exceptions",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F23",
+    "review_status": "approved",
+    "question_text": "Why does List<int> outperform the legacy non-generic ArrayList for integers?",
+    "options": [
+      "Provides compile-time type safety and avoids boxing/unboxing",
+      "Uses disk swap instead of RAM",
+      "Disables bounds checking automatically",
+      "Limits capacity to 16 elements"
+    ],
+    "correct_index": 0,
+    "explanation": "F23: generics avoid boxing and add type safety."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_generics_exceptions",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F24",
+    "review_status": "approved",
+    "question_text": "When does a finally block execute in try-catch-finally?",
+    "options": [
+      "After try/catch completes whether or not an exception was thrown",
+      "Only when a catch block matches",
+      "Only when no exception occurs",
+      "Only for ArgumentNullException"
+    ],
+    "correct_index": 0,
+    "explanation": "F24: finally runs for cleanup in both cases."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F15",
+    "review_status": "approved",
+    "question_text": "Which JOIN keeps every row from the left table and fills unmatched right columns with NULL?",
+    "options": [
+      "LEFT JOIN",
+      "INNER JOIN",
+      "CROSS JOIN",
+      "SELF JOIN"
+    ],
+    "correct_index": 0,
+    "explanation": "F15: LEFT JOIN preserves left rows."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F16",
+    "review_status": "approved",
+    "question_text": "What is the key difference between WHERE and HAVING in SQL?",
+    "options": [
+      "WHERE filters rows before GROUP BY; HAVING filters groups after GROUP BY",
+      "HAVING executes before FROM",
+      "WHERE supports COUNT(*) and SUM() directly",
+      "They are interchangeable aliases"
+    ],
+    "correct_index": 0,
+    "explanation": "F16: WHERE before grouping, HAVING after."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F17",
+    "review_status": "approved",
+    "question_text": "What is the main goal of database normalization?",
+    "options": [
+      "Reduce data redundancy and prevent update/insert/delete anomalies",
+      "Duplicate every column across tables for storage",
+      "Remove all primary keys",
+      "Eliminate SQL JOIN operations"
+    ],
+    "correct_index": 0,
+    "explanation": "F17: normalization minimizes redundancy and anomalies."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F18",
+    "review_status": "approved",
+    "question_text": "What does a foreign key constraint enforce?",
+    "options": [
+      "Referential integrity between child rows and parent primary/unique keys",
+      "Automatic full-text search indexing",
+      "Row encryption at rest",
+      "Alphabetical sorting of SELECT results"
+    ],
+    "correct_index": 0,
+    "explanation": "F18: FK enforces referential integrity."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F19",
+    "review_status": "approved",
+    "question_text": "Why can ORDER BY salary DESC LIMIT 1 OFFSET 1 return the wrong second highest salary?",
+    "options": [
+      "Duplicate top salaries cause OFFSET 1 to return the highest salary again",
+      "SQLite forbids OFFSET with ORDER BY",
+      "LIMIT 1 ignores DESC sorting",
+      "NULL salaries always sort to position 1"
+    ],
+    "correct_index": 0,
+    "explanation": "F19: DISTINCT or DENSE_RANK handles duplicates."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_patterns_solid",
+    "primary_skill": "Design Patterns",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "F26",
+    "review_status": "approved",
+    "question_text": "Which pattern encapsulates interchangeable algorithms behind a common interface?",
+    "options": [
+      "Strategy",
+      "Singleton",
+      "Adapter",
+      "Memento"
+    ],
+    "correct_index": 0,
+    "explanation": "F26: Strategy swaps algorithms."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_collections_linq",
+    "primary_skill": "Collections and LINQ",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-01",
+    "review_status": "pending",
+    "question_text": "When does a LINQ query built with Where() and Select() actually execute?",
+    "options": [
+      "When enumerated (e.g., foreach or ToList())",
+      "Immediately on the Where() line",
+      "During compilation",
+      "Only inside a background Task"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-01: LINQ uses deferred execution."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_collections_linq",
+    "primary_skill": "Collections and LINQ",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-01",
+    "review_status": "pending",
+    "question_text": "Which LINQ operator forces immediate materialization into a list?",
+    "options": [
+      "ToList()",
+      "Where()",
+      "Select()",
+      "Skip()"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-01: ToList() enumerates immediately."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_collections_linq",
+    "primary_skill": "Collections and LINQ",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-01",
+    "review_status": "pending",
+    "question_text": "What does FirstOrDefault() return on an empty List<string>?",
+    "options": [
+      "null",
+      "Throws InvalidOperationException",
+      "Empty string",
+      "Zero"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-01: default(string) is null."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_collections_linq",
+    "primary_skill": "Collections and LINQ",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-02",
+    "review_status": "pending",
+    "question_text": "Which collection provides O(1) average uniqueness checking and set operations?",
+    "options": [
+      "HashSet<T>",
+      "List<T>",
+      "Queue<T>",
+      "Stack<T>"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-02: HashSet<T> enforces unique elements."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_collections_linq",
+    "primary_skill": "Collections and LINQ",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-02",
+    "review_status": "pending",
+    "question_text": "Which dictionary type is safe for concurrent multi-threaded reads and writes?",
+    "options": [
+      "ConcurrentDictionary<TKey,TValue>",
+      "Dictionary<TKey,TValue>",
+      "SortedList<TKey,TValue>",
+      "Hashtable"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-02: ConcurrentDictionary is thread-safe."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_collections_linq",
+    "primary_skill": "Collections and LINQ",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-02",
+    "review_status": "pending",
+    "question_text": "What is the average lookup complexity by key in Dictionary<TKey,TValue>?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-02: hash-based O(1) average lookup."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_memory_gc",
+    "primary_skill": "Memory and Resources",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-03",
+    "review_status": "pending",
+    "question_text": "Which GC generation collects short-lived temporary objects most frequently?",
+    "options": [
+      "Generation 0",
+      "Generation 2",
+      "Large Object Heap",
+      "Pinned Heap"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-03: Gen 0 collects short-lived objects."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_memory_gc",
+    "primary_skill": "Memory and Resources",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-03",
+    "review_status": "pending",
+    "question_text": "What is the purpose of implementing IDisposable?",
+    "options": [
+      "Deterministically release unmanaged resources when finished",
+      "Prevent heap allocation",
+      "Enable async/await syntax",
+      "Force compile-time immutability"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-03: deterministic cleanup."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_memory_gc",
+    "primary_skill": "Memory and Resources",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-03",
+    "review_status": "pending",
+    "question_text": "Objects above ~85 KB in .NET are typically allocated in which area?",
+    "options": [
+      "Large Object Heap (LOH)",
+      "Thread stack",
+      "Gen 0 ephemeral segment",
+      "Register file"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-03: LOH holds large objects."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_aspnet_api",
+    "primary_skill": "ASP.NET Core",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-04",
+    "review_status": "pending",
+    "question_text": "Which DI lifetime creates one instance per HTTP request in ASP.NET Core?",
+    "options": [
+      "Scoped",
+      "Transient",
+      "Singleton",
+      "Static"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-04: Scoped = once per HTTP request."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_aspnet_api",
+    "primary_skill": "ASP.NET Core",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-04",
+    "review_status": "pending",
+    "question_text": "Why is injecting a Scoped DbContext directly into a Singleton service a bug (captive dependency)?",
+    "options": [
+      "The DbContext lives too long and is not thread-safe across requests",
+      "Singletons cannot take constructor parameters",
+      "DbContext is always read-only in Singletons",
+      "Transient services fail to compile"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-04: captive dependency causes concurrency/disposal bugs."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_aspnet_api",
+    "primary_skill": "ASP.NET Core",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-04",
+    "review_status": "pending",
+    "question_text": "Which DI lifetime returns a brand-new instance every time it is requested?",
+    "options": [
+      "Transient",
+      "Scoped",
+      "Singleton",
+      "Pooled"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-04: Transient creates per injection."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_aspnet_api",
+    "primary_skill": "ASP.NET Core",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-05",
+    "review_status": "pending",
+    "question_text": "In ASP.NET Core, why does middleware registration order in Program.cs matter?",
+    "options": [
+      "Requests flow through middleware in the order registered (responses unwind in reverse)",
+      "Only the first registered middleware executes",
+      "Middleware runs in alphabetical order",
+      "Order affects only logging formatting"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-05: pipeline ordering matters."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_aspnet_api",
+    "primary_skill": "ASP.NET Core",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-05",
+    "review_status": "pending",
+    "question_text": "Which status code is standard when a POST creates a new REST resource?",
+    "options": [
+      "201 Created",
+      "204 No Content",
+      "302 Found",
+      "409 Conflict"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-05: 201 Created."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-06",
+    "review_status": "pending",
+    "question_text": "What does AsNoTracking() do on an EF Core read-only query?",
+    "options": [
+      "Skips change-tracker snapshotting to lower memory and CPU overhead",
+      "Disables SQL parameterization",
+      "Forces lazy loading on navigation properties",
+      "Bypasses WHERE filters"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-06: AsNoTracking improves read performance."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-06",
+    "review_status": "pending",
+    "question_text": "Which EF Core method performs eager loading of related entities in one query?",
+    "options": [
+      "Include()",
+      "Track()",
+      "Detach()",
+      "Skip()"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-06: Include() eagerly loads relations."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_sql_ef",
+    "primary_skill": "Data Access (SQL and EF Core)",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-06",
+    "review_status": "pending",
+    "question_text": "What causes the N+1 query problem in an ORM?",
+    "options": [
+      "Issuing one query for parents and then one extra query per parent for its children",
+      "Selecting more than 10 columns",
+      "Using parameterized queries",
+      "Creating a unique index"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-06: N+1 pattern."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_patterns_solid",
+    "primary_skill": "Design Patterns",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-07",
+    "review_status": "pending",
+    "question_text": "What does the S in SOLID stand for?",
+    "options": [
+      "Single Responsibility Principle",
+      "Static Resolution Principle",
+      "Safe Return Principle",
+      "Scoped Resource Principle"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-07: SRP."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_patterns_solid",
+    "primary_skill": "Design Patterns",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-07",
+    "review_status": "pending",
+    "question_text": "What does Dependency Inversion Principle (DIP) recommend?",
+    "options": [
+      "High-level modules should depend on abstractions, not concrete implementations",
+      "Every class should instantiate its own SQL connection",
+      "Use static global variables everywhere",
+      "Avoid interfaces in business logic"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-07: DIP."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_patterns_solid",
+    "primary_skill": "Design Patterns",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-07",
+    "review_status": "pending",
+    "question_text": "Which SOLID principle says software entities should be open for extension but closed for modification?",
+    "options": [
+      "Open/Closed Principle",
+      "Liskov Substitution Principle",
+      "Interface Segregation Principle",
+      "Single Responsibility Principle"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-07: OCP."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_patterns_solid",
+    "primary_skill": "Design Patterns",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-08",
+    "review_status": "pending",
+    "question_text": "In xUnit, which attribute marks a parameterized test receiving multiple data rows?",
+    "options": [
+      "[Theory]",
+      "[Fact]",
+      "[TestCase]",
+      "[Setup]"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-08: [Theory] marks parameterized tests."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_patterns_solid",
+    "primary_skill": "Design Patterns",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-08",
+    "review_status": "pending",
+    "question_text": "In xUnit, which attribute marks a single non-parameterized unit test?",
+    "options": [
+      "[Fact]",
+      "[Theory]",
+      "[InlineData]",
+      "[Mock]"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-08: [Fact]."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_generics_exceptions",
+    "primary_skill": "C# Fundamentals",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-02",
+    "review_status": "pending",
+    "question_text": "What happens when you rethrow an exception using 'throw ex;' instead of 'throw;'?",
+    "options": [
+      "Resets the original stack trace to the current line",
+      "Preserves the original stack trace cleanly",
+      "Prevents finally from executing",
+      "Wraps it automatically in AggregateException"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-02: use bare throw; to preserve stack trace."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_async_delegates",
+    "primary_skill": "Async and Delegates",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-04",
+    "review_status": "pending",
+    "question_text": "How do you run multiple independent Tasks concurrently and await them all?",
+    "options": [
+      "await Task.WhenAll(t1, t2)",
+      "await t1; await t2;",
+      "t1.Wait(); t2.Wait();",
+      "Task.Run(() => {}).Result"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-04: Task.WhenAll runs concurrently."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_async_delegates",
+    "primary_skill": "Async and Delegates",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-04",
+    "review_status": "pending",
+    "question_text": "What type should be passed to async methods to support cooperative cancellation?",
+    "options": [
+      "CancellationToken",
+      "ThreadAbortFlag",
+      "GCNotification",
+      "MutexHandle"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-04: CancellationToken."
+  },
+  {
+    "track": "dotnet_developer",
+    "section_type": "technical_mcq",
+    "topic": "dn_oop",
+    "primary_skill": "OOP",
+    "difficulty_level": 2,
+    "source_type": "bank",
+    "source_fact": "external:EXT-07",
+    "review_status": "pending",
+    "question_text": "What does Liskov Substitution Principle require for a derived class?",
+    "options": [
+      "It must be usable anywhere its base class is expected without breaking invariants",
+      "It must be marked sealed",
+      "It must override ToString()",
+      "It must avoid constructors"
+    ],
+    "correct_index": 0,
+    "explanation": "EXT-07: LSP."
+  }
+]

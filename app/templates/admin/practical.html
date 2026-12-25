@@ -1,0 +1,85 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import avatar, chip, empty_state, icon %}
+
+{% block content %}
+<div class="admin-header-row" style="margin-bottom: var(--space-4);">
+  <div>
+    <h2 class="card-title" style="margin: 0;">Practical Round Queue</h2>
+    <p class="field-hint" style="margin: var(--space-1) 0 0;">Manage take-home practical invitations, submissions, and mentor rubric reviews.</p>
+  </div>
+</div>
+
+<div class="filter-chips" style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-4);">
+  {% set tabs = [
+    ("all", "All"),
+    ("not_invited", "Not Invited"),
+    ("invited", "Invited"),
+    ("in_progress", "In Progress"),
+    ("submitted", "Submitted"),
+    ("reviewed", "Reviewed"),
+    ("expired", "Expired")
+  ] %}
+  {% for key, label in tabs %}
+    <a href="/admin/practical?status={{ key }}" class="btn {{ 'btn-primary' if status_filter == key else 'btn-secondary' }}">
+      {{ label }} ({{ counts.get(key, 0) }})
+    </a>
+  {% endfor %}
+</div>
+
+<div class="card">
+  {% if not rows %}
+    {{ empty_state("No candidates in this practical status", "Select another filter or invite a candidate from their detail page.", icon_name="clipboard-check") }}
+  {% else %}
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Track</th>
+            <th>Practical Status</th>
+            <th>Versions</th>
+            <th>Review</th>
+            <th>Expires</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                  {{ avatar(row.candidate.full_name) }}
+                  <div>
+                    <a href="/admin/candidates/{{ row.candidate.id }}/overview" style="font-weight: 600;">{{ row.candidate.full_name }}</a>
+                    <div class="field-hint">{{ row.candidate.email }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ row.track_title }}</td>
+              <td>{{ chip(row.practical_status | replace('_', ' ') | title, tone='info' if row.practical_status in ('invited', 'in_progress') else ('success' if row.practical_status == 'reviewed' else ('warning' if row.practical_status == 'submitted' else 'neutral'))) }}</td>
+              <td>{{ row.submission_count }}</td>
+              <td>
+                {% if row.review %}
+                  <strong>{{ row.review.total_percent }}%</strong> ({{ row.review.verdict | upper }})
+                {% else %}
+                  <span class="field-hint">Pending</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if row.invite and row.invite.expires_at %}
+                  {{ row.invite.expires_at.strftime('%d %b %Y') }}
+                {% else %}
+                  <span class="field-hint">—</span>
+                {% endif %}
+              </td>
+              <td>
+                <a class="btn btn-secondary" href="/admin/candidates/{{ row.candidate.id }}/overview#practical-section">Open</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,150 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import kpi_card, chip, avatar, progress_bar, score_bar, list_row, cta_card, empty_state, error_state, loading_state, tabs, pagination %}
+
+{% block title %}UI Styleguide | Admin Portal{% endblock %}
+
+{% block content %}
+<section class="kpi-grid" aria-label="Sample KPI cards">
+  {{ kpi_card("Total Candidates", "48", "users", "+12.5%", "success", "vs last 30 days") }}
+  {{ kpi_card("Completed", "39", "clipboard-check", "81.2%", "info", "completion rate") }}
+  {{ kpi_card("Shortlisted", "14", "shield-check", "29.2%", "success", "of total") }}
+  {{ kpi_card("Avg Weighted Score", "78.4%", "bar-chart-3", "-1.2%", "danger", "vs last period") }}
+</section>
+
+<div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--space-5);">
+  <section class="ui-card">
+    <div class="admin-header-row" style="margin-bottom: 12px;">
+      <div>
+        <h2 class="card-title">Area / Line Trend Chart</h2>
+        <p class="card-subtitle">Chart.js 4 self-hosted with accessible fallback summary</p>
+      </div>
+      {{ chip("Last 30 Days", "info") }}
+    </div>
+    <div class="chart-wrap">
+      <canvas data-chart-id="sg-line-data" aria-label="Sample trend chart"></canvas>
+    </div>
+    <script type="application/json" id="sg-line-data">
+      {
+        "type": "line",
+        "data": {
+          "labels": ["Wk 1", "Wk 2", "Wk 3", "Wk 4"],
+          "datasets": [{
+            "label": "Avg Score (%)",
+            "data": [68, 74, 72, 81],
+            "borderColor": "#2F6BFF",
+            "backgroundColor": "rgba(47, 107, 255, 0.12)",
+            "fill": true,
+            "tension": 0.4
+          }]
+        }
+      }
+    </script>
+  </section>
+
+  <section class="ui-card">
+    <h2 class="card-title" style="margin-bottom: 12px;">List Card &amp; Avatars</h2>
+    <div class="list-rows">
+      {{ list_row("#", "Dev Soni", "Python Developer", "91.1%", 0) }}
+      {{ list_row("#", "Ananya Patel", "AI & Data Science", "86.5%", 1) }}
+      {{ list_row("#", "Rohan Mehta", "Data Analyst", "74.0%", 2) }}
+    </div>
+  </section>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5);">
+  <section class="ui-card">
+    <h2 class="card-title" style="margin-bottom: 12px;">Donut Chart</h2>
+    <div class="chart-wrap" style="min-height: 200px;">
+      <canvas data-chart-id="sg-donut-data" aria-label="Sample donut chart"></canvas>
+    </div>
+    <script type="application/json" id="sg-donut-data">
+      {
+        "type": "doughnut",
+        "data": {
+          "labels": ["Python", "AI & DS", "Data Analyst"],
+          "datasets": [{
+            "data": [22, 16, 10],
+            "backgroundColor": ["#2F6BFF", "#10B981", "#8B5CF6"],
+            "borderWidth": 0
+          }]
+        },
+        "options": {
+          "cutout": "70%",
+          "plugins": { "centerLabel": { "text": "48", "subtext": "Candidates" } }
+        }
+      }
+    </script>
+  </section>
+
+  <section class="ui-card">
+    <h2 class="card-title" style="margin-bottom: 12px;">Bar Chart</h2>
+    <div class="chart-wrap" style="min-height: 200px;">
+      <canvas data-chart-id="sg-bar-data" aria-label="Sample bar chart"></canvas>
+    </div>
+    <script type="application/json" id="sg-bar-data">
+      {
+        "type": "bar",
+        "data": {
+          "labels": ["Aptitude", "Theory", "MCQ", "Coding"],
+          "datasets": [{
+            "label": "Avg %",
+            "data": [68, 72, 84, 79],
+            "backgroundColor": "#2F6BFF",
+            "borderRadius": 8
+          }]
+        }
+      }
+    </script>
+  </section>
+
+  {{ cta_card("Attention Queue", "5 theory answers awaiting HR review.", "Review Pending", "/admin?admin_status=PENDING") }}
+</div>
+
+<section class="ui-card">
+  <h2 class="card-title" style="margin-bottom: 12px;">Chips, Bars, Tabs &amp; Interactive Controls</h2>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+    {{ chip("Shortlisted", "success") }}
+    {{ chip("Provisional", "warning") }}
+    {{ chip("Rejected", "danger") }}
+    {{ chip("Python Developer", "info") }}
+    {{ chip("Default Chip", "neutral") }}
+  </div>
+  {{ score_bar("Technical MCQ", "10 / 12 (83.3%)", 83.3, "35") }}
+  {{ tabs([{"label": "Overview", "href": "#", "active": True}, {"label": "Scores", "href": "#", "active": False}, {"label": "Skills", "href": "#", "active": False}]) }}
+  <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+    <button type="button" class="btn btn-primary" data-modal-open="sg-modal">Open Modal</button>
+    <button type="button" class="btn btn-secondary" data-toast-demo="Sample toast notification">Show Toast</button>
+  </div>
+</section>
+
+<section class="ui-card">
+  <h2 class="card-title" style="margin-bottom: 12px;">Data Table &amp; States</h2>
+  <div class="table-wrap" tabindex="0">
+    <table class="data-table">
+      <thead><tr><th>Candidate</th><th>Track</th><th>Score</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Dev Soni</td><td>{{ chip("Python Developer", "info") }}</td><td class="mono">91.1%</td><td>{{ chip("Shortlisted", "success") }}</td></tr>
+        <tr><td>Ananya Patel</td><td>{{ chip("AI & Data Science", "info") }}</td><td class="mono">86.5%</td><td>{{ chip("Pending Review", "warning") }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  {{ pagination(1, 3, "#?") }}
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5);">
+  {{ empty_state("No candidates yet", "Candidates will appear here after registration.", "Refresh", "/admin/_styleguide") }}
+  {{ error_state("Could not load chart", "Temporary connection error.", "/admin/_styleguide") }}
+  {{ loading_state(4) }}
+</div>
+
+<div id="sg-modal" class="ui-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sg-modal-title">
+  <div class="ui-modal">
+    <h2 id="sg-modal-title" class="card-title">Confirm Action</h2>
+    <p class="card-subtitle" style="margin: 8px 0 16px;">Keyboard-accessible modal with focus return.</p>
+    <div style="display: flex; justify-content: flex-end; gap: 8px;">
+      <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+      <button type="button" class="btn btn-primary" data-modal-close>Confirm</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,902 @@
+[
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "Explain the difference between value types and reference types in C#, including where value types are stored.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain the difference between value types and reference types in C#, including where value types are stored.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "Explain boxing and unboxing in C# and what happens if unboxing uses the wrong type.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain boxing and unboxing in C# and what happens if unboxing uses the wrong type.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "List all six access modifiers in C# and briefly describe each.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: List all six access modifiers in C# and briefly describe each.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "Compare string and StringBuilder in C#. When should you choose StringBuilder?",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare string and StringBuilder in C#. When should you choose StringBuilder?",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "Explain the difference between == and .Equals() in C# for strings and custom classes.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain the difference between == and .Equals() in C# for strings and custom classes.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "Explain nullable value types versus nullable reference types in C#.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain nullable value types versus nullable reference types in C#.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "Compare const and readonly in C# with respect to evaluation time and assignment.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare const and readonly in C# with respect to evaluation time and assignment.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_fundamentals",
+    "skill": "C# Fundamentals",
+    "question_text": "Explain the ref, out, and in parameter modifiers in C#.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain the ref, out, and in parameter modifiers in C#.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_oop",
+    "skill": "OOP",
+    "question_text": "Explain the four pillars of OOP with brief C# examples.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain the four pillars of OOP with brief C# examples.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_oop",
+    "skill": "OOP",
+    "question_text": "Compare an abstract class and an interface in modern C# (C# 8+).",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare an abstract class and an interface in modern C# (C# 8+).",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_oop",
+    "skill": "OOP",
+    "question_text": "Compare method overloading and method overriding in C#.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare method overloading and method overriding in C#.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_oop",
+    "skill": "OOP",
+    "question_text": "Explain runtime polymorphism with a short C# example.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain runtime polymorphism with a short C# example.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_oop",
+    "skill": "OOP",
+    "question_text": "What are sealed classes and sealed override methods, and when are they useful?",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: What are sealed classes and sealed override methods, and when are they useful?",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_oop",
+    "skill": "OOP",
+    "question_text": "Explain early binding versus late binding in C#.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain early binding versus late binding in C#.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_memory_gc",
+    "skill": "Memory and Resources",
+    "question_text": "Compare the thread stack and managed heap in .NET.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare the thread stack and managed heap in .NET.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_memory_gc",
+    "skill": "Memory and Resources",
+    "question_text": "Explain the using statement and IDisposable in C#.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain the using statement and IDisposable in C#.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_memory_gc",
+    "skill": "Memory and Resources",
+    "question_text": "Describe how .NET garbage collection generations (Gen 0, 1, 2) work.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Describe how .NET garbage collection generations (Gen 0, 1, 2) work.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_async_delegates",
+    "skill": "Async and Delegates",
+    "question_text": "Explain delegates and events in C# and why events add safety over public delegate fields.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain delegates and events in C# and why events add safety over public delegate fields.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_async_delegates",
+    "skill": "Async and Delegates",
+    "question_text": "Explain how async/await works for I/O-bound operations and why blocking with .Result is dangerous.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain how async/await works for I/O-bound operations and why blocking with .Result is dangerous.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_async_delegates",
+    "skill": "Async and Delegates",
+    "question_text": "How do you run multiple async tasks concurrently and support cancellation cleanly in C#?",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: How do you run multiple async tasks concurrently and support cancellation cleanly in C#?",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_generics_exceptions",
+    "skill": "C# Fundamentals",
+    "question_text": "Explain why generics are preferred over non-generic collections like ArrayList in C#.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain why generics are preferred over non-generic collections like ArrayList in C#.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_generics_exceptions",
+    "skill": "C# Fundamentals",
+    "question_text": "Explain try-catch-finally and the difference between throw; and throw ex;.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain try-catch-finally and the difference between throw; and throw ex;.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_collections_linq",
+    "skill": "Collections and LINQ",
+    "question_text": "Explain deferred execution in LINQ and how to avoid unintended multiple enumerations.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain deferred execution in LINQ and how to avoid unintended multiple enumerations.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_collections_linq",
+    "skill": "Collections and LINQ",
+    "question_text": "Compare List<T>, Dictionary<K,V>, and HashSet<T> with typical lookup complexity.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare List<T>, Dictionary<K,V>, and HashSet<T> with typical lookup complexity.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_sql_ef",
+    "skill": "Data Access (SQL and EF Core)",
+    "question_text": "Compare INNER, LEFT, RIGHT, and FULL OUTER JOIN in SQL.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare INNER, LEFT, RIGHT, and FULL OUTER JOIN in SQL.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_sql_ef",
+    "skill": "Data Access (SQL and EF Core)",
+    "question_text": "Compare WHERE and HAVING in SQL with an example.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare WHERE and HAVING in SQL with an example.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_sql_ef",
+    "skill": "Data Access (SQL and EF Core)",
+    "question_text": "Explain 1NF, 2NF, and 3NF database normalization and why primary/foreign keys matter.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain 1NF, 2NF, and 3NF database normalization and why primary/foreign keys matter.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_sql_ef",
+    "skill": "Data Access (SQL and EF Core)",
+    "question_text": "Explain the N+1 query problem in EF Core and how Include() and AsNoTracking() help.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Explain the N+1 query problem in EF Core and how Include() and AsNoTracking() help.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_aspnet_api",
+    "skill": "ASP.NET Core",
+    "question_text": "Compare Transient, Scoped, and Singleton DI lifetimes in ASP.NET Core and explain captive dependency.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Compare Transient, Scoped, and Singleton DI lifetimes in ASP.NET Core and explain captive dependency.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  },
+  {
+    "track": "dotnet_developer",
+    "topic": "dn_patterns_solid",
+    "skill": "Design Patterns",
+    "question_text": "Describe the SOLID principles and name two GoF design patterns you would use in a .NET API.",
+    "model_answer": "A strong .NET answer accurately covers the core contract, trade-offs, and concrete C#/SQL usage for: Describe the SOLID principles and name two GoF design patterns you would use in a .NET API.",
+    "key_points": [
+      {
+        "text": "States the core definition accurately without misconceptions",
+        "weight": 2.0,
+        "synonyms": []
+      },
+      {
+        "text": "Explains key difference, trade-off, or runtime behavior",
+        "weight": 1.5,
+        "synonyms": []
+      },
+      {
+        "text": "Provides a concrete C#, .NET, or SQL usage example",
+        "weight": 1.5,
+        "synonyms": []
+      }
+    ],
+    "common_misconceptions": [
+      "Confuses compile-time rules with runtime behavior"
+    ],
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "is_scored": true
+  }
+]

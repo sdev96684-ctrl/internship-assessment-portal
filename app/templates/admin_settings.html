@@ -1,0 +1,162 @@
+{% extends "admin_base.html" %}
+{% block title %}Settings | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 20px;">
+  <div class="admin-header-row">
+    <div>
+      <h1 class="card-title">Portal Runtime Settings &amp; Audit Trail</h1>
+      <p class="card-subtitle">Configure question counts, timers, adaptive thresholds, integrity weights, and validation bounds without redeploying. Running exam sessions keep their start-time snapshot.</p>
+    </div>
+    <div style="min-width: 240px;">
+      <label class="field-label" for="settings-search-input">Search Settings</label>
+      <input id="settings-search-input" class="input-field" type="search" placeholder="Filter by key or label">
+    </div>
+  </div>
+
+  {% if saved is not none %}
+    <div class="alert alert-info" style="margin-top: 12px;">Saved {{ saved }} updated setting(s) and recorded in the audit trail.</div>
+  {% endif %}
+  {% if error %}
+    <div class="alert alert-error" style="margin-top: 12px;">Validation error: {{ error }}</div>
+  {% endif %}
+</div>
+
+<section class="card" style="margin-bottom: 20px;">
+  <details>
+    <summary style="cursor: pointer; font-weight: 600;">Effective Settings Precedence &amp; Drift</summary>
+    <div class="table-wrap" style="margin-top: 12px;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Key</th><th>Source</th><th>Drift</th></tr>
+        </thead>
+        <tbody>
+          {% for ss in settings_sources %}
+          <tr>
+            <td class="mono">{{ ss.key }}</td>
+            <td><span class="status-pill">{{ ss.source }}</span></td>
+            <td>{% if ss.has_drift %}<span class="status-pill status-rejected">differs from default</span>{% else %}matches default{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section class="card" style="margin-bottom: 20px;">
+  <h2 class="card-title">Per-Track Question Counts &amp; Derived Timers</h2>
+  <p class="card-subtitle">Choose allowed MCQ counts ({{ allowed_mcq_counts | join(", ") }}) and coding problem counts ({{ coding_min }} to {{ coding_max }}) per track.</p>
+  <div class="table-wrap" style="margin-top: 12px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Track</th>
+          <th>Derived Timers</th>
+          <th>Configure Counts</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in track_rows %}
+        <tr>
+          <td><strong>{{ row.display_name }}</strong> <span class="mono field-hint">({{ row.track }})</span></td>
+          <td class="mono">{{ row.mcq_minutes }}m MCQ / {{ row.coding_minutes }}m Coding</td>
+          <td>
+            <form method="post" action="/admin/track-blueprint" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <input type="hidden" name="track" value="{{ row.track }}">
+              <input type="hidden" name="next_url" value="/admin/settings">
+              <label style="font-size: 12px;">MCQ:</label>
+              <select name="mcq_count" class="form-input" style="width: 90px; height: 32px; font-size: 12px;" aria-label="MCQ count for {{ row.display_name }}">
+                {% for cnt in allowed_mcq_counts %}
+                  <option value="{{ cnt }}" {% if row.mcq_count == cnt %}selected{% endif %}>{{ cnt }}</option>
+                {% endfor %}
+              </select>
+              <label style="font-size: 12px;">Coding:</label>
+              <input type="number" name="coding_count" min="{{ coding_min }}" max="{{ coding_max }}" value="{{ row.coding_count }}" class="form-input" style="width: 72px; height: 32px; font-size: 12px;" aria-label="Coding count for {{ row.display_name }}">
+              <button type="submit" class="btn btn-primary" style="height: 32px; font-size: 12px;">Save Track</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<form method="post" action="/admin/settings">
+  {% for cat_name, items in categories.items() %}
+  <section class="card" style="margin-bottom: 20px;">
+    <h2 class="card-title" style="text-transform: capitalize;">{{ cat_name }} Settings</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 12px;">
+      {% for item in items %}
+      <div style="border: 1px solid var(--color-border); border-radius: 8px; padding: 12px;">
+        <label class="form-label" for="setting_{{ item.key }}">{{ item.label }}</label>
+        <div class="field-hint" style="margin-bottom: 6px;">{{ item.description }}</div>
+        {% if item.value_type == "bool" %}
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+            <input type="checkbox" id="setting_{{ item.key }}" name="{{ item.key }}" value="true" {% if item.value %}checked{% endif %}>
+            Enabled
+          </label>
+        {% elif item.allowed_values %}
+          <select class="form-input" id="setting_{{ item.key }}" name="{{ item.key }}">
+            {% for opt in item.allowed_values %}
+              <option value="{{ opt }}" {% if item.value == opt %}selected{% endif %}>{{ opt }}</option>
+            {% endfor %}
+          </select>
+        {% elif item.value_type == "json" %}
+          <input class="form-input mono" type="text" id="setting_{{ item.key }}" name="{{ item.key }}" value="{{ item.value | tojson }}">
+        {% elif item.value_type in ("int", "float") %}
+          <input class="form-input mono" type="number" step="{{ '1' if item.value_type == 'int' else '0.01' }}"
+            {% if item.min_val is not none %}min="{{ item.min_val }}"{% endif %}
+            {% if item.max_val is not none %}max="{{ item.max_val }}"{% endif %}
+            id="setting_{{ item.key }}" name="{{ item.key }}" value="{{ item.value }}">
+        {% else %}
+          <input class="form-input" type="text" id="setting_{{ item.key }}" name="{{ item.key }}" value="{{ item.value }}">
+        {% endif %}
+        <div class="field-hint" style="margin-top: 4px; font-size: 11px;">
+          Key: <span class="mono">{{ item.key }}</span> | Updated by {{ item.updated_by }} ({{ item.updated_at }})
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <div style="margin-bottom: 24px;">
+    <button type="submit" class="btn btn-primary">Save All Runtime Settings</button>
+  </div>
+</form>
+
+<section class="card">
+  <h2 class="card-title">Settings Audit Trail (Latest 50 Changes)</h2>
+  <div class="table-wrap" style="margin-top: 12px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Admin</th>
+          <th>Setting Key</th>
+          <th>Old Value</th>
+          <th>New Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in audit_logs %}
+        <tr>
+          <td class="mono" style="font-size: 12px;">{{ log.changed_at.strftime("%Y-%m-%d %H:%M UTC") if log.changed_at else "-" }}</td>
+          <td>{{ log.changed_by }}</td>
+          <td class="mono">{{ log.setting_key }}</td>
+          <td class="mono" style="font-size: 12px;">{{ log.old_value_json }}</td>
+          <td class="mono" style="font-size: 12px;"><strong>{{ log.new_value_json }}</strong></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No setting changes recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/admin/settings.js"></script>
+{% endblock %}

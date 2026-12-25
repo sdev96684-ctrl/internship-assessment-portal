@@ -1,0 +1,215 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Question Bank | Admin Portal{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-bottom: 20px;">
+  <div class="admin-header-row">
+    <div>
+      <h1 class="card-title">MCQ Bank and Resume-Generated Review</h1>
+      <p class="card-subtitle">Manage curated questions and review AI-generated resume MCQs with answer keys.</p>
+    </div>
+  </div>
+
+  <form method="get" action="/admin/questions" class="filter-row-main" style="margin-bottom: 16px;">
+    <select class="form-input" name="track" aria-label="Filter by track">
+      <option value="">All Tracks</option>
+      {% for key, info in tracks.items() %}
+        <option value="{{ key }}" {% if selected_track == key %}selected{% endif %}>{{ info.title }}</option>
+      {% endfor %}
+    </select>
+    <select class="form-input" name="section_type" aria-label="Filter by section">
+      <option value="">All Sections</option>
+      <option value="technical_mcq" {% if selected_section_type == "technical_mcq" %}selected{% endif %}>Technical MCQ</option>
+      <option value="aptitude" {% if selected_section_type == "aptitude" %}selected{% endif %}>Aptitude (Bank Only)</option>
+      <option value="theory" {% if selected_section_type == "theory" %}selected{% endif %}>Theory (Written)</option>
+    </select>
+    <select class="form-input" name="source_type" aria-label="Filter by source">
+      <option value="">All Sources</option>
+      <option value="bank" {% if selected_source == "bank" %}selected{% endif %}>Curated Bank</option>
+      <option value="resume" {% if selected_source == "resume" %}selected{% endif %}>Resume-Generated</option>
+    </select>
+    <select class="form-input" name="review_status" aria-label="Filter by review status">
+      <option value="">All Review States</option>
+      {% for st in ["pending", "approved", "retired"] %}
+        <option value="{{ st }}" {% if selected_review_status == st %}selected{% endif %}>{{ st }}</option>
+      {% endfor %}
+    </select>
+    <div style="display: flex; gap: 8px;">
+      <select class="form-input" name="quality_flag" aria-label="Filter by quality flag">
+        <option value="">All Quality Flags</option>
+        {% for fl in ["too_easy", "too_hard", "poor_discrimination"] %}
+          <option value="{{ fl }}" {% if selected_quality_flag == fl %}selected{% endif %}>{{ fl }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary">Filter</button>
+    </div>
+  </form>
+
+  {% if pool_warnings %}
+    <div class="alert alert-danger" style="margin-bottom: 16px;">
+      <strong>Pool Size Warnings (&lt; 3x section count):</strong>
+      <ul style="margin: 6px 0 0 18px;">
+        {% for w in pool_warnings %}
+          <li>{{ w.track }} / {{ w.section }} / {{ w.category }}: {{ w.count }} available (recommended &ge; {{ w.recommended_min }})</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <details style="margin-bottom: 18px; padding: 14px; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+    <summary style="cursor: pointer; font-weight: 600; color: var(--color-primary);">Add New Curated MCQ</summary>
+    <form method="post" action="/admin/questions/mcq/add" class="form-grid" style="margin-top: 14px;">
+      <div class="form-field">
+        <label class="form-label">Track</label>
+        <select class="form-input" name="track" required>
+          {% for key, info in tracks.items() %}
+            <option value="{{ key }}">{{ info.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Topic</label>
+        <input class="form-input" type="text" name="topic" required placeholder="e.g., data_structures">
+      </div>
+      <div class="form-field full-width">
+        <label class="form-label">Question Text</label>
+        <input class="form-input" type="text" name="question_text" required>
+      </div>
+      <div class="form-field"><label class="form-label">Option 0</label><input class="form-input" type="text" name="option_0" required></div>
+      <div class="form-field"><label class="form-label">Option 1</label><input class="form-input" type="text" name="option_1" required></div>
+      <div class="form-field"><label class="form-label">Option 2</label><input class="form-input" type="text" name="option_2" required></div>
+      <div class="form-field"><label class="form-label">Option 3</label><input class="form-input" type="text" name="option_3" required></div>
+      <div class="form-field">
+        <label class="form-label">Correct Option Index (0-3)</label>
+        <input class="form-input" type="number" name="correct_index" min="0" max="3" value="0" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Difficulty</label>
+        <select class="form-input" name="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+        </select>
+      </div>
+      <div class="form-field full-width">
+        <button type="submit" class="btn btn-primary">Save MCQ</button>
+      </div>
+    </form>
+  </details>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Track / Skill</th>
+          <th>Review / Source</th>
+          <th>Question and Correct Answer</th>
+          <th>Stats &amp; Flag</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in mcq_items %}
+        {% set q = item.obj %}
+        {% set st = item.stats %}
+        <tr>
+          <td class="mono">{{ q.id }}</td>
+          <td>
+            {{ q.track }}<br>
+            <span class="field-hint">{{ q.primary_skill or q.topic }} (L{{ q.difficulty_level }})</span>
+          </td>
+          <td>
+            <span class="status-pill {% if q.review_status == 'approved' %}status-shortlisted{% elif q.review_status == 'retired' %}status-rejected{% endif %}">
+              {{ q.review_status }}
+            </span>
+            <span class="status-pill" style="margin-top: 4px;">{{ q.source_type }}</span>
+            {% if q.needs_admin_review %}
+              <div class="field-error" style="margin-top: 4px;">Needs Review</div>
+            {% endif %}
+          </td>
+          <td>
+            <strong>{{ q.question_text }}</strong><br>
+            <span class="field-hint">Answer: {{ item.options[q.correct_index] }}</span>
+            <details style="margin-top: 6px;">
+              <summary style="cursor: pointer; font-size: 12px; color: var(--color-accent);">Edit</summary>
+              <form method="post" action="/admin/questions/mcq/{{ q.id }}/edit" style="margin-top: 8px; display: grid; gap: 6px;">
+                <input class="form-input" type="text" name="question_text" value="{{ q.question_text }}" required>
+                <input class="form-input" type="text" name="option_0" value="{{ item.options[0] }}" required>
+                <input class="form-input" type="text" name="option_1" value="{{ item.options[1] }}" required>
+                <input class="form-input" type="text" name="option_2" value="{{ item.options[2] }}" required>
+                <input class="form-input" type="text" name="option_3" value="{{ item.options[3] }}" required>
+                <input class="form-input" type="number" name="correct_index" min="0" max="3" value="{{ q.correct_index }}" required>
+                <button type="submit" class="btn btn-primary" style="height: 32px; font-size: 12px;">Update</button>
+              </form>
+            </details>
+          </td>
+          <td class="mono" style="font-size: 12px;">
+            {{ st.get("correct", 0) }}/{{ st.get("attempts", 0) }}
+            {% if st.get("percent_correct") is not none %}({{ st.get("percent_correct") }}%){% endif %}
+            {% if st.get("discrimination") is not none %}
+              <br>Disc: {{ st.get("discrimination") }}
+            {% endif %}
+            {% if q.quality_flag %}
+              <br><span class="status-pill status-rejected" style="margin-top: 4px;">{{ q.quality_flag }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              {% if q.review_status != "approved" %}
+                <form method="post" action="/admin/questions/mcq/{{ q.id }}/review" style="margin: 0;">
+                  <input type="hidden" name="review_status" value="approved">
+                  <button type="submit" class="btn btn-primary" style="height: 28px; font-size: 11px; width: 100%;">Approve</button>
+                </form>
+              {% endif %}
+              {% if q.review_status != "retired" %}
+                <form method="post" action="/admin/questions/mcq/{{ q.id }}/review" style="margin: 0;">
+                  <input type="hidden" name="review_status" value="retired">
+                  <button type="submit" class="btn btn-secondary" style="height: 28px; font-size: 11px; width: 100%;">Retire</button>
+                </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="card-title">Coding Problem Bank</h2>
+  <div class="table-wrap" style="margin-top: 12px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Track</th>
+          <th>Title</th>
+          <th>Concept / Category</th>
+          <th>State</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in coding_problems %}
+        <tr>
+          <td class="mono">{{ p.id }}</td>
+          <td>{{ p.track }}</td>
+          <td><strong>{{ p.title }}</strong></td>
+          <td>{{ p.concept_tag }} ({{ p.category }})</td>
+          <td>{{ "Active" if p.is_active else "Disabled" }}</td>
+          <td>
+            <form method="post" action="/admin/questions/coding/{{ p.id }}/toggle" style="margin: 0;">
+              <button type="submit" class="btn btn-secondary" style="height: 30px; font-size: 12px;">
+                {{ "Disable" if p.is_active else "Enable" }}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

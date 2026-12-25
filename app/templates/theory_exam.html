@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section_label|default('Theory Assessment') }} | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<div class="exam-fixed-header" id="theory-exam-root"
+     data-min-chars="{{ theory_min_chars }}"
+     data-max-chars="{{ theory_max_chars }}"
+     data-hide-on-blur="{{ 'true' if settings.hide_content_on_blur else 'false' }}"
+     data-warning-cooldown-ms="{{ settings.copy_warning_cooldown_ms }}"
+     data-repeat-threshold="{{ settings.copy_warning_repeat_threshold }}">
+  <div class="exam-header-inner">
+    <div>
+      <span class="exam-round-label">{{ section_label|default('Section: Theory (Written)') }}</span>
+      <span class="exam-progress-text" id="theory-progress-text">Loading questions...</span>
+    </div>
+    <div class="exam-timer-box" aria-live="polite">
+      <span class="exam-timer-caption">Time Remaining</span>
+      <span class="exam-timer-value" id="theory-timer">--:--</span>
+    </div>
+  </div>
+</div>
+
+<div class="exam-layout">
+  <aside class="card exam-navigator" aria-label="Question navigator">
+    <h2 class="nav-title">Questions</h2>
+    <div class="nav-grid" id="theory-nav-grid"></div>
+    <div class="nav-legend">
+      <span class="legend-item"><span class="legend-dot is-answered"></span> Drafted</span>
+      <span class="legend-item"><span class="legend-dot"></span> Empty</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="theory-open-submit-btn" style="width: 100%; margin-top: 16px;">
+      Submit Theory Section
+    </button>
+  </aside>
+
+  <section class="card exam-question-card no-copy-zone" id="theory-area">
+    <div class="question-meta">
+      <span class="question-badge">All Theory Questions</span>
+      <span class="save-status" id="theory-save-status"></span>
+    </div>
+    <p class="card-subtitle" style="margin-bottom: 14px;">
+      Write clear, concise answers in your own words ({{ theory_min_chars }} to {{ theory_max_chars }} characters per answer). Drafts autosave automatically.
+    </p>
+
+    <div id="theory-questions-list" style="display: grid; gap: 18px;"></div>
+
+    <div class="form-actions" style="margin-top: 20px;">
+      <button type="button" class="btn btn-primary" id="theory-bottom-submit-btn">Submit Theory Section</button>
+    </div>
+  </section>
+</div>
+
+<div id="theory-submit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="theory-modal-title">
+  <div class="modal-card">
+    <h3 class="modal-title" id="theory-modal-title">Confirm Theory Submission</h3>
+    <p class="modal-body" id="theory-modal-body"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="theory-modal-cancel-btn">Back to Answers</button>
+      <button type="button" class="btn btn-primary" id="theory-modal-confirm-btn">Confirm Submit</button>
+    </div>
+  </div>
+</div>
+
+<div id="proctoring-warning-modal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title">Assessment Monitoring Notice</h3>
+    <p class="modal-body" id="proctoring-warning-text"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="proctoring-warning-ok-btn">Return to Assessment</button>
+    </div>
+  </div>
+</div>
+
+<div id="focus-blur-overlay" class="focus-blur-overlay hidden">
+  <div class="focus-blur-card">
+    <h3>Assessment Paused</h3>
+    <p>Return to this window to continue your assessment. Focus changes are recorded for review.</p>
+  </div>
+</div>
+
+<script>
+  window.PORTAL_CONFIG = {{ portal_config | tojson }};
+</script>
+<script src="/static/js/proctoring.js"></script>
+<script src="/static/js/theory_exam.js"></script>
+{% endblock %}

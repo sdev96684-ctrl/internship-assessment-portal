@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import chip %}
+
+{% block content %}
+<section class="ui-card" style="margin-bottom: var(--space-4);">
+  <div class="admin-header-row">
+    <div>
+      <h2 class="card-title" style="margin: 0;">Question Pool Health</h2>
+      <p class="field-hint" style="margin: var(--space-1) 0 0;">
+        Track readiness across Aptitude, Theory, Technical MCQ, Track Code, and the shared SQL slot.
+        Critical tracks are blocked from opening empty sections.
+      </p>
+    </div>
+    <a href="/admin/questions" class="btn btn-secondary">Manage Question Bank</a>
+  </div>
+</section>
+
+<div class="table-wrap ui-card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Track</th>
+        <th>Overall</th>
+        <th>Aptitude</th>
+        <th>Theory</th>
+        <th>Technical MCQ</th>
+        <th>Track Code</th>
+        <th>Shared SQL</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in pool_health.tracks %}
+      <tr>
+        <td><strong>{{ row.title }}</strong><div class="field-hint mono">{{ row.track }}</div></td>
+        <td>{{ chip(row.overall | title, "success" if row.overall == "ok" else ("warning" if row.overall == "warning" else "danger")) }}</td>
+        {% for sec in row.sections %}
+        <td>
+          <span class="mono">{{ sec.count }}</span>
+          {{ chip(sec.status | title, "success" if sec.status == "ok" else ("warning" if sec.status == "warning" else "danger")) }}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

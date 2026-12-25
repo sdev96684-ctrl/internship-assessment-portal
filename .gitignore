@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+chroma_db/
+data/chroma_db/
+portal.db
+portal.db-shm
+portal.db-wal
+portal.db.bak*
+test_*.db
+uploads/
+logs/
+.env
+.env.*
+!.env.example
+debug.log
+*.zip
+
+# Admin UI redesign: commit only 1440 and 390 screenshots; ignore intermediate widths
+reports/ui_redesign/**/*_1280.png
+reports/ui_redesign/**/*_1024.png
+reports/ui_redesign/**/*_768.png

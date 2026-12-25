@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ request.state.csrf_token | default('') }}">
+  <title>{% block title %}Admin | {{ settings.app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/admin.css">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  {% include "admin/components/icons.html" %}
+  {% from "admin/components/macros.html" import icon, avatar %}
+  {% set active_nav = active_nav | default('dashboard') %}
+  {% set nav_groups = get_admin_nav(active_nav, {"enable_practical_queue": True}) %}
+
+  <div class="admin-shell" id="admin-shell">
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-brand-row">
+        <a href="/admin" class="sidebar-brand" style="min-width: 0; flex: 1; overflow: hidden;" aria-label="{{ settings.company_name }} Dashboard">
+          <span class="brand-mark-box" style="flex-shrink: 0;" aria-hidden="true">C</span>
+          <span class="brand-text-wrap" style="min-width: 0; overflow: hidden;">
+            <span class="brand-name" style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ settings.company_name }}">{{ settings.company_name }}</span>
+          </span>
+        </a>
+        <button type="button" id="sidebar-collapse-btn" class="icon-btn sidebar-collapse-btn" aria-label="Toggle sidebar" aria-expanded="true">
+          {{ icon('chevron-left', 18) }}
+        </button>
+      </div>
+
+      {% if admin_user %}
+      <div class="sidebar-search-wrap">
+        <span class="sidebar-search-icon">{{ icon('search', 16) }}</span>
+        <input type="search" id="admin-global-search" class="sidebar-search-input" placeholder="Search candidates" aria-label="Search candidates" autocomplete="off">
+        <div id="admin-search-results" class="search-results-dropdown hidden" role="listbox" aria-label="Candidate search results"></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group-title">Menu</div>
+        {% for item in nav_groups.menu %}
+          <a href="{{ item.url }}" class="sidebar-link {% if item.active %}is-active{% endif %}" aria-label="{{ item.label }}" {% if item.active %}aria-current="page"{% endif %}>
+            <span class="nav-icon">{{ icon(item.icon, 20) }}</span>
+            <span class="sidebar-label">{{ item.label }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-group-title">Settings</div>
+        {% for item in nav_groups.settings %}
+          <a href="{{ item.url }}" class="sidebar-link {% if item.active %}is-active{% endif %}" aria-label="{{ item.label }}" {% if item.active %}aria-current="page"{% endif %}>
+            <span class="nav-icon">{{ icon(item.icon, 20) }}</span>
+            <span class="sidebar-label">{{ item.label }}</span>
+          </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </aside>
+
+    <div class="admin-main-wrap">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            {{ icon('menu', 20) }}
+          </button>
+          <div>
+            {% block page_header %}
+              <h1 class="topbar-title">{{ page_title | default('Assessment Admin') }}</h1>
+            {% endblock %}
+          </div>
+        </div>
+
+        {% if admin_user %}
+        <div class="topbar-right">
+          <div class="dropdown-wrap">
+            <button type="button" class="icon-btn" id="notif-bell-btn" data-dropdown-target="notif-dropdown-menu" aria-label="Notifications" aria-expanded="false">
+              {{ icon('bell', 18) }}
+              {% if nav_alerts_total | default(0) > 0 %}
+                <span class="notif-badge">{{ nav_alerts_total }}</span>
+              {% endif %}
+            </button>
+            <div id="notif-dropdown-menu" class="dropdown-menu hidden" role="menu" aria-label="Notifications menu">
+              <div class="sidebar-group-title">Attention Queue</div>
+              <a href="/admin?admin_status=PENDING" class="dropdown-item" role="menuitem">
+                <span>Theory &amp; HR Reviews</span>
+                <span class="chip chip-info mono">{{ nav_alerts.theory_review | default(0) if nav_alerts is defined else 0 }}</span>
+              </a>
+              <a href="/admin/jobs" class="dropdown-item" role="menuitem">
+                <span>Failed / Stuck Jobs</span>
+                <span class="chip chip-warning mono">{{ nav_alerts.failed_jobs | default(0) if nav_alerts is defined else 0 }}</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="/admin/settings" class="icon-btn" aria-label="Settings">
+            {{ icon('settings', 18) }}
+          </a>
+
+          <div class="dropdown-wrap">
+            <button type="button" class="icon-btn" id="avatar-menu-btn" data-dropdown-target="avatar-dropdown-menu" aria-label="Account menu" aria-expanded="false" style="width: auto; padding: 0 6px; gap: 8px;">
+              {{ avatar(admin_user, 0) }}
+            </button>
+            <div id="avatar-dropdown-menu" class="dropdown-menu hidden" role="menu" aria-label="Account options">
+              <div style="padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); font-weight: 600;">{{ admin_user }}</div>
+              <a href="/admin/settings" class="dropdown-item" role="menuitem">Settings</a>
+              <form method="post" action="/admin/logout" style="margin: 0;">
+                <button type="submit" class="dropdown-item" role="menuitem" style="color: var(--color-danger-text);">
+                  <span>Sign Out</span>
+                  {{ icon('log-out', 16) }}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </header>
+
+      <main id="main-content" class="admin-content" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div id="admin-toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/js/admin/shell.js"></script>
+  <script src="/static/js/admin/charts.js"></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

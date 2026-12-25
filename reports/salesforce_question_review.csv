@@ -1,0 +1,380 @@
+kind,index,topic,skill,question_or_title,options,correct_answer,source_fact,review_status
+mcq,1,sf_fundamentals,Salesforce Fundamentals,What is the primary purpose of CRM platforms like Salesforce?,"Managing customer data, sales, and service in one cloud platform | Compiling native C++ desktop binaries | Replacing relational database storage engines | Hosting local Git repositories","Managing customer data, sales, and service in one cloud platform",F01,approved
+mcq,2,sf_fundamentals,Salesforce Fundamentals,Why do organizations adopt Salesforce as their CRM?,"To unify customer records, sales pipelines, and service workflows in the cloud | To run offline-only spreadsheet macros | To eliminate role-based access control | To manage operating system kernel patches","To unify customer records, sales pipelines, and service workflows in the cloud",F01,approved
+mcq,3,sf_fundamentals,Salesforce Fundamentals,"In Salesforce data terminology, what do an object, a field, and a record correspond to in a relational database?","Table, column, and row | Row, table, and index | Schema, trigger, and view | Database, primary key, and query","Table, column, and row",F02,approved
+mcq,4,sf_fundamentals,Salesforce Fundamentals,"If Account is analogous to a database table, what represents a single Account entry such as 'Acme Corp'?",A record (row) | A field (column) | A permission set | A sandbox,A record (row),F02,approved
+mcq,5,sf_fundamentals,Salesforce Fundamentals,How can you distinguish a custom object from a standard object by its API name in Salesforce?,"Custom object API names end with __c, while standard objects like Account are built in | Standard objects end with __s, while custom objects have no suffix | Custom objects start with custom_, while standard objects start with std_ | Both use identical suffixes and cannot be distinguished","Custom object API names end with __c, while standard objects like Account are built in",F03,approved
+mcq,6,sf_fundamentals,Salesforce Fundamentals,Which of the following is a built-in standard object rather than a user-created custom object?,Contact | Invoice__c | Project_Task__c | Candidate_Score__c,Contact,F03,approved
+mcq,7,sf_fundamentals,Salesforce Fundamentals,"How do a Lead, a Contact, and an Opportunity differ in the Salesforce sales lifecycle?","A Lead is an unqualified prospect, a Contact is a known person, and an Opportunity is a potential deal | A Lead is a closed deal, a Contact is a product SKU, and an Opportunity is a support ticket | A Lead is a system user, a Contact is a role, and an Opportunity is a sandbox | A Lead and Opportunity are identical, while Contact stores Apex code","A Lead is an unqualified prospect, a Contact is a known person, and an Opportunity is a potential deal",F04,approved
+mcq,8,sf_fundamentals,Salesforce Fundamentals,A sales rep receives an inbound web inquiry from someone who has not yet been qualified. Which object represents this person initially?,Lead | Opportunity | Junction Object | Permission Set,Lead,F04,approved
+mcq,9,sf_fundamentals,Salesforce Fundamentals,What happens when a Lead is converted in Salesforce?,"It creates or links an Account and Contact, and optionally creates an Opportunity | It deletes the Lead and moves the data into a Case only | It exports the record to a sandbox org | It converts the Lead into a custom __c metadata type","It creates or links an Account and Contact, and optionally creates an Opportunity",F05,approved
+mcq,10,sf_fundamentals,Salesforce Fundamentals,"During Lead conversion, which record is optional to create alongside the Account and Contact?",Opportunity | Account | Contact | User Profile,Opportunity,F05,approved
+mcq,11,sf_fundamentals,Salesforce Fundamentals,What is a Salesforce sandbox used for?,A copy of the org used for development and testing | A production-only billing ledger | A replacement for field-level security | A tool that runs SQLite queries locally,A copy of the org used for development and testing,F06,approved
+mcq,12,sf_fundamentals,Salesforce Fundamentals,Why should new Apex triggers and Flows be built in a sandbox before production?,A sandbox provides an isolated copy of the org for safe development and testing | Production orgs do not support Flow | Sandboxes bypass all governor limits permanently | Custom objects cannot be created in production,A sandbox provides an isolated copy of the org for safe development and testing,F06,approved
+mcq,13,sf_data_model,Data Model and Security,How does a Master-Detail relationship differ from a Lookup relationship?,"Master-Detail is tightly linked with cascade delete, inherited sharing, and roll-up summary support | Lookup enforces cascade delete and inherited sharing by default | Master-Detail cannot reference a parent record | Lookup automatically creates roll-up summary fields","Master-Detail is tightly linked with cascade delete, inherited sharing, and roll-up summary support",F07,approved
+mcq,14,sf_data_model,Data Model and Security,"If deleting a parent record must automatically delete its child records and let the child inherit sharing from the parent, which relationship should you choose?",Master-Detail relationship | Lookup relationship | External ID field | Formula field,Master-Detail relationship,F07,approved
+mcq,15,sf_data_model,Data Model and Security,How do you model a many-to-many relationship between two objects in Salesforce?,Create a junction object with two Master-Detail fields | Add two roll-up summary fields on one object | Enable OWD Public Read/Write on both objects | Use a single Lookup field on the child,Create a junction object with two Master-Detail fields,F08,approved
+mcq,16,sf_data_model,Data Model and Security,A Course can have many Students and a Student can enroll in many Courses. What object connects them?,An Enrollment junction object with Master-Detail fields to Course and Student | A formula field on Student | A validation rule on Course | A permission set,An Enrollment junction object with Master-Detail fields to Course and Student,F08,approved
+mcq,17,sf_data_model,Data Model and Security,Which aggregate operations can a Roll-Up Summary field compute on a master record?,"COUNT, SUM, MIN, or MAX of child records | AVG and MEDIAN only | JOIN and GROUP BY across unrelated objects | Full-text SOSL ranking","COUNT, SUM, MIN, or MAX of child records",F09,approved
+mcq,18,sf_data_model,Data Model and Security,Where is a Roll-Up Summary field defined and displayed?,On the master object in a Master-Detail relationship | On the child object in a Lookup relationship | Inside a Lightning Web Component CSS file | On a user's Role hierarchy node,On the master object in a Master-Detail relationship,F09,approved
+mcq,19,sf_data_model,Data Model and Security,What is an External ID field primarily used for in Salesforce?,Matching records during upserts and external system integrations | Encrypting user passwords at rest | Replacing Salesforce record Ids in triggers | Hiding fields from page layouts,Matching records during upserts and external system integrations,F10,approved
+mcq,20,sf_data_model,Data Model and Security,"When syncing Accounts from an ERP system via upsert, which field attribute lets Salesforce match existing records without knowing their Salesforce Id?",External ID | Roll-Up Summary | Before-Save Flow | Page Layout,External ID,F10,approved
+mcq,21,sf_data_model,Data Model and Security,How do a formula field and a validation rule differ?,A formula field calculates a read-only value; a validation rule blocks an invalid save | A formula field blocks saves; a validation rule computes read-only text | Both execute only after a record is deleted | Both are types of asynchronous Apex,A formula field calculates a read-only value; a validation rule blocks an invalid save,F11,approved
+mcq,22,sf_data_model,Data Model and Security,You want to display an Account's annual discount tier dynamically without users editing it. Which feature fits best?,A formula field | A validation rule | An External ID | A scheduled Apex job,A formula field,F11,approved
+mcq,23,sf_security,Data Model and Security,How do a Profile and a Permission Set differ for a Salesforce user?,Each user has one required profile; permission sets add optional extra access | Each user can have multiple profiles and at most one permission set | Permission sets restrict access granted by profiles | Profiles only control record ownership,Each user has one required profile; permission sets add optional extra access,F12,approved
+mcq,24,sf_security,Data Model and Security,"If three users share one Profile but only one needs extra edit access to a custom object, how should you grant it?",Assign a Permission Set to that single user | Clone the Profile for every user in the org | Change Organization-Wide Defaults to Public Read/Write | Move the field on the page layout,Assign a Permission Set to that single user,F12,approved
+mcq,25,sf_security,Data Model and Security,What do Organization-Wide Defaults (OWD) define?,The baseline access to records a user does not own | The maximum number of SOQL queries in a transaction | Which Apex classes run asynchronously | Which tabs appear in an LWC bundle,The baseline access to records a user does not own,F13,approved
+mcq,26,sf_security,Data Model and Security,Which security setting establishes the most restrictive baseline record visibility before sharing rules are evaluated?,Organization-Wide Defaults (OWD) | Page Layouts | Formula Fields | External IDs,Organization-Wide Defaults (OWD),F13,approved
+mcq,27,sf_security,Data Model and Security,How do a Role and a Profile differ in Salesforce security?,"A role affects record visibility through the hierarchy; a profile sets object, field, and system permissions | A role sets field-level security; a profile sets sharing hierarchy | A role is required for every record save; a profile is optional | Roles and profiles are interchangeable","A role affects record visibility through the hierarchy; a profile sets object, field, and system permissions",F14,approved
+mcq,28,sf_security,Data Model and Security,Which configuration controls whether a user can create or delete Lead records at the object level?,Profile (or Permission Set) | Role hierarchy | OWD Private setting | Apex Trigger.old,Profile (or Permission Set),F14,approved
+mcq,29,sf_security,Data Model and Security,"When OWD for an object is Private, which mechanisms can open up record access to other users?","Role hierarchy, sharing rules, teams, manual sharing, or Apex sharing | Page layouts and formula fields only | Validation rules and External IDs | LWC @track decorators","Role hierarchy, sharing rules, teams, manual sharing, or Apex sharing",F15,approved
+mcq,30,sf_security,Data Model and Security,A manager needs to view records owned by subordinates when OWD is Private. Which feature grants that automatically?,Role hierarchy | Field-level security | Validation rule | Before-save Flow,Role hierarchy,F15,approved
+mcq,31,sf_security,Data Model and Security,What is the secure way to hide a sensitive field from certain users in Salesforce?,"Use Field-Level Security (FLS), not just removing it from the page layout | Remove the field from the page layout only | Use a formula field to blank the label | Rename the field with __c","Use Field-Level Security (FLS), not just removing it from the page layout",F16,approved
+mcq,32,sf_security,Data Model and Security,Why is removing a field from a page layout alone insufficient to hide sensitive data?,"Users can still access the field via reports, APIs, or list views unless Field-Level Security restricts it | Page layouts only apply to sandboxes | Page layouts grant Modify All Data | FLS only works for custom objects","Users can still access the field via reports, APIs, or list views unless Field-Level Security restricts it",F16,approved
+mcq,33,sf_automation_flow,Automation (Flow),Which set lists the five main types of Salesforce Flow?,"Screen, record-triggered, scheduled, platform event-triggered, and autolaunched | Before-trigger, after-trigger, future, batch, and queueable | Profile, role, OWD, sharing rule, and FLS | Lookup, master-detail, junction, formula, and roll-up","Screen, record-triggered, scheduled, platform event-triggered, and autolaunched",F17,approved
+mcq,34,sf_automation_flow,Automation (Flow),Which Flow type is designed to guide a user through interactive screens and inputs?,Screen Flow | Scheduled Flow | Platform Event-Triggered Flow | Batch Apex,Screen Flow,F17,approved
+mcq,35,sf_automation_flow,Automation (Flow),When should you choose a before-save Flow instead of an after-save Flow?,For fast field updates to the same record that triggered the Flow | When creating related child records or sending emails | When calling external REST endpoints synchronously | When running weekly scheduled cleanups,For fast field updates to the same record that triggered the Flow,F18,approved
+mcq,36,sf_automation_flow,Automation (Flow),A record-triggered Flow needs to create a follow-up Task on a related Contact after an Opportunity is saved. Which Flow timing is appropriate?,After-save Flow | Before-save Flow | Validation rule | Formula field,After-save Flow,F18,approved
+mcq,37,sf_automation_flow,Automation (Flow),Which declarative automation tool should you use for new Salesforce automation today?,Flow (Workflow Rules and Process Builder are legacy) | Workflow Rules | Process Builder | Visualforce Controllers,Flow (Workflow Rules and Process Builder are legacy),F19,approved
+mcq,38,sf_automation_flow,Automation (Flow),What is the status of Workflow Rules and Process Builder compared to Flow?,They are legacy tools and new automation should be built in Flow | They are newer replacements for Flow | They run faster than before-save Flows | They are required for LWC reactivity,They are legacy tools and new automation should be built in Flow,F19,approved
+mcq,39,sf_automation_flow,Automation (Flow),When is Apex preferred over Flow for automation?,"For complex logic, large data volumes, or advanced error handling | For simple same-record field defaults | For hiding a field on a layout | For creating a standard object","For complex logic, large data volumes, or advanced error handling",F20,approved
+mcq,40,sf_automation_flow,Automation (Flow),Which requirement strongly favors Apex over a declarative Flow?,Complex algorithmic processing with custom exception handling over large data volumes | Setting a single checkbox on a new Lead | Making Phone required when Lead Source is Web | Adding a tab to a Lightning App,Complex algorithmic processing with custom exception handling over large data volumes,F20,approved
+mcq,41,sf_apex,Apex and SOQL,"How do a List, a Set, and a Map differ in Apex?",List is ordered with duplicates allowed; Set stores unique values; Map stores key-value pairs | List stores unique values; Set is ordered with duplicates; Map stores only integers | All three disallow duplicate values | Map is an ordered array without keys,List is ordered with duplicates allowed; Set stores unique values; Map stores key-value pairs,F21,approved
+mcq,42,sf_apex,Apex and SOQL,Which Apex collection should you use to collect unique Account Ids without duplicates?,Set<Id> | List<Id> | Trigger.old | Database.SaveResult,Set<Id>,F21,approved
+mcq,43,sf_soql_dml,Apex and SOQL,How do SOQL and SOSL differ?,SOQL queries an object and its related objects; SOSL is a text search across many objects | SOSL queries one object by Id; SOQL searches text across all objects | SOQL modifies records in place; SOSL deletes records | They are identical aliases,SOQL queries an object and its related objects; SOSL is a text search across many objects,F22,approved
+mcq,44,sf_soql_dml,Apex and SOQL,"You need to search for the keyword 'Acme' across Accounts, Contacts, and Leads at once. Which query language fits?",SOSL | SOQL | Validation Rule | Roll-Up Summary,SOSL,F22,approved
+mcq,45,sf_apex,Apex and SOQL,What are the synchronous per-transaction governor limits for SOQL queries and DML statements in Apex?,100 synchronous SOQL queries and 150 DML statements | 150 synchronous SOQL queries and 100 DML statements | 500 SOQL queries and 500 DML statements | Unlimited SOQL queries in before triggers,100 synchronous SOQL queries and 150 DML statements,F23,approved
+mcq,46,sf_soql_dml,Apex and SOQL,Why do governor limits exist in Salesforce Apex transactions?,To enforce per-transaction resource limits such as 100 synchronous SOQL queries and 150 DML statements on a shared multi-tenant platform | To disable asynchronous Apex | To prevent unit tests from using assertions | To limit LWC files to CSS only,To enforce per-transaction resource limits such as 100 synchronous SOQL queries and 150 DML statements on a shared multi-tenant platform,F23,approved
+mcq,47,sf_apex,Apex and SOQL,What does bulkification mean in Apex development?,Handling many records at once with no SOQL or DML inside loops | Running one SOQL query per record inside a for-loop | Disabling triggers during data loads | Converting all Lists into Strings,Handling many records at once with no SOQL or DML inside loops,F24,approved
+mcq,48,sf_soql_dml,Apex and SOQL,A trigger runs a SOQL query inside a `for (Account a : Trigger.new)` loop. What happens when 200 records are inserted in one batch?,It exceeds the 100 synchronous SOQL query governor limit and fails | Salesforce automatically caches the query so it counts as 1 | Only the first 100 records fail silently | It switches to SOSL automatically,It exceeds the 100 synchronous SOQL query governor limit and fails,F24,approved
+mcq,49,sf_apex,Apex and SOQL,When should you use a before trigger versus an after trigger?,Before trigger to change fields on the same record before saving; after trigger to access generated record IDs and update related records | Before trigger for related records; after trigger to mutate Trigger.new without DML | Before trigger only runs on delete; after trigger only runs on insert | Both behave identically and cannot access Ids,Before trigger to change fields on the same record before saving; after trigger to access generated record IDs and update related records,F25,approved
+mcq,50,sf_apex,Apex and SOQL,You need the newly generated Account Id to create a child Contact automatically. Which trigger timing must you use?,After insert trigger | Before insert trigger | Before delete trigger | Formula field,After insert trigger,F25,approved
+mcq,51,sf_apex,Apex and SOQL,How do `Trigger.new` and `Trigger.old` differ in an update trigger?,Trigger.new holds the new versions of the records; Trigger.old holds the previous versions | Trigger.old holds the new versions; Trigger.new holds deleted records | Both hold identical copies of the database state | Trigger.old is populated only in after insert,Trigger.new holds the new versions of the records; Trigger.old holds the previous versions,F26,approved
+mcq,52,sf_soql_dml,Apex and SOQL,"In a before-update trigger, how do you check whether an Account's AnnualRevenue changed compared to its prior value?",Compare the record in Trigger.new against its previous version in Trigger.oldMap/Trigger.old | Run a SOSL search across all org records | Check Trigger.new against a sandbox copy | Use @wire in an LWC,Compare the record in Trigger.new against its previous version in Trigger.oldMap/Trigger.old,F26,approved
+mcq,53,sf_soql_dml,Apex and SOQL,"How do `insert records;` and `Database.insert(records, false);` differ?","insert is all-or-nothing; Database.insert(records, false) allows partial success | Database.insert(records, false) rolls back the entire batch on one error | insert skips validation rules | Database.insert cannot be used in triggers","insert is all-or-nothing; Database.insert(records, false) allows partial success",F27,approved
+mcq,54,sf_soql_dml,Apex and SOQL,"During a bulk Apex insert of 50 Contacts, 2 fail validation and you want the other 48 to succeed. Which DML call should you use?","Database.insert(contacts, false) | insert contacts | upsert contacts | delete contacts","Database.insert(contacts, false)",F27,approved
+mcq,55,sf_apex,Apex and SOQL,What Apex test coverage is required for a production deployment?,"At least 75% overall coverage, plus some coverage on every trigger (with meaningful assertions) | 100% coverage on every class and 0% on triggers | 50% overall coverage with no assertions required | Only LWC Jest tests are checked","At least 75% overall coverage, plus some coverage on every trigger (with meaningful assertions)",F28,approved
+mcq,56,sf_apex,Apex and SOQL,"Your org has 82% Apex class coverage, but one active trigger has 0% coverage. Can you deploy to production?","No, every trigger must have some test coverage in addition to >= 75% overall | Yes, because overall coverage exceeds 75% | Yes, if you disable assertions | Only if deployed via SOSL","No, every trigger must have some test coverage in addition to >= 75% overall",F28,approved
+mcq,57,sf_apex,Apex and SOQL,Which four mechanisms make up asynchronous Apex?,"Future, Queueable, Batch, and Scheduled | Before-save, After-save, Screen, and Autolaunched | List, Set, Map, and SObject | SOQL, SOSL, DML, and Validation","Future, Queueable, Batch, and Scheduled",F29,approved
+mcq,58,sf_soql_dml,Apex and SOQL,Which asynchronous Apex type is designed to process very large record sets in chunks?,Batch Apex | Future method | Before trigger | Formula field,Batch Apex,F29,approved
+mcq,59,sf_lwc,Lightning Web Components,Which files make up a Lightning Web Component (LWC) bundle?,"HTML, JS, and js-meta.xml, with optional CSS | Apex class, Visualforce page, and XML | Python, SQL, and JSON | Aura cmp, controller, and helper","HTML, JS, and js-meta.xml, with optional CSS",F30,approved
+mcq,60,sf_lwc,Lightning Web Components,Which file in an LWC bundle is optional?,CSS file | HTML template | JavaScript controller | js-meta.xml configuration file,CSS file,F30,approved
+mcq,61,sf_lwc,Lightning Web Components,"In LWC, what is the role of `@api`, `@wire`, and `@track`?","@api exposes a public property, @wire connects to reactive data service, @track tracks changes inside objects and arrays (fields are reactive by default) | @track is required for every primitive string or number property | @wire makes a property public to parent components | @api queries SQLite directly","@api exposes a public property, @wire connects to reactive data service, @track tracks changes inside objects and arrays (fields are reactive by default)",F31,approved
+mcq,62,sf_lwc,Lightning Web Components,When do you need `@track` on an LWC property?,Only when tracking mutations inside nested properties of an object or elements of an array | On every boolean and string field | To expose a property to a parent component | To call an imperative Apex method,Only when tracking mutations inside nested properties of an object or elements of an array,F31,approved
+mcq,63,sf_lwc,Lightning Web Components,How do parent and child Lightning Web Components communicate?,"Down from parent to child through @api properties; up from child to parent through custom events | Down through custom events; up through @api properties | Via Trigger.new and Trigger.old | Via Database.insert(records, false)",Down from parent to child through @api properties; up from child to parent through custom events,F32,approved
+mcq,64,sf_lwc,Lightning Web Components,A child LWC needs to notify its parent component that a user selected a Lead row. What should the child do?,Dispatch a CustomEvent | Mutate the parent's private field directly | Write to js-meta.xml | Run a before-save Flow,Dispatch a CustomEvent,F32,approved
+mcq,65,sf_lwc,Lightning Web Components,How do wired Apex calls and imperative Apex calls differ in LWC?,Wired calls are automatic and reactive; imperative calls are invoked on demand | Imperative calls run automatically on load; wired calls only run on button click | Wired calls bypass FLS; imperative calls enforce OWD | Both can only return void,Wired calls are automatic and reactive; imperative calls are invoked on demand,F33,approved
+mcq,66,sf_lwc,Lightning Web Components,You want an LWC to call an Apex method only when the user clicks a 'Save' button. Which pattern should you use?,Imperative Apex call | Wired Apex property | Scheduled Apex | Junction object,Imperative Apex call,F33,approved
+mcq,67,sf_integration_deployment,Integration and Deployment,Which Apex annotation exposes a class as a custom Salesforce REST endpoint?,@RestResource(urlMapping='...') | @AuraEnabled(cacheable=true) | @InvocableMethod | @IsTest,@RestResource(urlMapping='...'),external:sf_integration_deployment,pending
+mcq,68,sf_integration_deployment,Integration and Deployment,"In an Apex `@RestResource` class, which annotation marks the method handling HTTP POST requests?",@HttpPost | @HttpGet | @RestPost | @PostMapping,@HttpPost,external:sf_integration_deployment,pending
+mcq,69,sf_integration_deployment,Integration and Deployment,"When a custom Apex REST endpoint creates a Lead successfully, which HTTP status code best signals resource creation?",201 Created (or 200 OK) | 400 Bad Request | 401 Unauthorized | 500 Internal Server Error,201 Created (or 200 OK),external:sf_integration_deployment,pending
+mcq,70,sf_integration_deployment,Integration and Deployment,"If an external caller sends invalid JSON or missing required fields to an Apex REST endpoint, what HTTP status code should be returned?",400 Bad Request | 200 OK | 201 Created | 302 Found,400 Bad Request,external:sf_integration_deployment,pending
+mcq,71,sf_integration_deployment,Integration and Deployment,How should an external application authenticate before calling a Salesforce Apex REST endpoint?,Obtain an OAuth 2.0 access token via a Connected App and pass it as a Bearer token | Pass the Salesforce admin password in a query string parameter | Embed the user's Profile name in HTML | Disable HTTPS on the endpoint,Obtain an OAuth 2.0 access token via a Connected App and pass it as a Bearer token,external:sf_integration_deployment,pending
+mcq,72,sf_integration_deployment,Integration and Deployment,What is a key difference between First-Generation (1GP) and Second-Generation (2GP) Salesforce packaging?,"2GP is source-driven (CLI/VCS) with multiple packages per namespace, while 1GP is org-based | 1GP requires LWC while 2GP only supports Visualforce | 2GP skips Apex test coverage checks | 1GP cannot include custom objects","2GP is source-driven (CLI/VCS) with multiple packages per namespace, while 1GP is org-based",external:sf_integration_deployment,pending
+mcq,73,sf_integration_deployment,Integration and Deployment,What does a Salesforce package install link contain to identify the exact build being installed?,A package version Id (starting with 04t) | A Lead record Id (starting with 00Q) | A User Session cookie | An External ID field,A package version Id (starting with 04t),external:sf_integration_deployment,pending
+mcq,74,sf_integration_deployment,Integration and Deployment,Which CLI tool is used to deploy metadata and manage 2GP package versions in Salesforce?,Salesforce CLI (sf / sfdx) | pip install | npm audit | sqlite3,Salesforce CLI (sf / sfdx),external:sf_integration_deployment,pending
+mcq,75,sf_integration_deployment,Integration and Deployment,"When packaging a custom Lead management app, what should an Installation Guide include?","Package install URL, post-install permission set assignments, and OWD/sharing configuration steps | Only the developer's local password | Raw SQLite database dumps | Production user session tokens","Package install URL, post-install permission set assignments, and OWD/sharing configuration steps",external:sf_integration_deployment,pending
+mcq,76,sf_integration_deployment,Integration and Deployment,Why should custom Apex REST endpoints validate input and catch exceptions cleanly?,To return meaningful HTTP error responses instead of exposing unhandled stack traces | To bypass governor limits | To disable CRUD checks | To allow duplicate Leads,To return meaningful HTTP error responses instead of exposing unhandled stack traces,external:sf_integration_deployment,pending
+mcq,77,sf_integration_deployment,Integration and Deployment,"In a Lightning App for a project, what should be configured for smooth navigation?",App Manager navigation items (tabs) and assigned user profiles/permission sets | Only a CSS file | A deletion trigger | A hardcoded sandbox URL,App Manager navigation items (tabs) and assigned user profiles/permission sets,external:sf_integration_deployment,pending
+mcq,78,sf_integration_deployment,Integration and Deployment,Why should reusable helper/service classes be separated from Apex triggers?,"To keep triggers logic-free, testable, bulk-safe, and maintainable | Because triggers cannot call Apex classes | To avoid 75% test coverage | To turn off sharing rules","To keep triggers logic-free, testable, bulk-safe, and maintainable",external:sf_integration_deployment,pending
+mcq,79,sf_scenarios,Data Model and Security,How do Matching Rules and Duplicate Rules work together to prevent duplicate Leads?,A Matching Rule defines how records are compared; a Duplicate Rule defines the action (Block or Alert) when a match is found | A Duplicate Rule defines field matching; a Matching Rule sends emails | Matching Rules only run in LWC | Duplicate Rules replace validation rules for required fields,A Matching Rule defines how records are compared; a Duplicate Rule defines the action (Block or Alert) when a match is found,external:sf_scenarios,pending
+mcq,80,sf_scenarios,Apex and SOQL,"During a bulk Data Loader import of 200 Leads, how do Duplicate Rules or a bulk-safe trigger behave?",They evaluate the whole batch without per-record SOQL loops and block/flag duplicates | They only check the first record in the CSV | They disable OWD for all users | They convert every Lead automatically,They evaluate the whole batch without per-record SOQL loops and block/flag duplicates,external:sf_scenarios,pending
+mcq,81,sf_scenarios,Automation (Flow),"When a Lead is assigned to a Sales Representative, how can Salesforce notify the user declaratively?",Use a record-triggered Flow (when OwnerId changes) with a Send Custom Notification or Email action | Use a formula field on Lead | Use an External ID | Use CSS in LWC,Use a record-triggered Flow (when OwnerId changes) with a Send Custom Notification or Email action,external:sf_scenarios,pending
+mcq,82,sf_scenarios,Data Model and Security,"In Apex classes that serve Lead data to a Sales Rep LWC, which sharing keyword should be declared by default?",with sharing | without sharing | global static | transient,with sharing,external:sf_scenarios,pending
+mcq,83,sf_scenarios,Data Model and Security,"To restrict Sales Representatives to only the Leads assigned to them, how should OWD and UI visibility be configured?",Set Lead OWD to Private and gate custom UI/actions with custom permissions or profile/permission set assignments | Set Lead OWD to Public Read/Write | Hide the tab using CSS display:none only | Use without sharing in Apex,Set Lead OWD to Private and gate custom UI/actions with custom permissions or profile/permission set assignments,external:sf_scenarios,pending
+mcq,84,sf_scenarios,Data Model and Security,Why is checking only the `.pdf` filename extension insufficient for secure PDF file upload?,An attacker can rename an executable or script to .pdf; validating the `%PDF-` magic-byte signature is required | Salesforce strips all file extensions automatically | PDF files do not have extensions | Extension checks exceed 100 SOQL queries,An attacker can rename an executable or script to .pdf; validating the `%PDF-` magic-byte signature is required,external:sf_scenarios,pending
+mcq,85,sf_scenarios,Data Model and Security,"Besides checking PDF magic bytes, what Salesforce security checks should an Apex file-upload controller enforce?",Object CRUD and Field-Level Security (FLS) plus `with sharing` | Disable all validation rules | Use `without sharing` and skip size checks | Store raw bytes in a formula field,Object CRUD and Field-Level Security (FLS) plus `with sharing`,external:sf_scenarios,pending
+mcq,86,sf_scenarios,Lightning Web Components,"When building an LWC Lead list with search, sorting, and pagination, how should UX during server calls be handled?",Show a loading spinner while fetching and display clear success/error toast messages | Freeze the browser tab with alert() | Reload the entire Salesforce org on every keystroke | Suppress all Apex errors silently,Show a loading spinner while fetching and display clear success/error toast messages,external:sf_scenarios,pending
+mcq,87,sf_scenarios,Lightning Web Components,Why should an LWC Lead search input debounce user typing or paginate results via Apex?,To avoid excessive server round-trips and keep Apex queries bounded | Because LWC cannot accept text inputs | To bypass OWD Private rules | Because @wire only supports 1 record,To avoid excessive server round-trips and keep Apex queries bounded,external:sf_scenarios,pending
+mcq,88,sf_lwc,Lightning Web Components,"In an LWC `lightning-datatable` displaying Leads, which attributes support client or server sorting?","`sorted-by`, `sorted-direction`, and `onsort` handler | `@track` on CSS | `js-meta.xml` only | `Database.insert`","`sorted-by`, `sorted-direction`, and `onsort` handler",external:sf_lwc,pending
+mcq,89,sf_lwc,Lightning Web Components,How does an LWC display toast notifications for success or error feedback?,Dispatch `ShowToastEvent` from `lightning/platformShowToastEvent` | Call `System.debug()` in JavaScript | Use `window.alert()` | Modify `Trigger.old`,Dispatch `ShowToastEvent` from `lightning/platformShowToastEvent`,external:sf_lwc,pending
+mcq,90,sf_lwc,Lightning Web Components,How can a custom LWC be hidden from profiles or users who should not access it on a Lightning page?,"Set component visibility filters (e.g., Custom Permission) in Lightning App Builder and enforce permissions in Apex | Use a bright background color | Only rename the HTML file | Put it inside a formula field","Set component visibility filters (e.g., Custom Permission) in Lightning App Builder and enforce permissions in Apex",external:sf_lwc,pending
+mcq,91,sf_security,Data Model and Security,How can Apex enforce object CRUD and FLS when querying or inserting records in user mode?,Use `WITH USER_MODE` / `Security.stripInaccessible` / Schema describe checks | Use `without sharing` | Ignore `Database.SaveResult` errors | Use a Screen Flow without inputs,Use `WITH USER_MODE` / `Security.stripInaccessible` / Schema describe checks,external:sf_security,pending
+mcq,92,sf_security,Data Model and Security,"When a Sales Rep only has access to their own Leads (OWD Private), what happens if they request another rep's Lead Id via a `with sharing` Apex method?",The query returns no record (or throws an access error) because sharing is enforced | The Apex method returns the record anyway | OWD is overridden by the page layout | The record is deleted,The query returns no record (or throws an access error) because sharing is enforced,external:sf_security,pending
+mcq,93,sf_security,Data Model and Security,What magic-byte header identifies a valid PDF file during server-side content validation?,`%PDF-` at the start of the file | `PK` at the start of the file | `.pdf` at the end of the filename | `<!DOCTYPE html>`,`%PDF-` at the start of the file,external:sf_security,pending
+theory_text,1,sf_scenarios,Data Model and Security,"A business requirement states that Phone must be mandatory on a Lead only when Lead Source is 'Web'. How would you implement this declaratively in Salesforce, and why?",,"Use a Validation Rule on the Lead object. Check that ISPICKVAL(LeadSource, 'Web') is true and ISBLANK(Phone) is true; if both hold, block the save and show an error message on the Phone field. Page layout required settings cannot conditionally depend on another field's value.",F34,approved
+theory_text,2,sf_scenarios,Data Model and Security,"Two users share the same Profile, but only one of them should be allowed to delete Account records. How should you configure this without creating a new Profile?",,"Remove the Delete permission on Account from the shared Profile so neither user gets it by default, then create a Permission Set that grants Delete on Account and assign that Permission Set only to the user who needs it.",F35,approved
+theory_text,3,sf_scenarios,Automation (Flow),"Why can you not use a standard Roll-Up Summary field to display the number of Contacts on an Account, and what should you use instead?",,"Roll-Up Summary fields only work on Master-Detail relationships, whereas the standard Account-to-Contact relationship behaves as a lookup rather than a true master-detail relationship. Instead, use a Record-Triggered Flow (on Contact create, update, and delete) or an Apex trigger to maintain the count on a custom Account field.",F36,approved
+theory_text,4,sf_scenarios,Apex and SOQL,"An Apex trigger works when testing with 1 record, but fails with a governor limit exception when 200 records are inserted in a batch. What is the most likely cause and how do you fix it?",,"The trigger almost certainly executes SOQL queries or DML statements inside a for-loop over Trigger.new. With 200 records, it exceeds the per-transaction limit (100 SOQL queries or 150 DML statements). Fix it by bulkifying: collect IDs or keys in a Set/List, run one SOQL query before the loop, map the results, and perform one DML statement after the loop.",F37,approved
+theory_code,5,sf_soql_dml,Apex and SOQL,"Write a SOQL query to find all Accounts that have no Contacts, and explain the common NULL trap if you use NOT IN with a subquery.",,"SELECT Id, Name FROM Account WHERE Id NOT IN (SELECT AccountId FROM Contact WHERE AccountId != null)
+
+Explanation: If any Contact record has AccountId = null and is included in the subquery, SQL/SOQL NOT IN evaluates against NULL as unknown, causing the outer query to return zero rows. Filtering WHERE AccountId != null in the subquery prevents that trap.",F38,approved
+theory_code,6,sf_apex,Apex and SOQL,"Write a bulk-safe before insert / before update Apex trigger (or handler method) on Contact that prevents duplicate Contacts with the same Email, checking both existing database records and duplicates within the same batch.",,"trigger ContactTrigger on Contact (before insert, before update) {
+    Set<String> emails = new Set<String>();
+    for (Contact c : Trigger.new) {
+        if (String.isNotBlank(c.Email)) {
+            emails.add(c.Email.toLowerCase());
+        }
+    }
+    if (emails.isEmpty()) return;
+
+    Map<String, Id> existingByEmail = new Map<String, Id>();
+    for (Contact ex : [SELECT Id, Email FROM Contact WHERE Email IN :emails]) {
+        existingByEmail.put(ex.Email.toLowerCase(), ex.Id);
+    }
+
+    Set<String> seenInBatch = new Set<String>();
+    for (Contact c : Trigger.new) {
+        if (String.isBlank(c.Email)) continue;
+        String key = c.Email.toLowerCase();
+        if (seenInBatch.contains(key)) {
+            c.Email.addError('Duplicate email in batch');
+        } else if (existingByEmail.containsKey(key) && existingByEmail.get(key) != c.Id) {
+            c.Email.addError('Contact with this email already exists');
+        } else {
+            seenInBatch.add(key);
+        }
+    }
+}",F39,approved
+theory_text,7,sf_fundamentals,Salesforce Fundamentals,Explain what happens when a Lead is converted in Salesforce.,,"Converting a Lead marks the Lead as converted and creates or links an Account and a Contact, and optionally creates an Opportunity. Lead fields map onto the resulting Account, Contact, and Opportunity records.",F05,approved
+theory_text,8,sf_data_model,Data Model and Security,"Compare Lookup and Master-Detail relationships in Salesforce, covering deletion, sharing, and roll-up summaries.",,"A Lookup relationship is loosely coupled: child records have their own sharing/owner, deleting the parent does not automatically cascade-delete children, and standard Roll-Up Summary fields are not supported. A Master-Detail relationship is tightly coupled: deleting the master cascade-deletes detail records, detail records inherit sharing and ownership from the master, and Roll-Up Summary fields are supported on the master.",F07,approved
+theory_text,9,sf_data_model,Data Model and Security,"What is a Roll-Up Summary field, which summary operations does it support, and where can it be created?",,"A Roll-Up Summary field is a read-only field on a master object that automatically calculates COUNT, SUM, MIN, or MAX values from related detail records. It can only be created on the master side of a Master-Detail relationship.",F09,approved
+theory_text,10,sf_security,Data Model and Security,Explain the difference between a Profile and a Permission Set in Salesforce.,,"Every active user has exactly one required Profile that defines their baseline object, field, and system permissions. Permission Sets are optional, additive containers used to grant extra permissions to specific users without changing their Profile or creating duplicate Profiles.",F12,approved
+theory_text,11,sf_security,Data Model and Security,"What are Organization-Wide Defaults (OWD) in Salesforce, and what do they control?",,"Organization-Wide Defaults (OWD) set the baseline record-level access for records a user does not own (for example Private, Public Read Only, or Public Read/Write). Other sharing mechanisms can only open access wider than OWD, never restrict it further.",F13,approved
+theory_text,12,sf_security,Data Model and Security,Compare the purpose of a Role and a Profile in Salesforce security.,,"A Profile is mandatory and controls what a user can do across objects, fields, and system features (CRUD, FLS, tabs, app settings). A Role is optional and controls record visibility through the role hierarchy, allowing managers higher in the hierarchy to view or edit records owned by users below them.",F14,approved
+theory_text,13,sf_security,Data Model and Security,"When Organization-Wide Defaults (OWD) for an object are set to Private, list and briefly explain the mechanisms Salesforce provides to open up record access.",,"When OWD is Private, access can be opened via: (1) Role Hierarchy (managers above the owner gain access), (2) Sharing Rules (criteria-based or owner-based rules sharing with groups/roles), (3) Teams (Account/Opportunity/Case teams), (4) Manual Sharing (owner or admin shares a single record), and (5) Apex Sharing (programmatic share records).",F15,approved
+theory_text,14,sf_automation_flow,Automation (Flow),Compare Before-Save (Fast Field Updates) and After-Save (Actions and Related Records) Record-Triggered Flows. When should you use each?,,"Use a Before-Save flow when updating fields on the same record that triggered the flow, because it runs before the record is saved to the database without needing an extra DML update and is much faster. Use an After-Save flow when you need the record's Id, or need to create/update related records, send emails, or invoke subflows/actions.",F18,approved
+theory_text,15,sf_automation_flow,Automation (Flow),"Why is Flow preferred over Workflow Rules and Process Builder today, and when should you choose Apex instead of Flow?",,"Flow is the standard declarative automation tool because Workflow Rules and Process Builder are legacy. Choose Apex over Flow when you need complex branching/data structures, high-volume bulk processing with tight governor-limit control, advanced error handling/transactions, or custom callouts and integrations.",F20,approved
+theory_text,16,sf_apex,Apex and SOQL,"What are Governor Limits in Salesforce, why do they exist, and what are the synchronous per-transaction limits for SOQL queries and DML statements?",,"Governor Limits are runtime execution limits enforced per transaction by Salesforce's multi-tenant architecture so no single tenant can monopolize shared resources. In synchronous Apex, the limits are 100 SOQL queries and 150 DML statements per transaction.",F23,approved
+theory_text,17,sf_apex,Apex and SOQL,Explain what bulkification means in Apex and describe the pattern used to avoid SOQL/DML inside loops.,,"Bulkification means designing Apex code to process batches of records (up to 200 per trigger chunk) efficiently without hitting governor limits. The standard pattern collects record IDs or keys in a Set/List, executes one SOQL query outside the loop, stores results in a Map for O(1) lookup, and runs a single DML statement after the loop.",F24,approved
+theory_text,18,sf_apex,Apex and SOQL,When should you use a before trigger versus an after trigger in Apex?,,"Use a before trigger to validate or modify fields on the same record before it is saved to the database (changes are saved automatically without an extra DML call). Use an after trigger when you need the record's generated Id, read-only system fields, or when you need to create/update related records.",F25,approved
+theory_text,19,sf_soql_dml,Apex and SOQL,"Explain the difference between `insert records;` and `Database.insert(records, false);`, and give a use case for each.",,"`insert records;` is all-or-nothing: if any record fails validation or triggers an error, the entire DML batch rolls back and throws a DmlException. `Database.insert(records, false);` allows partial success: valid records are saved while failed records return error details in `Database.SaveResult[]`. Use `insert` when partial saves would leave inconsistent data; use `Database.insert(..., false)` for bulk imports where valid rows should succeed and errors should be logged.",F27,approved
+theory_text,20,sf_apex,Apex and SOQL,Name the four types of Asynchronous Apex and state a typical use case for each.,,"1. Future methods (@future): simple background tasks or callouts with primitive parameters. 2. Queueable Apex: complex object parameters, job chaining, and monitoring via AsyncApexJob Id. 3. Batch Apex: processing large data volumes (thousands to millions of records) in chunks. 4. Scheduled Apex: running jobs on a recurring schedule (cron).",F29,approved
+theory_text,21,sf_lwc,Lightning Web Components,How do parent and child Lightning Web Components (LWCs) communicate with each other?,,Parent-to-child communication flows down through public properties or methods decorated with `@api` on the child component (passed via attributes in the parent's HTML). Child-to-parent communication flows up by dispatching a `CustomEvent` via `this.dispatchEvent(...)` in the child and handling it with `on<eventname>` in the parent template.,F32,approved
+theory_text,22,sf_lwc,Lightning Web Components,Compare `@wire` Apex calls and imperative Apex calls in Lightning Web Components.,,"Wired Apex (`@wire`) is automatic and reactive: it runs when the component loads and re-runs automatically whenever reactive parameters (`$param`) change, and supports Lightning Data Service / cacheable read-only calls. Imperative Apex is invoked explicitly on demand (such as a button click or form save), returns a JavaScript Promise, and is required for DML/non-cacheable operations.",F33,approved
+theory_text,23,sf_scenarios,Problem Solving,Describe your debugging process when you encounter an unfamiliar Salesforce error in an Apex trigger or LWC.,,"First read the exact error message and stack trace carefully. Second, enable or inspect Salesforce Debug Logs (or browser DevTools console for LWC) to trace the failing line and data values. Third, check official Salesforce documentation or known limit/permission rules. Finally, once I have a minimal reproduction and findings, ask a teammate or mentor with context.",F42,approved
+theory_text,24,sf_data_model,Data Model and Security,How do you model a many-to-many relationship between two objects in Salesforce?,,Create a custom junction object and add two Master-Detail relationship fields on it—one pointing to each of the two parent objects. Each junction record links one record from the first parent to one record from the second parent.,F08,approved
+theory_text,25,sf_security,Data Model and Security,"Why is removing a field from a Page Layout not a secure way to hide sensitive data from certain users, and what should you use instead?",,"Removing a field from a Page Layout only hides it on that specific UI layout; users can still access the field via reports, list views, search, SOQL/API, or other layouts. Use Field-Level Security (FLS) on Profiles or Permission Sets to enforce true security across UI and API.",F16,approved
+theory_text,26,sf_soql_dml,Apex and SOQL,Compare SOQL and SOSL in Salesforce and explain when to use each.,,"SOQL (Salesforce Object Query Language) queries a single object and its related parent/child objects using structured filters, sorting, and aggregations. SOSL (Salesforce Object Search Language) performs full-text search across multiple objects simultaneously. Use SOQL when you know which object(s) and fields to filter; use SOSL when searching for a text term across several objects.",F22,approved
+theory_text,27,sf_apex,Apex and SOQL,"What do `Trigger.new` and `Trigger.old` contain in an Apex trigger, and in which trigger events is each available?",,"`Trigger.new` holds the list of new versions of the sObject records being inserted, updated, or undeleted (not available on delete). `Trigger.old` holds the list of previous versions of the sObject records before update or delete (not available on insert or undelete).",F26,approved
+theory_text,28,sf_integration_deployment,Integration and Deployment,"What are the Apex test coverage requirements for deploying to Salesforce Production, and why is coverage percentage alone not enough?",,"Production deployment requires at least 75% overall Apex code coverage across the org and some coverage on every active trigger. Coverage percentage alone only proves lines executed; real quality requires meaningful `System.assert` / `Assert` checks verifying expected outcomes, bulk behavior, and negative/error paths.",F28,approved
+theory_code,29,sf_soql_dml,Apex and SOQL,"Write an aggregate SOQL query (or Apex snippet using one query outside any loop) to count the number of Contacts per Account, and explain why this is bulk-safe.",,"List<AggregateResult> results = [
+    SELECT AccountId, COUNT(Id) contactCount
+    FROM Contact
+    WHERE AccountId != null
+    GROUP BY AccountId
+];
+
+This executes a single aggregate SOQL query outside any loop, avoiding the 100-SOQL governor limit regardless of how many Accounts exist.",F51,approved
+theory_code,30,sf_apex,Apex and SOQL,"Write a bulk-safe Apex trigger on Account (`before insert, before update`) that sets `Rating = 'Hot'` whenever `AnnualRevenue` is strictly greater than 1,000,000. Handle null values safely and avoid DML.",,"trigger AccountTrigger on Account (before insert, before update) {
+    for (Account acc : Trigger.new) {
+        if (acc.AnnualRevenue != null && acc.AnnualRevenue > 1000000) {
+            acc.Rating = 'Hot';
+        }
+    }
+}",F52,approved
+theory_profile_note,31,sf_fundamentals,Salesforce Fundamentals,"Profile Note (Unscored): Which Trailhead modules, superbadges, certifications, or Salesforce projects have you completed? Mention specific names and key learnings.",,Candidate profile note for HR review (unscored).,F40,unscored_profile
+theory_profile_note,32,sf_fundamentals,Salesforce Fundamentals,Profile Note (Unscored): Briefly explain something you built in Salesforce (or an API/backend project) and one technical problem you solved while building it.,,Candidate profile note for HR review (unscored).,F41,unscored_profile
+coding_python,1,sf_even_sum,Problem Solving,Sum of Even Numbers (Apex Logic in Python),,"import sys
+
+def sum_even(nums: list[int]) -> int:
+    total = 0
+    for n in nums:
+        if n % 2 == 0:
+            total += n
+    return total
+
+if __name__ == '__main__':
+    raw = sys.stdin.read().strip()
+    nums = [int(x) for x in raw.split()] if raw else []
+    print(sum_even(nums))
+",F43,approved
+coding_python,2,sf_fizzbuzz,Problem Solving,FizzBuzz 1 to N (Apex Logic in Python),,"import sys
+
+def fizzbuzz(n: int) -> list[str]:
+    out = []
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            out.append('FizzBuzz')
+        elif i % 3 == 0:
+            out.append('Fizz')
+        elif i % 5 == 0:
+            out.append('Buzz')
+        else:
+            out.append(str(i))
+    return out
+
+if __name__ == '__main__':
+    n = int(sys.stdin.read().strip())
+    for line in fizzbuzz(n):
+        print(line)
+",F44,approved
+coding_python,3,sf_find_max_no_sort,Problem Solving,Maximum Element Without Sorting (Apex Logic in Python),,"import sys
+
+def find_max(nums: list[int]) -> int:
+    best = nums[0]
+    for val in nums[1:]:
+        if val > best:
+            best = val
+    return best
+
+if __name__ == '__main__':
+    nums = [int(x) for x in sys.stdin.read().split()]
+    print(find_max(nums))
+",F45,approved
+coding_python,4,sf_factorial_overflow,Problem Solving,Factorial 0 to 20 (Apex Long Logic in Python),,"import sys
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+if __name__ == '__main__':
+    n = int(sys.stdin.read().strip())
+    print(factorial(n))
+",F46,approved
+coding_python,5,sf_reverse_string,Problem Solving,Reverse String Without Built-in Reverse (Apex Logic in Python),,"import sys
+
+def reverse_str(s: str) -> str:
+    chars = []
+    for i in range(len(s) - 1, -1, -1):
+        chars.append(s[i])
+    return ''.join(chars)
+
+if __name__ == '__main__':
+    s = sys.stdin.read().rstrip('\r\n')
+    print(reverse_str(s))
+",F47,approved
+coding_python,6,sf_palindrome_ignore_case,Problem Solving,Case-Insensitive Palindrome Check (Apex Logic in Python),,"import sys
+
+def is_palindrome_ignore_case(s: str) -> bool:
+    norm = s.lower()
+    left, right = 0, len(norm) - 1
+    while left < right:
+        if norm[left] != norm[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+
+if __name__ == '__main__':
+    s = sys.stdin.read().rstrip('\r\n')
+    print('YES' if is_palindrome_ignore_case(s) else 'NO')
+",F48,approved
+coding_python,7,sf_dedup_preserve_order,Apex and SOQL,Remove Duplicates Preserving Order (Apex Set/List Logic in Python),,"import sys
+
+def unique_ordered(items: list[str]) -> list[str]:
+    seen = set()
+    out = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            out.append(item)
+    return out
+
+if __name__ == '__main__':
+    raw = sys.stdin.read().strip()
+    items = raw.split() if raw else []
+    print(' '.join(unique_ordered(items)))
+",F49,approved
+coding_python,8,sf_char_frequency_map,Apex and SOQL,Character Frequency Map (Apex Map Logic in Python),,"import sys
+
+def char_counts(s: str) -> list[str]:
+    counts = {}
+    for ch in s:
+        counts[ch] = counts.get(ch, 0) + 1
+    return [f'{ch}:{counts[ch]}' for ch in sorted(counts.keys())]
+
+if __name__ == '__main__':
+    s = sys.stdin.read().strip()
+    for line in char_counts(s):
+        print(line)
+",F50,approved
+coding_python,9,sf_account_rating_trigger_logic,Apex and SOQL,Rate Hot Accounts (Apex Trigger Logic in Python),,"import json, sys
+
+def rate_accounts(accounts: list[dict]) -> list[str]:
+    out = []
+    for acc in accounts:
+        rev = acc.get('annual_revenue')
+        rating = acc.get('rating')
+        if rev is not None and rev > 1000000:
+            rating = 'Hot'
+        out.append(f""{acc['name']}:{rating}"")
+    return out
+
+if __name__ == '__main__':
+    data = json.loads(sys.stdin.read())
+    for line in rate_accounts(data):
+        print(line)
+",F52,approved
+coding_sql,10,sf_sql_contacts_per_account,Apex and SOQL,Contacts Per Account (SQLite Aggregate Query),,"SELECT a.id, a.name, COUNT(c.id) AS contact_count
+FROM accounts a
+LEFT JOIN contacts c ON c.account_id = a.id
+GROUP BY a.id, a.name
+ORDER BY a.id ASC;
+",F51,approved
+coding_sql,11,sf_sql_accounts_no_contacts,Apex and SOQL,Accounts Without Contacts (SQLite NULL-Safe Subquery),,"SELECT a.id, a.name
+FROM accounts a
+WHERE a.id NOT IN (
+    SELECT c.account_id FROM contacts c WHERE c.account_id IS NOT NULL
+)
+ORDER BY a.id ASC;
+",F38,approved
+coding_python,12,sf_bulk_contact_dedupe,Apex and SOQL,Bulk-Safe Contact Email Deduplication (Apex Trigger Logic in Python),,"import json, sys
+
+def check_contacts(existing_emails: list[str], batch: list[dict]) -> list[str]:
+    existing = {e.strip().lower() for e in existing_emails if e and e.strip()}
+    seen = set()
+    out = []
+    for rec in batch:
+        raw_email = rec.get('email')
+        norm = raw_email.strip().lower() if isinstance(raw_email, str) else ''
+        if not norm:
+            out.append(f""{rec['id']}:OK"")
+        elif norm in existing or norm in seen:
+            out.append(f""{rec['id']}:DUPLICATE"")
+        else:
+            seen.add(norm)
+            out.append(f""{rec['id']}:OK"")
+    return out
+
+if __name__ == '__main__':
+    payload = json.loads(sys.stdin.read())
+    for line in check_contacts(payload['existing_emails'], payload['batch']):
+        print(line)
+",F39,approved
+coding_python,13,sf_group_contacts_by_account,Apex and SOQL,"Group Contacts by Account Id (Apex Map<Id, List<Contact>> Logic in Python)",,"import json, sys
+
+def group_contacts(contacts: list[dict]) -> list[str]:
+    grouped = {}
+    for c in contacts:
+        aid = c.get('account_id')
+        if not aid:
+            continue
+        grouped.setdefault(aid, []).append(c['name'])
+    return [f""{aid}:{','.join(grouped[aid])}"" for aid in sorted(grouped.keys())]
+
+if __name__ == '__main__':
+    data = json.loads(sys.stdin.read())
+    for line in group_contacts(data):
+        print(line)
+",F21,approved
+coding_python,14,sf_lead_validation_dedupe,Data Model and Security,Lead Batch Validation & Duplicate Email Report (Apex Logic in Python),,"import json, sys
+
+def validate_leads(leads: list[dict]) -> list[str]:
+    seen = set()
+    out = []
+    for lead in leads:
+        lid = lead['id']
+        src = lead.get('lead_source') or ''
+        phone = lead.get('phone')
+        phone_str = phone.strip() if isinstance(phone, str) else ''
+        if src == 'Web' and not phone_str:
+            out.append(f'{lid}:MISSING_PHONE')
+            continue
+        email = lead.get('email')
+        norm_email = email.strip().lower() if isinstance(email, str) else ''
+        if norm_email and norm_email in seen:
+            out.append(f'{lid}:DUPLICATE_EMAIL')
+            continue
+        if norm_email:
+            seen.add(norm_email)
+        out.append(f'{lid}:VALID')
+    return out
+
+if __name__ == '__main__':
+    data = json.loads(sys.stdin.read())
+    for line in validate_leads(data):
+        print(line)
+",F34,approved

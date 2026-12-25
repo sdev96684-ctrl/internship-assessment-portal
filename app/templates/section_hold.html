@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Preparing Section | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Preparing {{ section_label }}</h1>
+    <p class="card-subtitle">
+      Your assessment questions are being prepared right now. Please wait a moment and retry.
+    </p>
+  </div>
+  <div class="alert alert-info">
+    <strong>Hold on:</strong> We never open a section with missing questions ({{ found_count }} / {{ required_count }} ready).
+    If this persists, please contact the assessment coordinator.
+  </div>
+  <div class="form-actions" style="margin-top: 16px;">
+    <a href="{{ retry_url }}" class="btn btn-primary">Retry Now</a>
+    <a href="/instructions" class="btn btn-secondary">Back to Overview</a>
+  </div>
+</section>
+<script>
+  setTimeout(function () {
+    window.location.href = "{{ retry_url }}";
+  }, 4000);
+</script>
+{% endblock %}

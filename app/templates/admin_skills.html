@@ -1,0 +1,112 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Skill Taxonomy &amp; Tagging Audit | Admin Portal{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-bottom: 20px;">
+  <div class="admin-header-row">
+    <div>
+      <h1 class="card-title">Untagged Question and Problem Audit</h1>
+      <p class="card-subtitle">Every active MCQ and coding problem must have a valid primary skill from its track taxonomy and difficulty 1-5.</p>
+    </div>
+    <span class="status-pill {% if not untagged.mcqs and not untagged.coding %}status-shortlisted{% else %}status-rejected{% endif %}">
+      MCQs Untagged: {{ untagged.mcqs | length }} | Coding Untagged: {{ untagged.coding | length }}
+    </span>
+  </div>
+
+  {% if untagged.mcqs or untagged.coding %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>ID</th>
+            <th>Track</th>
+            <th>Topic / Title</th>
+            <th>Issues</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in untagged.mcqs %}
+          <tr>
+            <td><span class="status-pill">MCQ</span></td>
+            <td class="mono">#{{ item.id }}</td>
+            <td>{{ item.track }}</td>
+            <td>{{ item.topic }}</td>
+            <td style="color: var(--color-error);">{{ item.reasons | join(", ") }}</td>
+          </tr>
+          {% endfor %}
+          {% for item in untagged.coding %}
+          <tr>
+            <td><span class="status-pill">Coding</span></td>
+            <td class="mono">#{{ item.id }}</td>
+            <td>{{ item.track }}</td>
+            <td>{{ item.title }}</td>
+            <td style="color: var(--color-error);">{{ item.reasons | join(", ") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info" style="margin-bottom: 0;">
+      All active MCQs and coding problems are properly tagged with a valid primary skill and difficulty level (1-5).
+    </div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="admin-header-row">
+    <div>
+      <h2 class="card-title">Skill Taxonomy by Track</h2>
+      <p class="card-subtitle">Add or toggle skills used for adaptive selection and AI Skill Gap Analysis.</p>
+    </div>
+  </div>
+
+  <form method="post" action="/admin/skills/add" class="filter-row-main" style="margin-bottom: 18px;">
+    <select class="form-input" name="track" required aria-label="Track">
+      {% for key, info in tracks.items() %}
+        <option value="{{ key }}">{{ info.title }}</option>
+      {% endfor %}
+    </select>
+    <input class="form-input" type="text" name="skill_name" placeholder="Skill name (e.g., SQL)" required aria-label="Skill name">
+    <input class="form-input" type="text" name="description" placeholder="Short description" aria-label="Skill description">
+    <button type="submit" class="btn btn-primary">Add Skill</button>
+  </form>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Track</th>
+          <th>Skill Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in skills %}
+        <tr>
+          <td><span class="track-badge">{{ s.track }}</span></td>
+          <td><strong>{{ s.skill_name }}</strong></td>
+          <td class="field-hint">{{ s.description or "-" }}</td>
+          <td>
+            <span class="status-pill {% if s.is_active %}status-shortlisted{% else %}status-rejected{% endif %}">
+              {{ "Active" if s.is_active else "Disabled" }}
+            </span>
+          </td>
+          <td>
+            <form method="post" action="/admin/skills/{{ s.id }}/toggle" style="margin: 0;">
+              <button type="submit" class="btn btn-secondary" style="height: 30px; font-size: 12px;">
+                {{ "Disable" if s.is_active else "Enable" }}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

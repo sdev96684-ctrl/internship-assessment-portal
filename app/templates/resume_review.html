@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Your Resume Details | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Confirm your resume details</h1>
+    <p class="card-subtitle">
+      We read your resume automatically. Please check that your skills and projects look right before we prepare your questions.
+    </p>
+  </div>
+
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="/resume/review" id="resume-confirm-form">
+    <div class="form-grid">
+      <div class="form-field full-width">
+        <label class="form-label" for="confirm-skill-input">Skills</label>
+        <div class="tag-input-container" id="confirm-tag-container">
+          <input
+            type="text"
+            id="confirm-skill-input"
+            class="tag-text-input"
+            placeholder="Type a skill (e.g., Python, SQL, FastAPI) and press Enter"
+            autocomplete="off"
+          >
+          <button type="button" class="btn btn-secondary" id="confirm-tag-add-btn" style="height: 30px; padding: 0 12px; font-size: 13px;">
+            Add
+          </button>
+        </div>
+        <input
+          type="hidden"
+          id="skills_json_hidden"
+          name="skills_json"
+          value="{{ skills_list | tojson | forceescape }}"
+        >
+        <span class="field-hint">Press Enter or comma after each skill. Click the cross on a tag to remove it.</span>
+      </div>
+
+      <div class="form-field full-width">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <label class="form-label" style="margin: 0;">Projects</label>
+          <button type="button" class="btn btn-secondary" id="add-project-card-btn" style="height: 30px; padding: 0 12px; font-size: 12px;">
+            Add Project
+          </button>
+        </div>
+        <div id="project-cards-list" style="display: grid; gap: 12px;">
+          {% for proj in projects_list %}
+          <div class="project-card" style="border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 14px; background: #F8FAFC;">
+            <div class="form-grid" style="gap: 10px;">
+              <div class="form-field">
+                <label class="form-label">Project Name</label>
+                <input class="form-input" type="text" name="proj_name" value="{{ proj.get('name', '') }}" required>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Your Role</label>
+                <input class="form-input" type="text" name="proj_role" value="{{ proj.get('candidate_role', 'Developer') }}">
+              </div>
+              <div class="form-field full-width">
+                <label class="form-label">Technologies Used (comma-separated)</label>
+                <input class="form-input" type="text" name="proj_tech" value="{{ proj.get('technologies_used', []) | join(', ') }}">
+              </div>
+              <div class="form-field full-width">
+                <label class="form-label">Description</label>
+                <textarea class="form-input" name="proj_desc" style="height: 76px; padding: 10px;">{{ proj.get('description', '') }}</textarea>
+              </div>
+            </div>
+          </div>
+          {% else %}
+          <div class="project-card" style="border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 14px; background: #F8FAFC;">
+            <div class="form-grid" style="gap: 10px;">
+              <div class="form-field">
+                <label class="form-label">Project Name</label>
+                <input class="form-input" type="text" name="proj_name" placeholder="e.g., Inventory API">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Your Role</label>
+                <input class="form-input" type="text" name="proj_role" value="Developer">
+              </div>
+              <div class="form-field full-width">
+                <label class="form-label">Technologies Used (comma-separated)</label>
+                <input class="form-input" type="text" name="proj_tech" placeholder="e.g., Python, FastAPI, SQL">
+              </div>
+              <div class="form-field full-width">
+                <label class="form-label">Description</label>
+                <textarea class="form-input" name="proj_desc" style="height: 76px; padding: 10px;" placeholder="Briefly describe what you built."></textarea>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/resume" class="btn btn-secondary">Upload a different resume</a>
+      <button type="submit" class="btn btn-primary">Confirm and continue</button>
+    </div>
+  </form>
+</section>
+
+<script>
+(function () {
+  const container = document.getElementById("confirm-tag-container");
+  const textInput = document.getElementById("confirm-skill-input");
+  const addBtn = document.getElementById("confirm-tag-add-btn");
+  const hiddenInput = document.getElementById("skills_json_hidden");
+  let tags = [];
+  try {
+    tags = JSON.parse(hiddenInput.value || "[]");
+    if (!Array.isArray(tags)) tags = [];
+  } catch (_e) { tags = []; }
+
+  function renderTags() {
+    container.querySelectorAll(".tag-chip").forEach((el) => el.remove());
+    tags.forEach((tag, idx) => {
+      const chip = document.createElement("span");
+      chip.className = "tag-chip";
+      chip.textContent = tag;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Remove " + tag);
+      btn.textContent = "x";
+      btn.addEventListener("click", function () {
+        tags.splice(idx, 1);
+        renderTags();
+      });
+      chip.appendChild(btn);
+      container.insertBefore(chip, textInput);
+    });
+    hiddenInput.value = JSON.stringify(tags);
+  }
+
+  function addTag(raw) {
+    const val = (raw || "").trim().slice(0, 50);
+    if (!val) return;
+    if (!tags.some((t) => t.toLowerCase() === val.toLowerCase())) {
+      tags.push(val);
+      renderTags();
+    }
+    textInput.value = "";
+  }
+
+  textInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      addTag(textInput.value.replace(",", ""));
+    }
+  });
+  addBtn.addEventListener("click", function () { addTag(textInput.value); });
+  renderTags();
+
+  const cardsList = document.getElementById("project-cards-list");
+  const addProjBtn = document.getElementById("add-project-card-btn");
+  if (addProjBtn && cardsList) {
+    addProjBtn.addEventListener("click", function () {
+      const card = document.createElement("div");
+      card.className = "project-card";
+      card.style.cssText = "border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 14px; background: #F8FAFC;";
+      card.innerHTML =
+        '<div class="form-grid" style="gap: 10px;">' +
+        '<div class="form-field"><label class="form-label">Project Name</label><input class="form-input" type="text" name="proj_name" placeholder="Project title"></div>' +
+        '<div class="form-field"><label class="form-label">Your Role</label><input class="form-input" type="text" name="proj_role" value="Developer"></div>' +
+        '<div class="form-field full-width"><label class="form-label">Technologies Used (comma-separated)</label><input class="form-input" type="text" name="proj_tech" placeholder="Python, SQL"></div>' +
+        '<div class="form-field full-width"><label class="form-label">Description</label><textarea class="form-input" name="proj_desc" style="height: 76px; padding: 10px;"></textarea></div>' +
+        '</div>';
+      cardsList.appendChild(card);
+    });
+  }
+})();
+</script>
+{% endblock %}

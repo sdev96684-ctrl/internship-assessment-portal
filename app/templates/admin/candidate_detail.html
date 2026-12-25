@@ -1,0 +1,933 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import avatar, chip, empty_state, kpi_card, progress_bar, score_bar, tabs %}
+
+{% block content %}
+<section class="ui-card" id="candidate-header-card" style="margin-bottom: var(--space-4);">
+  <div class="detail-header-card">
+    <div class="detail-identity">
+      {{ avatar(candidate.full_name, 0) }}
+      <div>
+        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+          <h2 class="card-title" style="margin: 0;">{{ candidate.full_name }}</h2>
+          {{ chip(view.track_label, "info") }}
+          {{ chip(view.admin_status_label, "success" if candidate.admin_status == "SHORTLISTED" else ("danger" if candidate.admin_status == "REJECTED" else ("warning" if candidate.admin_status == "ON_HOLD" else "neutral"))) }}
+          {% if candidate.legal_hold %}
+          {{ chip("Legal Hold", "warning") }}
+          {% endif %}
+        </div>
+        <p class="field-hint" style="margin: var(--space-1) 0 0;">
+          {{ candidate.email }} &middot; {{ candidate.phone }} &middot; {{ candidate.college }} ({{ candidate.degree }}, {{ candidate.graduation_year }}) &middot; CGPA/Score: {{ candidate.cgpa_or_percentage }}
+        </p>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <form method="post" action="/admin/candidates/{{ candidate.id }}/status" style="margin: 0;">
+        <input type="hidden" name="status" value="SHORTLISTED">
+        <button type="submit" class="btn btn-primary">Shortlist</button>
+      </form>
+      <form method="post" action="/admin/candidates/{{ candidate.id }}/status" style="margin: 0;">
+        <input type="hidden" name="status" value="ON_HOLD">
+        <button type="submit" class="btn btn-secondary">Hold</button>
+      </form>
+      <form method="post" action="/admin/candidates/{{ candidate.id }}/status" style="margin: 0;">
+        <input type="hidden" name="status" value="REJECTED">
+        <button type="submit" class="btn btn-secondary">Reject</button>
+      </form>
+      <details id="candidate-more-actions" style="position: relative;">
+        <summary class="btn btn-ghost">More</summary>
+        <div class="ui-card" style="position: absolute; right: 0; top: 100%; z-index: 30; min-width: 240px; padding: var(--space-3); margin-top: var(--space-1);">
+          <form method="post" action="/admin/candidates/{{ candidate.id }}/legal-hold" style="margin-bottom: var(--space-3);">
+            <button type="submit" class="btn btn-secondary" style="width: 100%;">
+              {{ "Release Legal Hold" if candidate.legal_hold else "Enable Legal Hold" }}
+            </button>
+          </form>
+          <form method="post" action="/admin/candidates/{{ candidate.id }}/extra-time" style="display: grid; gap: var(--space-2);">
+            <label class="field-label" for="extra-time-input">Extra Time (minutes)</label>
+            <div style="display: flex; gap: var(--space-2);">
+              <input id="extra-time-input" class="input-field" type="number" name="extra_time_minutes" min="0" max="120" value="{{ candidate.extra_time_minutes }}">
+              <button type="submit" class="btn btn-secondary">Save</button>
+            </div>
+          </form>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% if view.invariant_violations %}
+<section class="ui-card" id="exam-health-banner" role="alert" style="margin-bottom: var(--space-4); border-color: var(--danger); background: var(--danger-tint);">
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3);">
+    <div>
+      <h3 class="card-title" style="margin: 0 0 var(--space-1); color: var(--danger-text);">Exam health</h3>
+      <p class="field-hint" style="margin: 0 0 var(--space-2); color: var(--danger-text);">Invariant check flagged potential structural issues in this exam session:</p>
+      <ul style="margin: 0; padding-left: 1.25rem; color: var(--danger-text);">
+        {% for v in view.invariant_violations %}
+        <li>{{ v }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="detail-kpi-strip" id="candidate-kpi-strip">
+  {{ kpi_card("Weighted Total", view.scores.weighted_total ~ "%", "award", "Provisional" if view.scores.theory_provisional else "Final", "warning" if view.scores.theory_provisional else "success") }}
+  {{ kpi_card("Assessment Status", view.exam_status_label, "clipboard-check") }}
+  {{ kpi_card("Integrity Level", integrity.level, "shield", integrity.total_events ~ " signals", "danger" if integrity.level == "High Review Needed" else ("warning" if integrity.level == "Moderate" else "success")) }}
+  {{ kpi_card("Total Time", view.time_taken.total, "clock") }}
+</div>
+
+{{ tabs(detail_tabs) }}
+
+{% if active_tab == "overview" %}
+<div class="detail-two-col" id="tab-panel-overview" style="margin-top: var(--space-4); align-items: start;">
+  <section class="ui-card">
+    <h3 class="card-title">Score by Section</h3>
+    <div style="position: relative; height: 210px; margin-bottom: var(--space-3);">
+      <canvas id="section-score-chart" data-chart-id="section-score-chart-data" role="img" aria-label="Score by section bar chart"></canvas>
+    </div>
+    <script type="application/json" id="section-score-chart-data">
+      {{ {
+        "type": "bar",
+        "showLegend": false,
+        "data": {
+          "labels": (view.scores.weighted_breakdown | map(attribute="section_label") | list),
+          "datasets": [{
+            "label": "Score (%)",
+            "data": (view.scores.weighted_breakdown | map(attribute="pct") | list),
+            "backgroundColor": "#2459E6",
+            "borderRadius": 8,
+            "maxBarThickness": 44
+          }]
+        },
+        "options": {
+          "scales": {
+            "y": {"beginAtZero": true, "max": 100}
+          }
+        }
+      } | tojson }}
+    </script>
+    <table class="sr-only" aria-label="Score by section data">
+      <thead><tr><th>Section</th><th>Score</th><th>Weight</th><th>Contribution</th></tr></thead>
+      <tbody>
+        {% for wr in view.scores.weighted_breakdown %}
+        <tr><td>{{ wr.section_label }}</td><td>{{ wr.pct }}%</td><td>{{ wr.weight }}%</td><td>{{ wr.contribution }}%</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div style="margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+      <strong>Weighted Total</strong>
+      <strong class="mono">{{ view.scores.weighted_total }}%</strong>
+    </div>
+  </section>
+
+  <div style="display: grid; gap: var(--space-4);">
+    <section class="ui-card">
+      <h3 class="card-title">Needs Attention</h3>
+      <ul class="attention-list">
+        {% if view.scores.theory_provisional %}
+        <li class="attention-item">
+          <span><span class="attention-dot"></span>Theory score is provisional ({{ view.scores.theory_grading_status_label }})</span>
+          <a class="btn btn-ghost" href="/admin/candidates/{{ candidate.id }}/scores">Review</a>
+        </li>
+        {% endif %}
+        {% if view.scores.generation_notice_text %}
+        <li class="attention-item">
+          <span><span class="attention-dot"></span>{{ view.scores.generation_notice_text }}</span>
+          <a class="btn btn-ghost" href="/admin/candidates/{{ candidate.id }}/resume#generation-diagnostics">Diagnostics</a>
+        </li>
+        {% endif %}
+        {% if integrity.level != "Low" %}
+        <li class="attention-item">
+          <span><span class="attention-dot"></span>Integrity review flagged ({{ integrity.level }})</span>
+          <a class="btn btn-ghost" href="/admin/candidates/{{ candidate.id }}/integrity">Inspect</a>
+        </li>
+        {% endif %}
+        {% if not view.scores.theory_provisional and not view.scores.generation_notice_text and integrity.level == "Low" %}
+        <li class="attention-item">
+          <span>No items waiting for review.</span>
+        </li>
+        {% endif %}
+      </ul>
+    </section>
+
+    <section class="ui-card">
+      <h3 class="card-title">Technical MCQ Question Sources</h3>
+      <div style="display: grid; gap: var(--space-2);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Written from the resume by AI</span>
+          {{ chip(view.scores.resume_ai_count ~ " questions (" ~ (view.scores.resume_ai_pct ~ "%" if view.scores.resume_ai_pct is not none else "N/A") ~ ")", "info") }}
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Resume-linked from the question bank (fallback)</span>
+          {{ chip(view.scores.resume_fallback_count ~ " questions (" ~ (view.scores.resume_fallback_pct ~ "%" if view.scores.resume_fallback_pct is not none else "N/A") ~ ")", "neutral") }}
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Standard question bank</span>
+          {{ chip(view.scores.standard_bank_count ~ " questions (" ~ (view.scores.standard_bank_pct ~ "%" if view.scores.standard_bank_pct is not none else "N/A") ~ ")", "neutral") }}
+        </div>
+      </div>
+    </section>
+
+    <section class="ui-card">
+      <h3 class="card-title">Exam Timeline</h3>
+      <div style="display: grid; gap: var(--space-2);">
+        <div style="display: flex; justify-content: space-between;"><span>Aptitude</span><span class="mono">{{ view.time_taken.aptitude }}</span></div>
+        <div style="display: flex; justify-content: space-between;"><span>Theory</span><span class="mono">{{ view.time_taken.theory }}</span></div>
+        <div style="display: flex; justify-content: space-between;"><span>Technical MCQ</span><span class="mono">{{ view.time_taken.mcq }}</span></div>
+        <div style="display: flex; justify-content: space-between;"><span>Coding</span><span class="mono">{{ view.time_taken.coding }}</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section id="practical-section" class="card" style="margin-top: var(--space-4);">
+  <div class="admin-header-row" style="margin-bottom: var(--space-3);">
+    <div>
+      <h3 class="card-title" style="margin: 0;">Take-Home Practical Round</h3>
+      <p class="field-hint" style="margin: var(--space-1) 0 0;">Excluded from weighted exam total. Invite, review deliverables, and score rubric below.</p>
+    </div>
+    <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+      <form method="post" action="/admin/candidates/{{ candidate.id }}/practical/invite">
+        <button type="submit" class="btn btn-primary">{{ 'Reissue Invite' if practical_invite else 'Invite to practical' }}</button>
+      </form>
+      {% if practical_invite %}
+        <form method="post" action="/admin/candidates/{{ candidate.id }}/practical/extend">
+          <input type="hidden" name="extra_days" value="3" />
+          <button type="submit" class="btn btn-secondary">Extend +3d</button>
+        </form>
+        {% if practical_invite.status != 'revoked' %}
+          <form method="post" action="/admin/candidates/{{ candidate.id }}/practical/revoke">
+            <button type="submit" class="btn btn-secondary">Revoke</button>
+          </form>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  {% if practical_link %}
+    <div class="notice-banner" style="margin-bottom: var(--space-3);">
+      <strong>Invite link (copy now, token is hashed in DB):</strong>
+      <code>{{ practical_link }}</code>
+    </div>
+  {% endif %}
+
+  {% if practical_invite %}
+    <p class="field-hint">
+      Status: <strong>{{ practical_invite.status | replace('_', ' ') | title }}</strong> |
+      Expires: {{ practical_invite.expires_at.strftime('%d %b %Y, %H:%M UTC') if practical_invite.expires_at else 'N/A' }}
+      {% if practical_invite.started_at %} | Started: {{ practical_invite.started_at.strftime('%d %b %Y, %H:%M UTC') }}{% endif %}
+    </p>
+  {% else %}
+    <p class="field-hint">Not invited yet.</p>
+  {% endif %}
+
+  {% if practical_submissions %}
+    <div style="margin-top: var(--space-3);">
+      <h4 style="margin: 0 0 var(--space-2);">Submissions ({{ practical_submissions | length }})</h4>
+      {% for sub in practical_submissions %}
+        <div class="card" style="margin-bottom: var(--space-2);">
+          <div><strong>Version v{{ sub.version }}</strong> — submitted {{ sub.submitted_at.strftime('%d %b %Y, %H:%M UTC') }}</div>
+          {% if sub.links %}
+            <div class="field-hint">
+              {% for lk, lv in sub.links.items() %}
+                <span>{{ lk }}: <a href="{{ lv }}" target="_blank" rel="noopener">{{ lv }}</a></span>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if sub.files %}
+            <ul style="margin: var(--space-2) 0 0;">
+              {% for fk, fmeta in sub.files.items() %}
+                <li>
+                  <a href="/admin/practical/files/{{ sub.id }}/{{ fk }}">{{ fk }}: {{ fmeta.filename }}</a>
+                  ({{ fmeta.size_bytes }} bytes)
+                  {% if fmeta.zip_entries %}
+                    <div class="field-hint">Zip entries ({{ fmeta.zip_entry_count }}): {{ fmeta.zip_entries[:10] | join(', ') }}</div>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if sub.notes %}
+            <p style="margin: var(--space-2) 0 0;">Notes: {{ sub.notes }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if practical_invite %}
+    <form method="post" action="/admin/candidates/{{ candidate.id }}/practical/review" style="margin-top: var(--space-4);">
+      <h4 style="margin: 0 0 var(--space-2);">Deliverables Checklist &amp; Rubric Review</h4>
+      <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3);">
+        {% for d in practical_deliverables %}
+          <label style="display: inline-flex; align-items: center; gap: var(--space-1);">
+            <input type="checkbox" name="deliv_{{ d.key }}" value="1" {% if practical_review and practical_review.deliverables_check.get(d.key) %}checked{% endif %} />
+            <span>{{ d.label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Requirement</th>
+              <th>Weight</th>
+              <th>Score (0-5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in practical_rubric_items %}
+              <tr>
+                <td>{{ item.label }}</td>
+                <td>{{ practical_weights.get(item.key, item.default_weight) }}%</td>
+                <td>
+                  <input type="number" name="score_{{ item.key }}" min="0" max="5" step="0.5" value="{{ practical_review.rubric_scores.get(item.key, 0) if practical_review else 0 }}" />
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; margin-top: var(--space-3);">
+        <label>Verdict:
+          <select name="verdict">
+            {% for v in ('pass', 'hold', 'fail') %}
+              <option value="{{ v }}" {% if practical_review and practical_review.verdict == v %}selected{% endif %}>{{ v | upper }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <input type="text" name="review_notes" placeholder="Reviewer notes..." value="{{ practical_review.notes if practical_review and practical_review.notes else '' }}" />
+        <button type="submit" class="btn btn-primary">Save Practical Review</button>
+        {% if practical_review %}
+          <strong>Total: {{ practical_review.total_percent }}% ({{ practical_review.verdict | upper }})</strong>
+        {% endif %}
+      </div>
+    </form>
+  {% endif %}
+</section>
+
+{% elif active_tab == "scores" %}
+<div id="tab-panel-scores" style="display: grid; gap: var(--space-4); margin-top: var(--space-4);">
+  <section class="ui-card">
+    <h3 class="card-title">Weighted Score Reconciliation</h3>
+    {% if view.scores.reconciliation_warning %}
+    <p class="field-hint" style="color: var(--color-warning-text); margin-bottom: var(--space-3);">{{ view.scores.reconciliation_warning }}</p>
+    {% endif %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Section</th><th>Score %</th><th>Weight</th><th>Contribution</th></tr>
+        </thead>
+        <tbody>
+          {% for wr in view.scores.weighted_breakdown %}
+          <tr>
+            <td>{{ wr.section_label }}</td>
+            <td class="mono">{{ wr.pct }}%</td>
+            <td class="mono">{{ wr.weight }}%</td>
+            <td class="mono">{{ wr.contribution }}%</td>
+          </tr>
+          {% endfor %}
+          <tr>
+            <td><strong>Weighted Total</strong></td>
+            <td></td>
+            <td class="mono"><strong>100%</strong></td>
+            <td class="mono"><strong>{{ view.scores.weighted_total }}%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="field-hint" style="margin-top: var(--space-2);">Formula: {{ view.scores.formula }}</p>
+  </section>
+
+  <section class="ui-card">
+    <h3 class="card-title">Theory Answers &amp; Rubric Breakdown</h3>
+    {% if theory_details %}
+    <div style="display: grid; gap: var(--space-4);">
+      {% for td in theory_details %}
+      {% set ans = td.answer %}
+      {% set q = td.question %}
+      <div class="theory-answer-card" style="padding: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-control);">
+        <div style="display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+          <strong>Q{{ ans.order_index }}: {{ q.question_text }}</strong>
+          <span class="mono"><strong>{{ td.effective_score if td.effective_score is not none else 0 }} / {{ ans.max_score }} ({{ td.pct }}%)</strong></span>
+        </div>
+        <p class="field-hint" style="margin: 0 0 var(--space-2);">{{ td.formula_line }}</p>
+        <p style="margin: var(--space-2) 0; white-space: pre-wrap;">{{ td.highlighted_answer }}</p>
+        {% if td.flag_items %}
+        <div style="display: grid; gap: var(--space-1); margin-bottom: var(--space-3);">
+          {% for fi in td.flag_items %}
+          <div style="display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap;">
+            {{ chip(fi.label, "warning") }}
+            <span class="field-hint">{{ fi.description }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if td.key_points %}
+        <div class="table-wrap" style="margin: var(--space-2) 0 var(--space-3);">
+          <table class="data-table">
+            <thead>
+              <tr><th>Key Point</th><th>Weight</th><th>Covered</th><th>Evidence Quote</th><th>Earned</th></tr>
+            </thead>
+            <tbody>
+              {% for kp in td.key_points %}
+              <tr>
+                <td>{{ kp.text }}</td>
+                <td class="mono">{{ kp.weight }}</td>
+                <td>{{ chip((kp.covered or "pending") | title, "success" if kp.covered == "yes" else ("warning" if kp.covered == "partial" else "neutral")) }}</td>
+                <td>{{ kp.evidence_quote if kp.evidence_quote else "None cited" }}</td>
+                <td class="mono">{{ kp.earned if kp.earned is defined else "-" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+        {% if ans.pass1_score is not none or ans.pass2_score is not none %}
+        <p class="field-hint" style="margin: 0 0 var(--space-2);">
+          Pass 1: <strong class="mono">{{ ans.pass1_score if ans.pass1_score is not none else "-" }}</strong> &middot;
+          Pass 2: <strong class="mono">{{ ans.pass2_score if ans.pass2_score is not none else "-" }}</strong>
+          {% if td.last_regrade %}
+          &middot; Last AI re-grade: <span class="mono">{{ td.last_regrade.old_score }} &rarr; {{ td.last_regrade.new_score }}</span> ({{ td.last_regrade.created_display }})
+          {% endif %}
+        </p>
+        {% endif %}
+        {% if ans.override_score is not none %}
+        <p class="field-hint" style="margin: 0 0 var(--space-2);">
+          Overridden by <strong>{{ ans.override_by }}</strong>{% if td.override_at_display %} on <span title="{{ td.override_at_utc }}">{{ td.override_at_display }}</span>{% endif %}: {{ ans.override_reason }}
+        </p>
+        {% endif %}
+        <details style="margin: var(--space-2) 0 var(--space-3);">
+          <summary style="cursor: pointer; font-weight: 600;">Technical grading details</summary>
+          <p class="field-hint" style="margin: var(--space-1) 0 0;">
+            Model: <span class="mono">{{ ans.model_name or "Not recorded" }}</span> &middot;
+            Duration: <span class="mono">{{ ans.grading_duration_ms ~ " ms" if ans.grading_duration_ms is not none else "Not recorded" }}</span>
+          </p>
+        </details>
+        <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: flex-end; margin-top: var(--space-3);">
+          <form method="post" action="/admin/theory/{{ ans.id }}/override" style="display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: flex-end;">
+            <div>
+              <label class="field-label" for="override-score-{{ ans.id }}">Override score (0 to {{ ans.max_score }})</label>
+              <input id="override-score-{{ ans.id }}" class="input-field" type="number" step="0.01" min="0" max="{{ ans.max_score }}" name="score" value="{{ td.effective_score if td.effective_score is not none else 0 }}">
+            </div>
+            <div>
+              <label class="field-label" for="override-reason-{{ ans.id }}">Reason (required)</label>
+              <input id="override-reason-{{ ans.id }}" class="input-field" type="text" name="reason" placeholder="Explain score change" required>
+            </div>
+            <button type="submit" class="btn btn-secondary">Save Override</button>
+          </form>
+          <form method="post" action="/admin/theory/{{ ans.id }}/regrade" style="margin: 0;">
+            <button type="submit" class="btn btn-ghost">Re-grade with AI</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    {{ empty_state("No theory answers recorded", "Theory responses will appear here once the candidate starts the theory section.") }}
+    {% endif %}
+  </section>
+
+  <section class="ui-card">
+    <h3 class="card-title">Aptitude &amp; Technical MCQ Review</h3>
+    {% if aptitude_details %}
+    <h4 style="margin: var(--space-2) 0;">Aptitude ({{ view.scores.aptitude_score }} / {{ view.scores.aptitude_total }})</h4>
+    <div class="table-wrap" style="margin-bottom: var(--space-4);">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Category</th><th>Question</th><th>Result</th></tr></thead>
+        <tbody>
+          {% for ad in aptitude_details %}
+          <tr>
+            <td class="mono">{{ ad.order_index }}</td>
+            <td>{{ ad.category }}</td>
+            <td>{{ ad.question_text }}</td>
+            <td>{{ chip("Correct" if ad.is_correct else "Incorrect", "success" if ad.is_correct else "danger") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if mcq_details %}
+    <h4 style="margin: var(--space-2) 0;">Technical MCQ ({{ view.scores.mcq_total_score }} / {{ view.scores.mcq_total_questions }})</h4>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Source</th><th>Topic</th><th>Resume Detail Used</th><th>Question</th><th>Result</th></tr></thead>
+        <tbody>
+          {% for md in mcq_details %}
+          <tr>
+            <td class="mono">{{ md.order_index }}</td>
+            <td>{{ chip(md.source_label, "info" if md.source_type in ("resume", "resume_generated") else "neutral") }}</td>
+            <td>{{ md.topic }}</td>
+            <td>{{ md.resume_detail_used }}</td>
+            <td>{{ md.question_text }}</td>
+            <td>{{ chip("Correct" if md.is_correct else "Incorrect", "success" if md.is_correct else "danger") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+{% elif active_tab == "skills" %}
+<div id="tab-panel-skills" style="display: grid; gap: var(--space-4); margin-top: var(--space-4);">
+  <section class="ui-card">
+    <div class="admin-header-row" style="margin-bottom: var(--space-3);">
+      <div>
+        <h2 class="card-title" style="margin: 0;">Skill Profile and AI Gap Analysis</h2>
+        {% if skill_report %}
+        <span class="field-hint">Report v{{ skill_report.version }}</span>
+        <details style="margin-top: var(--space-1);">
+          <summary class="field-hint" style="cursor: pointer;">Technical details</summary>
+          <span class="field-hint mono">Model: {{ skill_report.model_name or "Not recorded" }}</span>
+        </details>
+        {% endif %}
+      </div>
+      <form method="post" action="/admin/candidates/{{ candidate.id }}/skill-report/generate" style="margin: 0;">
+        <button type="submit" class="btn btn-secondary">Regenerate Report</button>
+      </form>
+    </div>
+    {% if skill_report %}
+      {% set assessed_skills = [] %}
+      {% for sk in skill_report.scores %}
+        {% if sk.get("assessed", True) and sk.get("percentage") is not none %}
+          {% set _ = assessed_skills.append(sk) %}
+        {% endif %}
+      {% endfor %}
+      {% if assessed_skills %}
+      <div style="position: relative; height: 240px; margin-bottom: var(--space-4);">
+        <canvas id="skill-profile-chart" data-chart-id="skill-profile-chart-data" role="img" aria-label="Skill profile bar chart"></canvas>
+      </div>
+      <script type="application/json" id="skill-profile-chart-data">
+        {{ {
+          "type": "bar",
+          "showLegend": false,
+          "data": {
+            "labels": (assessed_skills | map(attribute="skill_name") | list),
+            "datasets": [{
+              "label": "Score (%)",
+              "data": (assessed_skills | map(attribute="percentage") | list),
+              "backgroundColor": "#2459E6",
+              "borderRadius": 8,
+              "maxBarThickness": 42
+            }]
+          },
+          "options": {
+            "scales": {
+              "y": {"beginAtZero": true, "max": 100}
+            }
+          }
+        } | tojson }}
+      </script>
+      {% endif %}
+      <table class="sr-only" aria-label="Skill profile data">
+        <thead><tr><th>Skill</th><th>Score</th><th>Evidence</th></tr></thead>
+        <tbody>
+          {% for sk in skill_report.scores %}
+            {% if sk.get("assessed", True) and sk.get("percentage") is not none %}
+            <tr><td>{{ sk.skill_name }}</td><td>{{ sk.percentage }}%</td><td>based on {{ sk.get("evidence_count", 0) }} questions</td></tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="display: grid; gap: var(--space-2); margin-bottom: var(--space-4);">
+        {% for sk in skill_report.scores %}
+          {% if not (sk.get("assessed", True) and sk.get("percentage") is not none) %}
+            <div style="display: flex; justify-content: space-between;">
+              <span>{{ sk.skill_name }}</span>
+              {{ chip("Not assessed in this track", "neutral") }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if hr_summary %}
+      <div style="padding: var(--space-4); margin-bottom: var(--space-3); background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); display: grid; gap: var(--space-3);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap;">
+          <div>
+            <strong style="font-size: var(--text-md);">Candidate Evaluation &amp; Recommendation</strong>
+            <div class="field-hint" style="margin-top: 2px;">{{ hr_summary.headline }}</div>
+          </div>
+          {{ chip("Suggested: " ~ hr_summary.recommendation, hr_summary.tone) }}
+        </div>
+        {% if hr_summary.section_parts %}
+        <div>
+          <strong style="font-size: var(--text-sm);">Whole Exam Breakdown:</strong>
+          <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-1);">
+            {% for sp in hr_summary.section_parts %}
+              {{ chip(sp, "neutral") }}
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        <div style="display: grid; gap: 4px; font-size: var(--text-sm);">
+          {% if hr_summary.strong %}<div><strong>Strong areas:</strong> {{ hr_summary.strong | join(", ") }}</div>{% endif %}
+          {% if hr_summary.moderate %}<div><strong>Moderate areas:</strong> {{ hr_summary.moderate | join(", ") }}</div>{% endif %}
+          {% if hr_summary.developing %}<div><strong>Needs improvement:</strong> {{ hr_summary.developing | join(", ") }}</div>{% endif %}
+          <div><strong>Integrity check:</strong> {{ hr_summary.integrity_level }} ({{ hr_summary.integrity_events }} signal(s), {{ hr_summary.focus_lost_sec }}s focus lost{% if hr_summary.late_attempts %}, {{ hr_summary.late_attempts }} late write attempt(s) rejected{% endif %})</div>
+        </div>
+        <div>
+          <strong style="font-size: var(--text-sm);">Key Reasoning (advisory — HR makes the final decision):</strong>
+          <ul style="margin: var(--space-1) 0 0; padding-left: var(--space-5); font-size: var(--text-sm);">
+            {% for rs in hr_summary.reasons %}
+            <li>{{ rs }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+      {% if skill_report.narrative %}
+      <div style="padding: var(--space-3); background: var(--bg-subtle); border-radius: var(--radius-control);">
+        {% if skill_report.narrative.get("interview_questions") %}
+        <strong>Suggested Interview Questions:</strong>
+        <ul style="margin: var(--space-2) 0 0; padding-left: var(--space-5);">
+          {% for iq in skill_report.narrative.get("interview_questions", []) %}
+          <li>{{ iq }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endif %}
+    {% else %}
+      {{ empty_state("No skill report generated yet", "Click Regenerate Report once the candidate has completed assessment items.") }}
+    {% endif %}
+  </section>
+</div>
+
+{% elif active_tab == "code" %}
+<div id="tab-panel-code" style="display: grid; gap: var(--space-4); margin-top: var(--space-4);">
+  {% if coding_rows %}
+    {% for assign, prob in coding_rows %}
+    {% set meta = coding_meta.get(assign.id, {}) %}
+    {% set rsum = run_summaries.get(assign.id) %}
+    <section class="ui-card" data-attempt-state="{{ 'starter_unchanged' if meta.starter_unchanged else 'attempted' }}">
+      <div class="admin-header-row" style="margin-bottom: var(--space-3);">
+        <div>
+          <h3 class="card-title" style="margin: 0;">Problem {{ assign.order_index }}: {{ prob.title }}</h3>
+          <span class="field-hint">
+            {{ chip("SQL Slot" if assign.slot == "sql" else ("Track Code Slot" if assign.slot == "track_code" else (prob.category | title)), "info" if assign.slot == "sql" else "neutral") }}
+            {% if prob.problem_type == "apex" %}{{ chip("Static review (provisional)", "warning") }}{% endif %}
+            &middot; {{ prob.language if prob.language is defined and prob.language else prob.problem_type }}
+            &middot; {{ "Advanced" if (prob.difficulty_level or 0) >= 5 else ("Intermediate" if (prob.difficulty_level or 0) == 4 else (prob.difficulty | title)) }}
+            &middot; {{ prob.concept_tag }}
+          </span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+          <span class="mono">Hidden Tests: {{ assign.hidden_passed }}/{{ assign.hidden_total }} ({{ assign.score_percent }}%)</span>
+          {% if meta.starter_unchanged %}
+            {{ chip("No attempt (starter code unchanged)", "neutral") }}
+          {% elif assign.is_submitted and assign.score_percent == 100.0 %}
+            {{ chip("Right (All Passed)", "success") }}
+          {% elif assign.is_submitted and assign.score_percent > 0 %}
+            {{ chip("Partial Pass", "warning") }}
+          {% else %}
+            {{ chip("Wrong / Failed", "danger") }}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="detail-two-col">
+        <div class="code-window">
+          <div class="code-window-bar">
+            <span class="mono">Candidate submission (solution_{{ assign.order_index }}.{{ 'sql' if prob.problem_type == 'sql' else 'py' }})</span>
+          </div>
+          <pre class="code-viewer-dark">{{ assign.submitted_code }}</pre>
+        </div>
+
+        <div class="code-window">
+          <div class="code-window-bar">
+            <span class="mono">Reference solution (Admin only)</span>
+          </div>
+          <pre class="code-viewer-dark">{{ meta.formatted_reference_solution or prob.reference_solution or "No reference solution stored" }}</pre>
+        </div>
+      </div>
+
+      {% if rsum %}
+      <div style="margin-top: var(--space-3); padding: var(--space-3); border-radius: var(--radius-control); background: var(--bg-subtle); font-size: var(--text-sm);">
+        <strong>Run &amp; Submit Activity:</strong>
+        Runs: <span class="mono">{{ rsum.total_runs }}</span>
+        (Changed: <span class="mono">{{ rsum.runs_changed }}</span>, Unchanged: <span class="mono">{{ rsum.runs_unchanged }}</span>)
+        | Submits: <span class="mono">{{ rsum.total_submits }}</span>
+      </div>
+      {% endif %}
+
+      {% set hist = code_histories.get(assign.id, {}) %}
+      {% set hist_versions = hist.versions if hist is mapping and hist.versions is defined else (hist if hist is iterable and hist is not mapping else []) %}
+      {% if hist_versions %}
+      <details open style="margin-top: var(--space-3);">
+        <summary style="cursor: pointer; font-weight: 600;">
+          Revision History &mdash; {{ hist_versions | length }} version{{ '' if hist_versions | length == 1 else 's' }}
+          {% if hist is mapping and hist.summary %}
+            <span class="field-hint" style="font-weight: 400;">&middot; {{ hist.summary }}</span>
+          {% endif %}
+        </summary>
+        {% if hist_versions | length >= 2 %}
+        <div class="code-replay-box" data-replay-id="replay-data-{{ assign.id }}" style="margin-top: var(--space-3); padding: var(--space-3); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle);">
+          <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-2);">
+            <button type="button" class="btn btn-secondary replay-prev-btn">Prev</button>
+            <button type="button" class="btn btn-primary replay-play-btn">Play</button>
+            <button type="button" class="btn btn-secondary replay-next-btn">Next</button>
+            <input type="range" class="replay-slider" min="0" max="{{ hist_versions | length - 1 }}" value="{{ hist_versions | length - 1 }}" aria-label="Revision timeline slider" style="flex: 1; min-width: 140px;">
+            <span class="mono replay-meta" style="font-size: var(--text-xs);"></span>
+          </div>
+          <div class="detail-two-col">
+            <div class="code-window">
+              <div class="code-window-bar"><span class="mono">Changes from previous version (diff)</span></div>
+              <pre class="code-viewer-dark replay-diff"></pre>
+            </div>
+            <div class="code-window">
+              <div class="code-window-bar"><span class="mono">Snapshot code</span></div>
+              <pre class="code-viewer-dark replay-code"></pre>
+            </div>
+          </div>
+        </div>
+        <script type="application/json" id="replay-data-{{ assign.id }}">{{ hist_versions | tojson }}</script>
+        {% endif %}
+        <div class="table-wrap" style="margin-top: var(--space-2);">
+          <table class="data-table">
+            <thead><tr><th>Version</th><th>Trigger</th><th>Length</th><th>Delta</th><th>Tokens (+/-)</th><th>Captured</th><th>Flags</th></tr></thead>
+            <tbody>
+              {% for sn in hist_versions %}
+              <tr>
+                <td class="mono">v{{ sn.version if sn.version is defined else loop.index }}</td>
+                <td>{{ (sn.trigger or '-') | replace('_', ' ') | title }}</td>
+                <td class="mono">{{ sn.char_count if sn.char_count is defined else (sn.code | length if sn.code is defined else '-') }} chars</td>
+                <td class="mono">{{ ("%+d" % sn.delta_chars) if sn.delta_chars is defined else '-' }}</td>
+                <td class="mono">+{{ sn.tokens_added if sn.tokens_added is defined else 0 }} / -{{ sn.tokens_removed if sn.tokens_removed is defined else 0 }}</td>
+                <td>{{ sn.timestamp if sn.timestamp is defined else '-' }}</td>
+                <td>
+                  {% if sn.flags %}
+                    {% for fl in sn.flags %}
+                      {{ chip(fl | replace('_', ' ') | title, "warning") }}
+                    {% endfor %}
+                  {% else %}
+                    <span class="field-hint">None</span>
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <td colspan="7" style="padding: var(--space-2) var(--space-3); background: var(--bg-subtle);">
+                  <details>
+                    <summary style="cursor: pointer; font-size: var(--text-sm); font-weight: 600;">
+                      View code &amp; changes for v{{ sn.version if sn.version is defined else loop.index }}
+                    </summary>
+                    {% if sn.diff_from_prev %}
+                    <div class="code-window" style="margin-top: var(--space-2);">
+                      <div class="code-window-bar"><span class="mono">Changes from previous version (diff)</span></div>
+                      <pre class="code-viewer-dark diff-highlight">{{ sn.diff_from_prev }}</pre>
+                    </div>
+                    {% endif %}
+                    <div class="code-window" style="margin-top: var(--space-2);">
+                      <div class="code-window-bar"><span class="mono">Full snapshot v{{ sn.version if sn.version is defined else loop.index }}</span></div>
+                      <pre class="code-viewer-dark">{{ sn.code or "(Empty editor)" }}</pre>
+                    </div>
+                  </details>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {% endif %}
+
+      {% if meta.test_rows %}
+      <details style="margin-top: var(--space-3);">
+        <summary style="cursor: pointer; font-weight: 600;">
+          Test Case Breakdown &mdash; Passed {{ meta.all_tests_passed }} of {{ meta.all_tests_total }} (Sample + Hidden)
+        </summary>
+        <div class="table-wrap" style="margin-top: var(--space-2);">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Visibility</th><th>Expected</th><th>Actual</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for tr in meta.test_rows %}
+              <tr>
+                <td class="mono">{{ loop.index }}</td>
+                <td>{{ tr.visibility }}</td>
+                <td class="mono">{{ tr.expected }}</td>
+                <td class="mono">{{ tr.actual }}{% if tr.error %}<div class="field-hint">{{ tr.error }}</div>{% endif %}</td>
+                <td>{{ chip("Pass" if tr.passed else "Fail", "success" if tr.passed else "danger") }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {% endif %}
+    </section>
+    {% endfor %}
+  {% else %}
+    <section class="ui-card">
+      {{ empty_state("No coding problems assigned", "Coding submissions and test breakdowns will appear here once assigned.") }}
+    </section>
+  {% endif %}
+</div>
+
+{% elif active_tab == "integrity" %}
+<div id="tab-panel-integrity" style="display: grid; gap: var(--space-4); margin-top: var(--space-4);">
+  <section class="ui-card">
+    <h3 class="card-title">Integrity Summary</h3>
+    <p>
+      {{ integrity.level }} ({{ integrity.total_events }} signals | {{ integrity.score_label }} | Focus lost: {{ integrity.total_focus_lost_sec }}s)
+    </p>
+    {% if integrity.late_attempt_count %}
+    <div id="late-attempts-info" style="margin-top: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--info-tint, #eff6ff); border: 1px solid var(--border-subtle);">
+      <strong>Late section write attempts (rejected, informational only): {{ integrity.late_attempt_count }}</strong>
+      <ul style="margin: var(--space-1) 0 0; padding-left: 1.25rem;">
+        {% for la in integrity.late_attempts %}
+        <li>{{ la.section }} at {{ la.occurred_at }} — {{ la.details }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <details style="margin-top: var(--space-3);">
+      <summary style="cursor: pointer; font-weight: 600;">How this score is calculated</summary>
+      <p class="field-hint" style="margin-top: var(--space-2);">
+        Weighted signals across focus losses, copy/paste attempts, screenshot attempts, and fast-correct anomalies. Suppressed navigation grace events are excluded. Never used for automatic rejection.
+      </p>
+    </details>
+  </section>
+
+  <section class="ui-card">
+    <h3 class="card-title">Signal Timeline</h3>
+    {% if integrity.timeline %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Event</th><th>Section</th><th>Duration</th><th>Weight</th><th>Time</th></tr></thead>
+        <tbody>
+          {% for ev in integrity.timeline %}
+          <tr>
+            <td>{{ ev.label }}</td>
+            <td>{{ ev.section }}</td>
+            <td class="mono">{{ ev.duration_label }}</td>
+            <td class="mono">{{ ev.weight }}</td>
+            <td>{{ ev.time_label }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    {{ empty_state("No integrity signals recorded", "No suspicious focus or clipboard events were recorded during this session.") }}
+    {% endif %}
+  </section>
+</div>
+
+{% elif active_tab == "resume" %}
+<div id="tab-panel-resume" style="display: grid; gap: var(--space-4); margin-top: var(--space-4);">
+  <section class="ui-card">
+    <h3 class="card-title">Parsed Resume Profile &amp; Skills</h3>
+    <div class="tag-list-readonly" id="resume-skills-list" style="margin-bottom: var(--space-3);">
+      {% set rskills = parsed_resume.get("skills", []) if parsed_resume else [] %}
+      {% for sk in rskills %}
+        <span class="tag-chip {{ 'is-extra-skill' if loop.index > 20 else '' }}" {% if loop.index > 20 %}hidden{% endif %}>{{ sk }}</span>
+      {% endfor %}
+    </div>
+    {% if rskills | length > 20 %}
+    <button type="button" id="toggle-all-skills-btn" class="btn btn-secondary" aria-expanded="false" style="margin-bottom: var(--space-3);">
+      Show all ({{ rskills | length }})
+    </button>
+    {% endif %}
+
+    <form method="post" action="/admin/candidates/{{ candidate.id }}/resume-edit" style="display: grid; gap: var(--space-3);">
+      <div>
+        <label class="field-label" for="resume-skills-csv">Skills (comma-separated)</label>
+        <input id="resume-skills-csv" class="input-field" type="text" name="skills_csv" value="{{ rskills | join(', ') }}">
+      </div>
+      <div>
+        <label class="field-label" for="resume-projects-json">Projects JSON</label>
+        <textarea id="resume-projects-json" class="input-field mono" name="projects_json" rows="6">{{ (parsed_resume.get("projects", []) if parsed_resume else []) | tojson(indent=2) }}</textarea>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary">Save Resume Edits</button>
+      </div>
+    </form>
+  </section>
+
+  <details class="ui-card" id="generation-diagnostics">
+    <summary style="cursor: pointer; font-weight: 600;">Generation diagnostics (technical)</summary>
+    <div style="margin-top: var(--space-3); display: grid; gap: var(--space-2); font-size: var(--text-sm);">
+      <div><strong>Status:</strong> {{ view.diagnostics.status_raw or "N/A" }} ({{ view.diagnostics.status_label }})</div>
+      <div><strong>Started:</strong> {{ view.diagnostics.started_display }} | <strong>Finished:</strong> {{ view.diagnostics.finished_display }} | <strong>Duration:</strong> {{ view.diagnostics.duration_display }}</div>
+      <div><strong>Requested / Accepted / Fallback:</strong> {{ view.diagnostics.requested }} / {{ view.diagnostics.accepted }} / {{ view.diagnostics.fallback }}</div>
+      <div><strong>Models:</strong> {{ view.diagnostics.job_models }} | <strong>Ollama reachable:</strong> {{ view.diagnostics.ollama_reachable }}</div>
+      <div><strong>Rejections:</strong> {{ view.diagnostics.rejected_reasons }}</div>
+      <div><strong>Phase timings (ms):</strong> {{ view.diagnostics.phase_timings_ms }}</div>
+    </div>
+  </details>
+</div>
+
+{% elif active_tab == "notes" %}
+<div id="tab-panel-notes" style="display: grid; gap: var(--space-4); margin-top: var(--space-4);">
+  <section class="ui-card">
+    <h3 class="card-title">Reviewer Notes &amp; Rubric</h3>
+    <form method="post" action="/admin/candidates/{{ candidate.id }}/feedback" style="display: grid; gap: var(--space-4);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4);">
+        <div>
+          <label class="field-label" for="correctness_score">Correctness (1-5)</label>
+          <input class="input-field" type="number" id="correctness_score" name="correctness_score" min="1" max="5" placeholder="Select 1-5" value="{{ feedback.correctness_score if feedback else '' }}" required>
+          <span class="field-hint">1 = incorrect, 3 = partial, 5 = fully correct</span>
+        </div>
+        <div>
+          <label class="field-label" for="readability_score">Readability (1-5)</label>
+          <input class="input-field" type="number" id="readability_score" name="readability_score" min="1" max="5" placeholder="Select 1-5" value="{{ feedback.readability_score if feedback else '' }}" required>
+          <span class="field-hint">1 = unclear, 3 = acceptable, 5 = clean and idiomatic</span>
+        </div>
+        <div>
+          <label class="field-label" for="approach_score">Approach (1-5)</label>
+          <input class="input-field" type="number" id="approach_score" name="approach_score" min="1" max="5" placeholder="Select 1-5" value="{{ feedback.approach_score if feedback else '' }}" required>
+          <span class="field-hint">1 = brute force/flawed, 3 = reasonable, 5 = optimal</span>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="comments">Reviewer Comments</label>
+        <textarea class="input-field" id="comments" name="comments" rows="4" placeholder="Strengths, concerns, and hiring recommendation rationale...">{{ feedback.comments if feedback else "" }}</textarea>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary">Save Notes</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="ui-card">
+    <h3 class="card-title">Admin Audit Trail</h3>
+    {% if candidate_audit_logs or theory_audit_logs %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Reason</th></tr></thead>
+        <tbody>
+          {% for lg in candidate_audit_logs %}
+          <tr>
+            <td>{{ lg.created_display }}</td>
+            <td>{{ lg.admin_username }}</td>
+            <td>{{ lg.action_label }}</td>
+            <td>{{ lg.reason }}</td>
+          </tr>
+          {% endfor %}
+          {% for lg in theory_audit_logs %}
+          <tr>
+            <td>{{ lg.created_display }}</td>
+            <td>{{ lg.admin_username }}</td>
+            <td>{{ lg.action_label }} (Q{{ lg.question_order }})</td>
+            <td>{{ lg.reason }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    {{ empty_state("No audit entries yet", "Status changes, bulk actions, and theory score overrides will be logged here.") }}
+    {% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/admin/candidate_detail.js"></script>
+<script src="/static/js/admin/code_replay.js"></script>
+{% endblock %}

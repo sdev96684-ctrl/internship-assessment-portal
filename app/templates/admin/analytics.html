@@ -1,0 +1,204 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import chip, empty_state, kpi_card %}
+
+{% block content %}
+<div class="kpi-grid" id="analytics-kpi-grid" style="margin-bottom: var(--space-5);">
+  {{ kpi_card("Total Candidates", analytics.kpis.total_candidates, "users") }}
+  {{ kpi_card("Completed", analytics.kpis.completed, "check-circle", analytics.kpis.completion_rate_pct ~ "%", "info", "completion rate") }}
+  {{ kpi_card("Avg Weighted Score", analytics.kpis.avg_weighted_score ~ "%", "bar-chart-3") }}
+  {{ kpi_card("AI Pipeline Success", analytics.pipeline_health.success_rate_pct ~ "%", "cpu", analytics.pipeline_health.avg_duration_s ~ "s avg", "success" if analytics.pipeline_health.success_rate_pct >= 50 else "warning") }}
+</div>
+
+<div class="dashboard-grid" style="margin-bottom: var(--space-5);">
+  <section class="ui-card" id="analytics-funnel-card">
+    <h2 class="card-title">Assessment Funnel</h2>
+    <div class="chart-box" style="position: relative; height: 240px;">
+      <canvas id="analytics-funnel-chart" data-chart-id="analytics-funnel-chart-data" role="img" aria-label="Assessment funnel chart"></canvas>
+    </div>
+    <script type="application/json" id="analytics-funnel-chart-data">
+      {
+        "type": "bar",
+        "showLegend": false,
+        "data": {
+          "labels": ["Registered", "Resume Uploaded", "Exam Started", "Completed", "Shortlisted"],
+          "datasets": [{
+            "label": "Candidates",
+            "data": [
+              {{ analytics.funnel.registered }},
+              {{ analytics.funnel.resume_uploaded }},
+              {{ analytics.funnel.exam_started }},
+              {{ analytics.funnel.completed }},
+              {{ analytics.funnel.shortlisted }}
+            ],
+            "backgroundColor": "#2F6BFF",
+            "borderRadius": 8,
+            "maxBarThickness": 48
+          }]
+        },
+        "options": { "scales": { "y": { "beginAtZero": true } } }
+      }
+    </script>
+    <table class="sr-only" aria-label="Assessment funnel data">
+      <thead><tr><th>Stage</th><th>Candidates</th></tr></thead>
+      <tbody>
+        <tr><td>Registered</td><td>{{ analytics.funnel.registered }}</td></tr>
+        <tr><td>Resume Uploaded</td><td>{{ analytics.funnel.resume_uploaded }}</td></tr>
+        <tr><td>Exam Started</td><td>{{ analytics.funnel.exam_started }}</td></tr>
+        <tr><td>Completed</td><td>{{ analytics.funnel.completed }}</td></tr>
+        <tr><td>Shortlisted</td><td>{{ analytics.funnel.shortlisted }}</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="ui-card" id="analytics-pipeline-card">
+    <h2 class="card-title">Resume-Question Pipeline Health</h2>
+    <div style="display: grid; gap: var(--space-3);">
+      <div style="display: flex; justify-content: space-between;"><span>Total Generation Runs</span><strong class="mono">{{ analytics.pipeline_health.total_runs }}</strong></div>
+      <div style="display: flex; justify-content: space-between;"><span>Successful Runs</span>{{ chip(analytics.pipeline_health.success_count, "success") }}</div>
+      <div style="display: flex; justify-content: space-between;"><span>Partial / Bank Fallback</span>{{ chip(analytics.pipeline_health.partial_count, "warning") }}</div>
+      <div style="display: flex; justify-content: space-between;"><span>Failed Runs</span>{{ chip(analytics.pipeline_health.failed_count, "danger") }}</div>
+      <div style="display: flex; justify-content: space-between;"><span>Average Duration</span><strong class="mono">{{ analytics.pipeline_health.avg_duration_s }} s</strong></div>
+    </div>
+  </section>
+</div>
+
+<div class="dashboard-grid" style="margin-bottom: var(--space-5);">
+  <section class="ui-card" id="analytics-score-dist-card">
+    <h2 class="card-title">Weighted Score Distribution by Track</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Track</th><th>0-25%</th><th>25-50%</th><th>50-75%</th><th>75-100%</th></tr>
+        </thead>
+        <tbody>
+          {% for tr_lbl, buckets in analytics.score_distribution_by_track.items() %}
+          <tr>
+            <td><strong>{{ tr_lbl }}</strong></td>
+            <td class="mono">{{ buckets["0-25%"] }}</td>
+            <td class="mono">{{ buckets["25-50%"] }}</td>
+            <td class="mono">{{ buckets["50-75%"] }}</td>
+            <td class="mono">{{ buckets["75-100%"] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ui-card" id="analytics-section-avg-card">
+    <h2 class="card-title">Section Averages by Track</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Track</th><th>Aptitude</th><th>Theory</th><th>Technical MCQ</th><th>Coding</th></tr>
+        </thead>
+        <tbody>
+          {% for tr_lbl, secs in analytics.section_averages_by_track.items() %}
+          <tr>
+            <td><strong>{{ tr_lbl }}</strong></td>
+            <td class="mono">{{ secs.aptitude }}%</td>
+            <td class="mono">{{ secs.theory }}%</td>
+            <td class="mono">{{ secs.technical_mcq }}%</td>
+            <td class="mono">{{ secs.coding }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="dashboard-grid" style="margin-bottom: var(--space-5);">
+  <section class="ui-card" id="analytics-hardest-card">
+    <h2 class="card-title">Hardest Questions (Lowest Accuracy)</h2>
+    {% if analytics.hardest_questions %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Track</th><th>Topic</th><th>Question</th><th>Served</th><th>Accuracy</th></tr></thead>
+        <tbody>
+          {% for q in analytics.hardest_questions %}
+          <tr>
+            <td>{{ q.track_label }}</td>
+            <td>{{ q.topic }}</td>
+            <td>{{ q.question_text }}</td>
+            <td class="mono">{{ q.times_served }}</td>
+            <td class="mono">{{ q.accuracy_pct }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    {{ empty_state("No served questions yet", "Question difficulty statistics appear once candidates answer MCQs.") }}
+    {% endif %}
+  </section>
+
+  <section class="ui-card" id="analytics-easiest-card">
+    <h2 class="card-title">Easiest Questions (Highest Accuracy)</h2>
+    {% if analytics.easiest_questions %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Track</th><th>Topic</th><th>Question</th><th>Served</th><th>Accuracy</th></tr></thead>
+        <tbody>
+          {% for q in analytics.easiest_questions %}
+          <tr>
+            <td>{{ q.track_label }}</td>
+            <td>{{ q.topic }}</td>
+            <td>{{ q.question_text }}</td>
+            <td class="mono">{{ q.times_served }}</td>
+            <td class="mono">{{ q.accuracy_pct }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    {{ empty_state("No served questions yet", "Question accuracy statistics appear once candidates answer MCQs.") }}
+    {% endif %}
+  </section>
+</div>
+
+<section class="ui-card" id="analytics-overall-dist-card" style="margin-bottom: var(--space-5);">
+  <h2 class="card-title">MCQ Score Distribution &amp; Coding Score Distribution</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Bucket</th><th>Technical MCQ</th><th>Coding</th></tr>
+      </thead>
+      <tbody>
+        {% for b in ["0-25%", "25-50%", "50-75%", "75-100%"] %}
+        <tr>
+          <td><strong>{{ b }}</strong></td>
+          <td class="mono">{{ analytics.mcq_distribution.get(b, 0) }}</td>
+          <td class="mono">{{ analytics.coding_distribution.get(b, 0) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ui-card" id="analytics-flagged-card">
+  <h2 class="card-title">Flagged Questions</h2>
+  {% if analytics.flagged_questions %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>ID</th><th>Track</th><th>Topic</th><th>Flag</th><th>Question</th></tr></thead>
+      <tbody>
+        {% for fq in analytics.flagged_questions %}
+        <tr>
+          <td class="mono">{{ fq.id }}</td>
+          <td>{{ fq.track }}</td>
+          <td>{{ fq.topic }}</td>
+          <td>{{ chip(fq.quality_flag, "warning") }}</td>
+          <td>{{ fq.question_text }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  {{ empty_state("No flagged questions", "All active bank questions are currently passing quality checks.") }}
+  {% endif %}
+</section>
+{% endblock %}

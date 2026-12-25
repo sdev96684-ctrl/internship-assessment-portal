@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Upload | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Step 2: Resume and Technical Skills</h1>
+    <p class="card-subtitle">
+      Signed in as <strong>{{ candidate.full_name }}</strong> ({{ candidate.email }}).
+      Upload your resume and list the technologies you are comfortable working with.
+    </p>
+  </div>
+
+  <form method="post" action="/resume" enctype="multipart/form-data" novalidate>
+    <div class="form-grid">
+      <div class="form-field full-width">
+        <label class="form-label" for="resume_file">
+          Resume Document (PDF or DOCX, max {{ settings.max_resume_size_mb }} MB)<span class="required-mark">*</span>
+        </label>
+
+        <div class="file-upload-box" id="resume-dropzone">
+          <input
+            class="file-input-hidden"
+            type="file"
+            id="resume_file"
+            name="resume_file"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            required
+          >
+          <p class="file-upload-title">Drag and drop your resume here, or browse from your computer</p>
+          <p class="file-upload-meta">Accepted formats: .pdf, .docx | Maximum size: {{ settings.max_resume_size_mb }} MB</p>
+          <button type="button" class="btn btn-secondary" id="resume-browse-btn">Select File</button>
+          <div class="file-selected-name" id="resume-selected-name">
+            {% if candidate.resume_original_name %}
+              Previously uploaded: {{ candidate.resume_original_name }}
+            {% else %}
+              No file selected.
+            {% endif %}
+          </div>
+        </div>
+        {% if errors.get('resume_file') %}
+          <span class="field-error">{{ errors['resume_file'] }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="/" class="btn btn-secondary">Back</a>
+      <button type="submit" class="btn btn-primary">Continue to Track Selection</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

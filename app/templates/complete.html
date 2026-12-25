@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Complete | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h1 class="card-title">Assessment Complete</h1>
+    <p class="card-subtitle">
+      Thank you, {{ candidate.full_name }}. Your responses for both rounds have been recorded.
+    </p>
+  </div>
+
+  <p style="margin: 0 0 16px; color: var(--color-text-muted);">
+    Thank you, our team will contact you regarding the next steps in the internship selection process.
+  </p>
+
+  <dl class="summary-list">
+    <dt>Candidate</dt>
+    <dd>{{ candidate.full_name }} ({{ candidate.email }})</dd>
+    <dt>Status</dt>
+    <dd>Submitted</dd>
+  </dl>
+</section>
+{% endblock %}

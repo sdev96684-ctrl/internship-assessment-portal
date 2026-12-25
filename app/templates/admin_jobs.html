@@ -1,0 +1,113 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Background Jobs | Admin Portal{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-bottom: 20px;">
+  <div class="admin-header-row" style="margin-bottom: 0;">
+    <div>
+      <h2 class="card-title">Data Retention Policy ({{ settings.data_retention_days }} Days)</h2>
+      <p class="card-subtitle">Scheduled cleanup skips candidates under Legal Hold. You can preview with Dry Run or execute manually.</p>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <form method="post" action="/admin/retention/run" style="margin: 0;">
+        <input type="hidden" name="dry_run" value="true">
+        <button type="submit" class="btn btn-secondary">Dry Run Cleanup</button>
+      </form>
+      <form method="post" action="/admin/retention/run" style="margin: 0;">
+        <input type="hidden" name="dry_run" value="false">
+        <button type="submit" class="btn btn-primary">Run Cleanup Now</button>
+      </form>
+    </div>
+  </div>
+  {% if request.query_params.get('retention_msg') %}
+    <div class="alert alert-info" style="margin-top: 12px; margin-bottom: 0;">
+      Retention result: <span class="mono">{{ request.query_params.get('retention_msg') }}</span>
+    </div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="admin-header-row">
+    <div>
+      <h1 class="card-title">Background Job Queue</h1>
+      <p class="card-subtitle">Monitor resume parsing, MCQ generation, and report tasks across Redis/RQ and local workers.</p>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+      <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px;">
+        <input type="checkbox" id="jobs-auto-refresh"> Auto-refresh (10s)
+      </label>
+      <form method="get" action="/admin/jobs" style="display: flex; gap: 8px; align-items: center;">
+        <select class="form-input" name="status" style="width: 160px;" aria-label="Filter jobs by status">
+          <option value="">All States</option>
+          {% for st in ["QUEUED", "RUNNING", "SUCCEEDED", "FAILED"] %}
+            <option value="{{ st }}" {% if selected_status == st %}selected{% endif %}>{{ st }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Job Type</th>
+          <th>Candidate</th>
+          <th>Backend</th>
+          <th>Status</th>
+          <th>Attempts</th>
+          <th>Error</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in jobs %}
+        <tr>
+          <td class="mono">#{{ job.id }}</td>
+          <td class="mono">{{ job.job_type }}</td>
+          <td>
+            {% if job.candidate_id %}
+              <a href="/admin/candidates/{{ job.candidate_id }}">#{{ job.candidate_id }}</a>
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td class="mono">{{ job.queue_backend }}</td>
+          <td>
+            <span class="status-pill {% if job.status == 'SUCCEEDED' %}status-shortlisted{% elif job.status == 'FAILED' %}status-rejected{% endif %}">
+              {{ job.status }}
+            </span>
+          </td>
+          <td class="mono">{{ job.attempts }} / {{ job.max_attempts }}</td>
+          <td class="field-hint" style="max-width: 260px;">{{ job.error_message or "-" }}</td>
+          <td class="mono" style="font-size: 12px;">{{ job.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+          <td>
+            {% if job.status == "FAILED" %}
+              <form method="post" action="/admin/jobs/{{ job.id }}/retry" style="margin: 0;">
+                <button type="submit" class="btn btn-secondary" style="height: 30px; font-size: 12px;">Retry</button>
+              </form>
+            {% else %}
+              -
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" style="text-align: center; padding: 24px; color: var(--color-text-subtle);">
+            No background jobs recorded yet.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/admin/jobs.js"></script>
+{% endblock %}

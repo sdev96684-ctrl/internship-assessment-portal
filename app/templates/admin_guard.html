@@ -1,0 +1,145 @@
+{% extends "admin_base.html" %}
+{% block title %}Track Guard | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 20px;">
+  <h1 class="card-title">Track Guard, Exam Blueprints &amp; Bank Audit</h1>
+  <p class="card-subtitle">Configure MCQ (10-15) and coding (2-4) counts per track, review question bank pool sizes and duplicates, and resolve Track Guard failures.</p>
+</div>
+
+<section class="card" style="margin-bottom: 20px;">
+  <h2 class="card-title">Track Exam Blueprints &amp; Pool Audit</h2>
+  <p class="card-subtitle">Timers scale proportionally from track counts. Active exams snapshot their counts at start so blueprint edits never affect in-progress candidates.</p>
+  <div class="table-wrap" style="margin-top: 12px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Track</th>
+          <th>Pool Size (MCQ / Coding)</th>
+          <th>Derived Timers</th>
+          <th>Warnings</th>
+          <th>Configure Counts</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tr, info in bank_audit.track_summary.items() %}
+        <tr>
+          <td><strong>{{ tr }}</strong></td>
+          <td class="mono">{{ info.mcq_pool_total }} MCQs / {{ info.coding_pool_total }} Coding</td>
+          <td class="mono">{{ info.mcq_minutes }}m MCQ / {{ info.coding_minutes }}m Coding</td>
+          <td>
+            {% for w in info.warnings %}
+              <div style="color: #92400E; font-size: 12px;">{{ w }}</div>
+            {% else %}
+              <span style="color: #166534; font-size: 12px;">Healthy pool</span>
+            {% endfor %}
+          </td>
+          <td>
+            <form method="post" action="/admin/track-blueprint" style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+              <input type="hidden" name="track" value="{{ tr }}">
+              <label style="font-size: 12px;">MCQ:</label>
+              <input type="number" name="mcq_count" min="10" max="15" value="{{ info.mcq_count }}" class="form-control" style="width: 64px; height: 30px; font-size: 12px;" aria-label="MCQ count for {{ info.display_name }}">
+              <label style="font-size: 12px;">Coding:</label>
+              <input type="number" name="coding_count" min="2" max="4" value="{{ info.coding_count }}" class="form-control" style="width: 64px; height: 30px; font-size: 12px;" aria-label="Coding count for {{ info.display_name }}">
+              <button type="submit" class="btn btn-primary" style="height: 30px; font-size: 12px;">Save</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top: 12px; font-size: 13px; color: #475569;">
+    <strong>Duplicate Audit:</strong>
+    {{ bank_audit.mcq_exact_duplicates | length }} exact MCQ duplicate groups,
+    {{ bank_audit.mcq_near_duplicates | length }} near MCQ duplicate pairs,
+    {{ bank_audit.coding_exact_duplicates | length }} exact coding duplicates.
+  </div>
+</section>
+
+<section class="card" style="margin-bottom: 20px;">
+  <h2 class="card-title">Flagged MCQs ({{ failed_mcqs | length }})</h2>
+  <div class="table-wrap" style="margin-top: 12px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Current Tags</th>
+          <th>Question</th>
+          <th>Guard Reason</th>
+          <th>Re-tag / Retire</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in failed_mcqs %}
+        <tr>
+          <td class="mono">{{ q.id }}</td>
+          <td>
+            <div><strong>{{ q.track }}</strong></div>
+            <div class="field-hint">Skill: {{ q.primary_skill or "(missing)" }}</div>
+            <div class="field-hint mono">Topic: {{ q.topic }}</div>
+            <div class="field-hint">Status: {{ q.review_status }} / {{ q.guard_status }}</div>
+          </td>
+          <td>{{ q.question_text[:140] }}</td>
+          <td style="color: #991B1B; font-size: 12px;">{{ q.guard_reason or "Missing required track or skill tag." }}</td>
+          <td>
+            <form method="post" action="/admin/guard/mcq/{{ q.id }}/retag" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px;">
+              <select name="track" class="form-control" style="height: 30px; font-size: 12px;" aria-label="Track for MCQ {{ q.id }}">
+                {% for tr in valid_tracks %}
+                  <option value="{{ tr }}" {% if q.track == tr %}selected{% endif %}>{{ tr }}</option>
+                {% endfor %}
+              </select>
+              <input type="text" name="topic" value="{{ q.topic }}" placeholder="Canonical topic" class="form-control" style="height: 30px; font-size: 12px;" aria-label="Topic for MCQ {{ q.id }}">
+              <input type="text" name="primary_skill" value="{{ q.primary_skill or '' }}" placeholder="Skill name" class="form-control" style="height: 30px; font-size: 12px;" aria-label="Primary skill for MCQ {{ q.id }}">
+              <button type="submit" class="btn btn-primary" style="height: 30px; font-size: 12px;">Re-tag &amp; Verify</button>
+            </form>
+            <form method="post" action="/admin/guard/mcq/{{ q.id }}/retire">
+              <button type="submit" class="btn btn-secondary" style="height: 28px; font-size: 12px; width: 100%;">Retire</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No flagged MCQs. All MCQs pass Track Guard rules.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="card-title">Flagged Coding Problems ({{ failed_coding | length }})</h2>
+  <div class="table-wrap" style="margin-top: 12px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Track &amp; Skill</th>
+          <th>Title</th>
+          <th>Guard Reason</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in failed_coding %}
+        <tr>
+          <td class="mono">{{ p.id }}</td>
+          <td>
+            <div><strong>{{ p.track }}</strong></div>
+            <div class="field-hint">{{ p.primary_skill or "(missing)" }} | {{ p.concept_tag }}</div>
+          </td>
+          <td>{{ p.title }}</td>
+          <td style="color: #991B1B; font-size: 12px;">{{ p.guard_reason or "Missing required track or skill tag." }}</td>
+          <td>
+            <form method="post" action="/admin/guard/coding/{{ p.id }}/retire">
+              <button type="submit" class="btn btn-secondary" style="height: 30px; font-size: 12px;">Retire</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No flagged coding problems. All coding problems pass Track Guard rules.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

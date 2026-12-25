@@ -1,0 +1,52 @@
+{
+  "_comment": "Documented, justified exceptions for scripts/platform_audit.py.",
+  "track_literals": [
+    "app/execution.py",
+    "app/models/coding.py",
+    "app/routers/",
+    "app/schemas/coding.py",
+    "app/services/adaptive_engine.py",
+    "app/services/aptitude_service.py",
+    "app/services/code_history.py",
+    "app/services/coding_service.py",
+    "app/services/mcq_generator.py",
+    "app/services/question_quality.py",
+    "app/services/question_selector.py",
+    "app/services/resume_parser.py",
+    "app/services/sandbox.py",
+    "app/services/section_service.py",
+    "app/services/skill_gap.py",
+    "app/services/theory_service.py",
+    "app/services/track_guard.py",
+    "app/services/track_scope_service.py",
+    "scripts/"
+  ],
+  "section_literals": [
+    "app/execution.py",
+    "app/models/",
+    "app/routers/",
+    "app/schemas/exam.py",
+    "app/services/",
+    "app/tracks.py"
+  ],
+  "seed_loaders": [],
+  "_topic_quotas_comment": "python and data_analyst are legacy 7-topic tracks preserved by golden snapshots; new tracks must satisfy all allowed counts under mcq_max_per_topic.",
+  "topic_quotas": [
+    "python",
+    "data_analyst"
+  ],
+  "settings_drift": [
+    "app_settings:resume_confidence_threshold:diff"
+  ],
+  "capabilities": [],
+  "data_hygiene": [
+    "scripts/add_genai_seed_data.py",
+    "scripts/audit_banks.py",
+    "scripts/audit_track_scope.py",
+    "scripts/benchmark_models.py",
+    "scripts/check_resume_llm.py",
+    "scripts/proxy_smoke_test.py",
+    "scripts/warm_up_models.py"
+  ],
+  "insecure_defaults": []
+}

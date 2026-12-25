@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section_label }} | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <span class="question-badge">Post-Exam Stage (Untimed)</span>
+  <h1 class="card-title" style="margin-top: 8px;">{{ section_label }}</h1>
+  <p class="card-subtitle" style="margin-top: 8px;">
+    This stage is untimed and excluded from the automatic weighted exam score. Follow your coordinator's instructions to complete and submit this stage.
+  </p>
+  <div class="form-actions" style="margin-top: 20px;">
+    <a href="/exam/complete" class="btn btn-primary">Finish Assessment</a>
+  </div>
+</div>
+{% endblock %}

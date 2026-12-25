@@ -1,0 +1,120 @@
+/* Design Tokens for Codetrade Admin Portal (self-hosted Inter, WCAG AA verified) */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/inter-variable.woff2") format("woff2");
+}
+
+:root {
+  /* Fonts & Type Scale */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+
+  /* Surfaces & Backgrounds */
+  --bg-page-top: #EEF3FC;
+  --bg-backdrop: rgba(15, 23, 42, 0.45);
+  --bg-page-bottom: #F8FAFF;
+  --bg-page-gradient: linear-gradient(155deg, var(--bg-page-top) 0%, var(--bg-page-bottom) 60%, #FFFFFF 100%);
+  --bg-sidebar: rgba(255, 255, 255, 0.78);
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F7FE;
+  --bg-hover: rgba(47, 107, 255, 0.06);
+  --border-subtle: #E8EDF7;
+  --border-strong: #D5DFF2;
+
+  /* Text (WCAG AA >= 4.5:1 on #FFFFFF and #EEF3FC) */
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-primary: #2459E6;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-text: #1D4ED8;
+  --color-primary-tint: #EEF4FF;
+
+  /* Semantic */
+  --color-success: #10B981;
+  --color-success-text: #15803D;
+  --color-success-tint: #ECFDF5;
+  --color-warning: #F59E0B;
+  --color-warning-text: #B45309;
+  --color-warning-tint: #FFFBEB;
+  --color-danger: #EF4444;
+  --color-danger-text: #B91C1C;
+  --color-danger-tint: #FEF2F2;
+  --color-info: #2F6BFF;
+  --color-info-text: #1D4ED8;
+  --color-info-tint: #EEF4FF;
+
+  /* Chart Palette */
+  --chart-blue: #2F6BFF;
+  --chart-mint: #10B981;
+  --chart-violet: #8B5CF6;
+  --chart-pink: #EC4899;
+  --chart-amber: #F59E0B;
+
+  /* Accessible Avatar Pastels (dark ink on soft tint) */
+  --avatar-bg-0: #DBEAFE;
+  --avatar-bg-1: #D1FAE5;
+  --avatar-bg-2: #EDE9FE;
+  --avatar-bg-3: #FCE7F3;
+  --avatar-bg-4: #FEF3C7;
+
+  /* Radii */
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-pill: 14px;
+  --radius-chip: 9999px;
+
+  /* Two-layer low-opacity shadows */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(47, 107, 255, 0.06);
+  --shadow-card-hover: 0 2px 6px rgba(15, 23, 42, 0.06), 0 14px 30px rgba(47, 107, 255, 0.10);
+  --shadow-pill: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(47, 107, 255, 0.08);
+  --shadow-dropdown: 0 4px 12px rgba(15, 23, 42, 0.08), 0 16px 36px rgba(15, 23, 42, 0.10);
+
+  /* Layout & Spacing */
+  --sidebar-width: 248px;
+  --sidebar-rail-width: 72px;
+  --container-max: 1440px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(47, 107, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

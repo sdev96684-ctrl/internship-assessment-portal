@@ -1,0 +1,581 @@
+[
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "skill": "Data Model and Security",
+    "source_fact": "F34",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "A business requirement states that Phone must be mandatory on a Lead only when Lead Source is 'Web'. How would you implement this declaratively in Salesforce, and why?",
+    "model_answer": "Use a Validation Rule on the Lead object. Check that ISPICKVAL(LeadSource, 'Web') is true and ISBLANK(Phone) is true; if both hold, block the save and show an error message on the Phone field. Page layout required settings cannot conditionally depend on another field's value.",
+    "key_points": [
+      {"text": "Use a Validation Rule on the Lead object", "weight": 0.4, "synonyms": ["validation rule", "Lead validation"]},
+      {"text": "Check LeadSource equals Web and Phone is blank", "weight": 0.35, "synonyms": ["ISPICKVAL", "ISBLANK(Phone)", "Lead Source is Web"]},
+      {"text": "Display an error message blocking the save when Phone is missing", "weight": 0.25, "synonyms": ["block save", "error message", "prevent save"]}
+    ],
+    "common_misconceptions": ["Using a page layout required checkbox, which applies unconditionally regardless of Lead Source", "Writing an Apex trigger for a simple conditional field requirement"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "skill": "Data Model and Security",
+    "source_fact": "F35",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Two users share the same Profile, but only one of them should be allowed to delete Account records. How should you configure this without creating a new Profile?",
+    "model_answer": "Remove the Delete permission on Account from the shared Profile so neither user gets it by default, then create a Permission Set that grants Delete on Account and assign that Permission Set only to the user who needs it.",
+    "key_points": [
+      {"text": "Remove Account Delete permission from the shared Profile", "weight": 0.35, "synonyms": ["disable delete on profile", "baseline profile without delete"]},
+      {"text": "Create a Permission Set granting Delete on Account", "weight": 0.4, "synonyms": ["permission set", "grant delete in permission set"]},
+      {"text": "Assign the Permission Set only to the specific user", "weight": 0.25, "synonyms": ["assign to one user", "user assignment"]}
+    ],
+    "common_misconceptions": ["Permission sets can restrict permissions already granted by a profile", "Using sharing rules to control object-level delete rights"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "skill": "Automation (Flow)",
+    "source_fact": "F36",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Why can you not use a standard Roll-Up Summary field to display the number of Contacts on an Account, and what should you use instead?",
+    "model_answer": "Roll-Up Summary fields only work on Master-Detail relationships, whereas the standard Account-to-Contact relationship behaves as a lookup rather than a true master-detail relationship. Instead, use a Record-Triggered Flow (on Contact create, update, and delete) or an Apex trigger to maintain the count on a custom Account field.",
+    "key_points": [
+      {"text": "Roll-Up Summary fields require a Master-Detail relationship", "weight": 0.35, "synonyms": ["master-detail required", "not master-detail"]},
+      {"text": "Account and Contact do not support standard Roll-Up Summary fields", "weight": 0.3, "synonyms": ["lookup relationship", "Account-Contact is lookup"]},
+      {"text": "Use a Record-Triggered Flow or an Apex trigger to calculate and update the count", "weight": 0.35, "synonyms": ["Flow", "Apex trigger", "after-save flow"]}
+    ],
+    "common_misconceptions": ["Assuming Account and Contact have a standard Roll-Up Summary option", "Forgetting to handle Contact deletion or reparenting in the Flow or trigger"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "skill": "Apex and SOQL",
+    "source_fact": "F37",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "An Apex trigger works when testing with 1 record, but fails with a governor limit exception when 200 records are inserted in a batch. What is the most likely cause and how do you fix it?",
+    "model_answer": "The trigger almost certainly executes SOQL queries or DML statements inside a for-loop over Trigger.new. With 200 records, it exceeds the per-transaction limit (100 SOQL queries or 150 DML statements). Fix it by bulkifying: collect IDs or keys in a Set/List, run one SOQL query before the loop, map the results, and perform one DML statement after the loop.",
+    "key_points": [
+      {"text": "SOQL query or DML statement is placed inside a loop", "weight": 0.4, "synonyms": ["SOQL in loop", "DML in loop"]},
+      {"text": "Exceeds per-transaction governor limits when processing 200 records", "weight": 0.3, "synonyms": ["governor limits", "100 SOQL", "150 DML"]},
+      {"text": "Bulkify using collections (Set/Map/List) with queries and DML outside loops", "weight": 0.3, "synonyms": ["bulkify", "query outside loop", "single DML"]}
+    ],
+    "common_misconceptions": ["Increasing governor limits in Setup", "Processing records one at a time in separate future calls inside the loop"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "skill": "Apex and SOQL",
+    "source_fact": "F38",
+    "difficulty_level": 2,
+    "answer_type": "code",
+    "max_chars": 2000,
+    "is_scored": true,
+    "question_text": "Write a SOQL query to find all Accounts that have no Contacts, and explain the common NULL trap if you use NOT IN with a subquery.",
+    "model_answer": "SELECT Id, Name FROM Account WHERE Id NOT IN (SELECT AccountId FROM Contact WHERE AccountId != null)\n\nExplanation: If any Contact record has AccountId = null and is included in the subquery, SQL/SOQL NOT IN evaluates against NULL as unknown, causing the outer query to return zero rows. Filtering WHERE AccountId != null in the subquery prevents that trap.",
+    "key_points": [
+      {"text": "SELECT Id, Name FROM Account WHERE Id NOT IN (SELECT AccountId FROM Contact ...)", "weight": 0.35, "synonyms": ["NOT IN subquery", "SELECT AccountId FROM Contact"]},
+      {"text": "Include WHERE AccountId != null inside the subquery", "weight": 0.4, "synonyms": ["AccountId != null", "exclude null AccountId", "!= NULL"]},
+      {"text": "Explain that a NULL in NOT IN causes the query to return no rows", "weight": 0.25, "synonyms": ["returns no rows", "null trap", "empty result"]}
+    ],
+    "common_misconceptions": ["Omitting WHERE AccountId != null in the subquery", "Using AccountId = null in the outer WHERE clause"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "skill": "Apex and SOQL",
+    "source_fact": "F39",
+    "difficulty_level": 3,
+    "answer_type": "code",
+    "max_chars": 2000,
+    "is_scored": true,
+    "question_text": "Write a bulk-safe before insert / before update Apex trigger (or handler method) on Contact that prevents duplicate Contacts with the same Email, checking both existing database records and duplicates within the same batch.",
+    "model_answer": "trigger ContactTrigger on Contact (before insert, before update) {\n    Set<String> emails = new Set<String>();\n    for (Contact c : Trigger.new) {\n        if (String.isNotBlank(c.Email)) {\n            emails.add(c.Email.toLowerCase());\n        }\n    }\n    if (emails.isEmpty()) return;\n\n    Map<String, Id> existingByEmail = new Map<String, Id>();\n    for (Contact ex : [SELECT Id, Email FROM Contact WHERE Email IN :emails]) {\n        existingByEmail.put(ex.Email.toLowerCase(), ex.Id);\n    }\n\n    Set<String> seenInBatch = new Set<String>();\n    for (Contact c : Trigger.new) {\n        if (String.isBlank(c.Email)) continue;\n        String key = c.Email.toLowerCase();\n        if (seenInBatch.contains(key)) {\n            c.Email.addError('Duplicate email in batch');\n        } else if (existingByEmail.containsKey(key) && existingByEmail.get(key) != c.Id) {\n            c.Email.addError('Contact with this email already exists');\n        } else {\n            seenInBatch.add(key);\n        }\n    }\n}",
+    "key_points": [
+      {"text": "Collect non-null emails into a Set and run one SOQL query outside the loop", "weight": 0.3, "synonyms": ["query outside loop", "Set<String>", "single SOQL"]},
+      {"text": "Handle null or blank Email values safely", "weight": 0.2, "synonyms": ["null check", "String.isNotBlank", "!= null"]},
+      {"text": "Detect duplicates within the same Trigger.new batch (in-batch check)", "weight": 0.25, "synonyms": ["seenInBatch", "in-batch duplicate", "same batch"]},
+      {"text": "Use addError() on the record or Email field and handle update self-match (Id != c.Id)", "weight": 0.25, "synonyms": ["addError", "c.Email.addError", "c.addError"]}
+    ],
+    "common_misconceptions": ["Querying inside the Trigger.new loop", "Forgetting duplicates within the same Trigger.new batch", "Failing to exclude the record's own Id on before update"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "skill": "Salesforce Fundamentals",
+    "source_fact": "F05",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Explain what happens when a Lead is converted in Salesforce.",
+    "model_answer": "Converting a Lead marks the Lead as converted and creates or links an Account and a Contact, and optionally creates an Opportunity. Lead fields map onto the resulting Account, Contact, and Opportunity records.",
+    "key_points": [
+      {"text": "Creates or links an Account", "weight": 0.35, "synonyms": ["creates Account", "links Account"]},
+      {"text": "Creates or links a Contact", "weight": 0.35, "synonyms": ["creates Contact", "links Contact"]},
+      {"text": "Optionally creates an Opportunity", "weight": 0.3, "synonyms": ["optional Opportunity", "Opportunity if selected"]}
+    ],
+    "common_misconceptions": ["Thinking Lead conversion deletes the Lead record instead of marking it converted", "Assuming an Opportunity is always mandatory on conversion"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "skill": "Data Model and Security",
+    "source_fact": "F07",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Compare Lookup and Master-Detail relationships in Salesforce, covering deletion, sharing, and roll-up summaries.",
+    "model_answer": "A Lookup relationship is loosely coupled: child records have their own sharing/owner, deleting the parent does not automatically cascade-delete children, and standard Roll-Up Summary fields are not supported. A Master-Detail relationship is tightly coupled: deleting the master cascade-deletes detail records, detail records inherit sharing and ownership from the master, and Roll-Up Summary fields are supported on the master.",
+    "key_points": [
+      {"text": "Lookup is loosely linked while Master-Detail is tightly linked", "weight": 0.25, "synonyms": ["loosely coupled", "tightly coupled"]},
+      {"text": "Master-Detail supports cascade delete when the master is deleted", "weight": 0.25, "synonyms": ["cascade delete", "child deleted"]},
+      {"text": "Detail records inherit sharing/security from the Master", "weight": 0.25, "synonyms": ["inherited sharing", "ownership from master"]},
+      {"text": "Roll-Up Summary fields are available on Master-Detail, not Lookup", "weight": 0.25, "synonyms": ["roll-up summary", "rollup summary"]}
+    ],
+    "common_misconceptions": ["Thinking Lookup supports Roll-Up Summary fields", "Believing detail records have independent Owner fields in Master-Detail"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "skill": "Data Model and Security",
+    "source_fact": "F09",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "What is a Roll-Up Summary field, which summary operations does it support, and where can it be created?",
+    "model_answer": "A Roll-Up Summary field is a read-only field on a master object that automatically calculates COUNT, SUM, MIN, or MAX values from related detail records. It can only be created on the master side of a Master-Detail relationship.",
+    "key_points": [
+      {"text": "Computes COUNT, SUM, MIN, or MAX from child records", "weight": 0.45, "synonyms": ["COUNT", "SUM", "MIN", "MAX"]},
+      {"text": "Displays the aggregated result on the master record", "weight": 0.25, "synonyms": ["master record", "parent record"]},
+      {"text": "Requires a Master-Detail relationship", "weight": 0.3, "synonyms": ["master-detail only", "not available on lookup"]}
+    ],
+    "common_misconceptions": ["Thinking AVG is a built-in Roll-Up Summary operation", "Trying to create a Roll-Up Summary field on a Lookup relationship"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "skill": "Data Model and Security",
+    "source_fact": "F12",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Explain the difference between a Profile and a Permission Set in Salesforce.",
+    "model_answer": "Every active user has exactly one required Profile that defines their baseline object, field, and system permissions. Permission Sets are optional, additive containers used to grant extra permissions to specific users without changing their Profile or creating duplicate Profiles.",
+    "key_points": [
+      {"text": "Each user has one required Profile for baseline permissions", "weight": 0.45, "synonyms": ["one profile per user", "required profile", "baseline"]},
+      {"text": "Permission Sets are optional and additive to grant extra access", "weight": 0.35, "synonyms": ["optional", "extra access", "additive"]},
+      {"text": "Multiple Permission Sets can be assigned to a user", "weight": 0.2, "synonyms": ["multiple permission sets", "per-user assignment"]}
+    ],
+    "common_misconceptions": ["Thinking a user can have multiple Profiles", "Thinking a Permission Set can take away a permission granted by a Profile"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "skill": "Data Model and Security",
+    "source_fact": "F13",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "What are Organization-Wide Defaults (OWD) in Salesforce, and what do they control?",
+    "model_answer": "Organization-Wide Defaults (OWD) set the baseline record-level access for records a user does not own (for example Private, Public Read Only, or Public Read/Write). Other sharing mechanisms can only open access wider than OWD, never restrict it further.",
+    "key_points": [
+      {"text": "Defines baseline access to records a user does not own", "weight": 0.5, "synonyms": ["baseline record access", "records user does not own"]},
+      {"text": "Most restrictive record-level setting; sharing mechanisms only open access further", "weight": 0.3, "synonyms": ["most restrictive", "only opens access"]},
+      {"text": "Common settings include Private, Public Read Only, and Public Read/Write", "weight": 0.2, "synonyms": ["Private", "Public Read Only", "Public Read/Write"]}
+    ],
+    "common_misconceptions": ["Confusing OWD (record-level) with Profile CRUD (object-level)", "Thinking sharing rules can restrict access below OWD"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "skill": "Data Model and Security",
+    "source_fact": "F14",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Compare the purpose of a Role and a Profile in Salesforce security.",
+    "model_answer": "A Profile is mandatory and controls what a user can do across objects, fields, and system features (CRUD, FLS, tabs, app settings). A Role is optional and controls record visibility through the role hierarchy, allowing managers higher in the hierarchy to view or edit records owned by users below them.",
+    "key_points": [
+      {"text": "Profile sets object, field, and system permissions (what a user can do)", "weight": 0.45, "synonyms": ["object permissions", "field permissions", "CRUD"]},
+      {"text": "Role controls record visibility through the hierarchy (which records a user sees)", "weight": 0.45, "synonyms": ["record visibility", "role hierarchy", "managers see subordinates"]},
+      {"text": "Profile is required for every user whereas Role is optional", "weight": 0.1, "synonyms": ["profile required", "role optional"]}
+    ],
+    "common_misconceptions": ["Using Roles to grant Create or Delete permissions on an object", "Assuming Profiles grant access to other users' private records"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "skill": "Data Model and Security",
+    "source_fact": "F15",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "When Organization-Wide Defaults (OWD) for an object are set to Private, list and briefly explain the mechanisms Salesforce provides to open up record access.",
+    "model_answer": "When OWD is Private, access can be opened via: (1) Role Hierarchy (managers above the owner gain access), (2) Sharing Rules (criteria-based or owner-based rules sharing with groups/roles), (3) Teams (Account/Opportunity/Case teams), (4) Manual Sharing (owner or admin shares a single record), and (5) Apex Sharing (programmatic share records).",
+    "key_points": [
+      {"text": "Role Hierarchy grants vertical access to managers", "weight": 0.2, "synonyms": ["role hierarchy"]},
+      {"text": "Sharing Rules share records based on owner or criteria", "weight": 0.25, "synonyms": ["sharing rules"]},
+      {"text": "Teams (Account/Opportunity/Case Teams) grant access to collaborators", "weight": 0.2, "synonyms": ["teams", "account teams"]},
+      {"text": "Manual Sharing or Apex Sharing shares specific records", "weight": 0.35, "synonyms": ["manual sharing", "Apex sharing", "__Share"]}
+    ],
+    "common_misconceptions": ["Saying Permission Sets open record-level OWD Private access (unless View All/Modify All)", "Forgetting Apex sharing or manual sharing"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "skill": "Automation (Flow)",
+    "source_fact": "F18",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Compare Before-Save (Fast Field Updates) and After-Save (Actions and Related Records) Record-Triggered Flows. When should you use each?",
+    "model_answer": "Use a Before-Save flow when updating fields on the same record that triggered the flow, because it runs before the record is saved to the database without needing an extra DML update and is much faster. Use an After-Save flow when you need the record's Id, or need to create/update related records, send emails, or invoke subflows/actions.",
+    "key_points": [
+      {"text": "Before-Save is for fast field updates on the same triggering record", "weight": 0.45, "synonyms": ["same record", "fast field updates", "before save"]},
+      {"text": "After-Save is for updating related records, actions, or when record Id is needed", "weight": 0.45, "synonyms": ["related records", "actions", "after save"]},
+      {"text": "Before-Save avoids extra DML and saves governor limits", "weight": 0.1, "synonyms": ["no extra DML", "faster"]}
+    ],
+    "common_misconceptions": ["Using After-Save Flow to update a field on the same record", "Trying to create child records in a Before-Save Flow before the parent Id exists"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_automation_flow",
+    "skill": "Automation (Flow)",
+    "source_fact": "F20",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Why is Flow preferred over Workflow Rules and Process Builder today, and when should you choose Apex instead of Flow?",
+    "model_answer": "Flow is the standard declarative automation tool because Workflow Rules and Process Builder are legacy. Choose Apex over Flow when you need complex branching/data structures, high-volume bulk processing with tight governor-limit control, advanced error handling/transactions, or custom callouts and integrations.",
+    "key_points": [
+      {"text": "Flow is the standard while Workflow Rules and Process Builder are legacy", "weight": 0.3, "synonyms": ["legacy", "Flow is standard"]},
+      {"text": "Choose Apex for complex logic or algorithms", "weight": 0.25, "synonyms": ["complex logic"]},
+      {"text": "Choose Apex for large data volumes or fine-grained governor limit control", "weight": 0.25, "synonyms": ["large data volumes", "high volume"]},
+      {"text": "Choose Apex for advanced error handling", "weight": 0.2, "synonyms": ["advanced error handling", "try-catch"]}
+    ],
+    "common_misconceptions": ["Using Process Builder for new automation", "Claiming Flow can never handle bulk records"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "skill": "Apex and SOQL",
+    "source_fact": "F23",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "What are Governor Limits in Salesforce, why do they exist, and what are the synchronous per-transaction limits for SOQL queries and DML statements?",
+    "model_answer": "Governor Limits are runtime execution limits enforced per transaction by Salesforce's multi-tenant architecture so no single tenant can monopolize shared resources. In synchronous Apex, the limits are 100 SOQL queries and 150 DML statements per transaction.",
+    "key_points": [
+      {"text": "Per-transaction limits enforced in a multi-tenant platform", "weight": 0.35, "synonyms": ["per-transaction", "multi-tenant", "shared resources"]},
+      {"text": "100 synchronous SOQL queries per transaction", "weight": 0.35, "synonyms": ["100 SOQL"]},
+      {"text": "150 DML statements per transaction", "weight": 0.3, "synonyms": ["150 DML"]}
+    ],
+    "common_misconceptions": ["Thinking limits are per-hour or per-day rather than per-transaction", "Confusing SOQL limit (100) with DML limit (150)"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "skill": "Apex and SOQL",
+    "source_fact": "F24",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Explain what bulkification means in Apex and describe the pattern used to avoid SOQL/DML inside loops.",
+    "model_answer": "Bulkification means designing Apex code to process batches of records (up to 200 per trigger chunk) efficiently without hitting governor limits. The standard pattern collects record IDs or keys in a Set/List, executes one SOQL query outside the loop, stores results in a Map for O(1) lookup, and runs a single DML statement after the loop.",
+    "key_points": [
+      {"text": "Handling many records at once in a single transaction", "weight": 0.3, "synonyms": ["many records", "batch of records", "200 records"]},
+      {"text": "No SOQL queries or DML statements inside loops", "weight": 0.35, "synonyms": ["no SOQL in loop", "no DML in loop"]},
+      {"text": "Collect keys in Sets/Lists, map query results, and perform bulk DML after the loop", "weight": 0.35, "synonyms": ["Set", "Map", "bulk DML"]}
+    ],
+    "common_misconceptions": ["Assuming triggers only receive one record at a time", "Using Limits.getQueries() to skip processing remaining records"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "skill": "Apex and SOQL",
+    "source_fact": "F25",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "When should you use a before trigger versus an after trigger in Apex?",
+    "model_answer": "Use a before trigger to validate or modify fields on the same record before it is saved to the database (changes are saved automatically without an extra DML call). Use an after trigger when you need the record's generated Id, read-only system fields, or when you need to create/update related records.",
+    "key_points": [
+      {"text": "Before trigger modifies or validates the same record before saving without extra DML", "weight": 0.4, "synonyms": ["same record", "before saving", "no extra DML"]},
+      {"text": "After trigger is used when record IDs are needed or to modify related records", "weight": 0.4, "synonyms": ["record Id", "related records", "after save"]},
+      {"text": "Never perform update DML on Trigger.new inside a before trigger", "weight": 0.2, "synonyms": ["no DML on Trigger.new", "auto-saved"]}
+    ],
+    "common_misconceptions": ["Performing an explicit update DML on Trigger.new inside a before trigger", "Trying to modify Trigger.new fields directly without DML inside an after trigger"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "skill": "Apex and SOQL",
+    "source_fact": "F27",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Explain the difference between `insert records;` and `Database.insert(records, false);`, and give a use case for each.",
+    "model_answer": "`insert records;` is all-or-nothing: if any record fails validation or triggers an error, the entire DML batch rolls back and throws a DmlException. `Database.insert(records, false);` allows partial success: valid records are saved while failed records return error details in `Database.SaveResult[]`. Use `insert` when partial saves would leave inconsistent data; use `Database.insert(..., false)` for bulk imports where valid rows should succeed and errors should be logged.",
+    "key_points": [
+      {"text": "insert is all-or-nothing and throws an exception on any failure", "weight": 0.35, "synonyms": ["all-or-nothing", "rolls back all"]},
+      {"text": "Database.insert(records, false) allows partial success", "weight": 0.4, "synonyms": ["partial success", "allOrNone false"]},
+      {"text": "Database.insert returns SaveResult objects to inspect per-record errors", "weight": 0.25, "synonyms": ["SaveResult", "inspect errors"]}
+    ],
+    "common_misconceptions": ["Thinking Database.insert(records, true) allows partial success", "Assuming Database.insert(..., false) suppresses validation rules"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "skill": "Apex and SOQL",
+    "source_fact": "F29",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Name the four types of Asynchronous Apex and state a typical use case for each.",
+    "model_answer": "1. Future methods (@future): simple background tasks or callouts with primitive parameters. 2. Queueable Apex: complex object parameters, job chaining, and monitoring via AsyncApexJob Id. 3. Batch Apex: processing large data volumes (thousands to millions of records) in chunks. 4. Scheduled Apex: running jobs on a recurring schedule (cron).",
+    "key_points": [
+      {"text": "Future (@future) for simple background execution or callouts", "weight": 0.25, "synonyms": ["Future", "@future"]},
+      {"text": "Queueable for complex types, chaining, and job IDs", "weight": 0.25, "synonyms": ["Queueable"]},
+      {"text": "Batch Apex for large data volumes processed in chunks", "weight": 0.25, "synonyms": ["Batch", "Batchable"]},
+      {"text": "Scheduled Apex for recurring cron-based jobs", "weight": 0.25, "synonyms": ["Scheduled", "Schedulable"]}
+    ],
+    "common_misconceptions": ["Passing sObjects directly to @future methods", "Confusing Queueable chaining with Scheduled cron expressions"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "skill": "Lightning Web Components",
+    "source_fact": "F32",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "How do parent and child Lightning Web Components (LWCs) communicate with each other?",
+    "model_answer": "Parent-to-child communication flows down through public properties or methods decorated with `@api` on the child component (passed via attributes in the parent's HTML). Child-to-parent communication flows up by dispatching a `CustomEvent` via `this.dispatchEvent(...)` in the child and handling it with `on<eventname>` in the parent template.",
+    "key_points": [
+      {"text": "Parent-to-child passes data down via @api properties or methods", "weight": 0.45, "synonyms": ["@api", "public property", "parent to child"]},
+      {"text": "Child-to-parent sends data up via CustomEvent / dispatchEvent", "weight": 0.45, "synonyms": ["CustomEvent", "dispatchEvent", "custom event"]},
+      {"text": "Parent handles child event in template with on<eventname>", "weight": 0.1, "synonyms": ["onevent", "event listener"]}
+    ],
+    "common_misconceptions": ["Directly mutating a parent property from a child component", "Using @track for cross-component communication"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_lwc",
+    "skill": "Lightning Web Components",
+    "source_fact": "F33",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Compare `@wire` Apex calls and imperative Apex calls in Lightning Web Components.",
+    "model_answer": "Wired Apex (`@wire`) is automatic and reactive: it runs when the component loads and re-runs automatically whenever reactive parameters (`$param`) change, and supports Lightning Data Service / cacheable read-only calls. Imperative Apex is invoked explicitly on demand (such as a button click or form save), returns a JavaScript Promise, and is required for DML/non-cacheable operations.",
+    "key_points": [
+      {"text": "Wired Apex is automatic and reactive to parameter changes", "weight": 0.45, "synonyms": ["@wire", "reactive", "automatic"]},
+      {"text": "Imperative Apex is called on demand (e.g. button click) and returns a Promise", "weight": 0.45, "synonyms": ["imperative", "on demand", "Promise"]},
+      {"text": "Imperative is used for DML/writes whereas @wire requires cacheable=true", "weight": 0.1, "synonyms": ["DML", "cacheable"]}
+    ],
+    "common_misconceptions": ["Using @wire to perform DML inserts or updates", "Thinking imperative Apex automatically re-runs when a property changes"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_scenarios",
+    "skill": "Problem Solving",
+    "source_fact": "F42",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Describe your debugging process when you encounter an unfamiliar Salesforce error in an Apex trigger or LWC.",
+    "model_answer": "First read the exact error message and stack trace carefully. Second, enable or inspect Salesforce Debug Logs (or browser DevTools console for LWC) to trace the failing line and data values. Third, check official Salesforce documentation or known limit/permission rules. Finally, once I have a minimal reproduction and findings, ask a teammate or mentor with context.",
+    "key_points": [
+      {"text": "Read the exact error message and stack trace", "weight": 0.3, "synonyms": ["read error message", "stack trace"]},
+      {"text": "Check debug logs (or browser console) to inspect execution", "weight": 0.3, "synonyms": ["debug logs", "console"]},
+      {"text": "Search official documentation before escalating", "weight": 0.2, "synonyms": ["search docs", "documentation"]},
+      {"text": "Ask for help with gathered context if still blocked", "weight": 0.2, "synonyms": ["ask for help", "escalate with context"]}
+    ],
+    "common_misconceptions": ["Immediately asking for help without reading the error message or checking logs"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_data_model",
+    "skill": "Data Model and Security",
+    "source_fact": "F08",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "How do you model a many-to-many relationship between two objects in Salesforce?",
+    "model_answer": "Create a custom junction object and add two Master-Detail relationship fields on it—one pointing to each of the two parent objects. Each junction record links one record from the first parent to one record from the second parent.",
+    "key_points": [
+      {"text": "Create a custom junction object", "weight": 0.4, "synonyms": ["junction object", "bridge object"]},
+      {"text": "Add two Master-Detail relationships pointing to both parent objects", "weight": 0.45, "synonyms": ["two master-detail", "master-detail fields"]},
+      {"text": "Each junction record links one record from each parent object", "weight": 0.15, "synonyms": ["links two parents", "bridge record"]}
+    ],
+    "common_misconceptions": ["Creating two lookup fields directly on each parent without a junction object"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_security",
+    "skill": "Data Model and Security",
+    "source_fact": "F16",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Why is removing a field from a Page Layout not a secure way to hide sensitive data from certain users, and what should you use instead?",
+    "model_answer": "Removing a field from a Page Layout only hides it on that specific UI layout; users can still access the field via reports, list views, search, SOQL/API, or other layouts. Use Field-Level Security (FLS) on Profiles or Permission Sets to enforce true security across UI and API.",
+    "key_points": [
+      {"text": "Page layouts only control UI display, not true data access", "weight": 0.4, "synonyms": ["UI only", "reports or API still expose it"]},
+      {"text": "Use Field-Level Security (FLS) to restrict field access", "weight": 0.4, "synonyms": ["Field-Level Security", "FLS"]},
+      {"text": "Configure FLS via Profiles or Permission Sets", "weight": 0.2, "synonyms": ["profile", "permission set"]}
+    ],
+    "common_misconceptions": ["Assuming hiding a field on a page layout blocks API or report access"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "skill": "Apex and SOQL",
+    "source_fact": "F22",
+    "difficulty_level": 1,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "Compare SOQL and SOSL in Salesforce and explain when to use each.",
+    "model_answer": "SOQL (Salesforce Object Query Language) queries a single object and its related parent/child objects using structured filters, sorting, and aggregations. SOSL (Salesforce Object Search Language) performs full-text search across multiple objects simultaneously. Use SOQL when you know which object(s) and fields to filter; use SOSL when searching for a text term across several objects.",
+    "key_points": [
+      {"text": "SOQL queries a specific object and its related objects", "weight": 0.45, "synonyms": ["single object", "related objects"]},
+      {"text": "SOSL performs text search across multiple objects", "weight": 0.45, "synonyms": ["text search", "across many objects"]},
+      {"text": "State when to choose each (structured filter vs global text search)", "weight": 0.1, "synonyms": ["known object vs text search"]}
+    ],
+    "common_misconceptions": ["Using SOSL for aggregate counts like SUM or COUNT", "Trying to query unrelated objects in one SOQL statement"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "skill": "Apex and SOQL",
+    "source_fact": "F26",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "What do `Trigger.new` and `Trigger.old` contain in an Apex trigger, and in which trigger events is each available?",
+    "model_answer": "`Trigger.new` holds the list of new versions of the sObject records being inserted, updated, or undeleted (not available on delete). `Trigger.old` holds the list of previous versions of the sObject records before update or delete (not available on insert or undelete).",
+    "key_points": [
+      {"text": "Trigger.new holds the new versions of records (insert, update, undelete)", "weight": 0.45, "synonyms": ["new versions", "insert and update"]},
+      {"text": "Trigger.old holds the previous versions of records (update, delete)", "weight": 0.45, "synonyms": ["old versions", "update and delete"]},
+      {"text": "Trigger.old is null on insert; Trigger.new is null on delete", "weight": 0.1, "synonyms": ["null on insert", "null on delete"]}
+    ],
+    "common_misconceptions": ["Accessing Trigger.old in an insert trigger", "Modifying Trigger.old values"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_integration_deployment",
+    "skill": "Integration and Deployment",
+    "source_fact": "F28",
+    "difficulty_level": 2,
+    "answer_type": "text",
+    "max_chars": null,
+    "is_scored": true,
+    "question_text": "What are the Apex test coverage requirements for deploying to Salesforce Production, and why is coverage percentage alone not enough?",
+    "model_answer": "Production deployment requires at least 75% overall Apex code coverage across the org and some coverage on every active trigger. Coverage percentage alone only proves lines executed; real quality requires meaningful `System.assert` / `Assert` checks verifying expected outcomes, bulk behavior, and negative/error paths.",
+    "key_points": [
+      {"text": "At least 75% overall Apex test coverage required for production", "weight": 0.4, "synonyms": ["75%", "75 percent"]},
+      {"text": "Every trigger must have some test coverage", "weight": 0.25, "synonyms": ["coverage on every trigger"]},
+      {"text": "Assertions are essential to verify actual behavior, not just line execution", "weight": 0.35, "synonyms": ["assertions", "System.assert", "Assert"]}
+    ],
+    "common_misconceptions": ["Thinking 75% per class is required or that triggers need 0% if overall is 75%", "Writing tests without assertions just to hit 75%"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_soql_dml",
+    "skill": "Apex and SOQL",
+    "source_fact": "F51",
+    "difficulty_level": 2,
+    "answer_type": "code",
+    "max_chars": 2000,
+    "is_scored": true,
+    "question_text": "Write an aggregate SOQL query (or Apex snippet using one query outside any loop) to count the number of Contacts per Account, and explain why this is bulk-safe.",
+    "model_answer": "List<AggregateResult> results = [\n    SELECT AccountId, COUNT(Id) contactCount\n    FROM Contact\n    WHERE AccountId != null\n    GROUP BY AccountId\n];\n\nThis executes a single aggregate SOQL query outside any loop, avoiding the 100-SOQL governor limit regardless of how many Accounts exist.",
+    "key_points": [
+      {"text": "Use GROUP BY AccountId with COUNT(Id) in a single SOQL query", "weight": 0.5, "synonyms": ["GROUP BY AccountId", "COUNT(Id)", "AggregateResult"]},
+      {"text": "Filter null AccountId or handle unlinked contacts cleanly", "weight": 0.2, "synonyms": ["AccountId != null", "WHERE AccountId"]},
+      {"text": "Explain that one query outside a loop prevents hitting the 100-SOQL governor limit", "weight": 0.3, "synonyms": ["single query", "outside loop", "governor limit"]}
+    ],
+    "common_misconceptions": ["Running a separate SELECT COUNT() query inside a loop over Accounts"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_apex",
+    "skill": "Apex and SOQL",
+    "source_fact": "F52",
+    "difficulty_level": 2,
+    "answer_type": "code",
+    "max_chars": 2000,
+    "is_scored": true,
+    "question_text": "Write a bulk-safe Apex trigger on Account (`before insert, before update`) that sets `Rating = 'Hot'` whenever `AnnualRevenue` is strictly greater than 1,000,000. Handle null values safely and avoid DML.",
+    "model_answer": "trigger AccountTrigger on Account (before insert, before update) {\n    for (Account acc : Trigger.new) {\n        if (acc.AnnualRevenue != null && acc.AnnualRevenue > 1000000) {\n            acc.Rating = 'Hot';\n        }\n    }\n}",
+    "key_points": [
+      {"text": "Use before insert, before update trigger context", "weight": 0.25, "synonyms": ["before insert", "before update"]},
+      {"text": "Check AnnualRevenue != null before comparing", "weight": 0.3, "synonyms": ["!= null", "null check"]},
+      {"text": "Check strictly greater than 1000000 (> 1000000) and set Rating = 'Hot'", "weight": 0.25, "synonyms": ["> 1000000", "Rating = 'Hot'"]},
+      {"text": "Do not execute DML inside the before trigger", "weight": 0.2, "synonyms": ["no DML", "no update statement"]}
+    ],
+    "common_misconceptions": ["Using >= 1000000 instead of strictly > 1000000", "Calling `update Trigger.new;` inside a before trigger"]
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "skill": "Salesforce Fundamentals",
+    "source_fact": "F40",
+    "difficulty_level": 1,
+    "answer_type": "profile_note",
+    "max_chars": null,
+    "is_scored": false,
+    "question_text": "Profile Note (Unscored): Which Trailhead modules, superbadges, certifications, or Salesforce projects have you completed? Mention specific names and key learnings.",
+    "model_answer": "Candidate profile note for HR review (unscored).",
+    "key_points": [
+      {"text": "Lists specific Trailhead modules, certifications, or projects", "weight": 1.0, "synonyms": ["Trailhead", "project", "certification"]}
+    ],
+    "common_misconceptions": []
+  },
+  {
+    "track": "salesforce_developer",
+    "topic": "sf_fundamentals",
+    "skill": "Salesforce Fundamentals",
+    "source_fact": "F41",
+    "difficulty_level": 1,
+    "answer_type": "profile_note",
+    "max_chars": null,
+    "is_scored": false,
+    "question_text": "Profile Note (Unscored): Briefly explain something you built in Salesforce (or an API/backend project) and one technical problem you solved while building it.",
+    "model_answer": "Candidate profile note for HR review (unscored).",
+    "key_points": [
+      {"text": "Explains a built component/project and a solved problem", "weight": 1.0, "synonyms": ["built", "problem solved"]}
+    ],
+    "common_misconceptions": []
+  }
+]

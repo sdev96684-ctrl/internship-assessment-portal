@@ -1,0 +1,247 @@
+{% extends "admin/base.html" %}
+{% from "admin/components/macros.html" import kpi_card, chip, list_row, cta_card, empty_state %}
+
+{% block title %}Assessment Dashboard | {{ settings.app_name }}{% endblock %}
+
+{% block content %}
+{% if synthetic_count and settings.environment != 'test' %}
+  <div class="alert alert-danger" role="alert">
+    <strong>Data Hygiene Warning:</strong> {{ synthetic_count }} synthetic candidate row(s) exist in this database. They are excluded from dashboard metrics.
+  </div>
+{% endif %}
+
+<section class="kpi-grid" aria-label="Dashboard KPIs">
+  {{ kpi_card("Total Candidates", dash.kpis.total_candidates, "users", dash.kpis.total_delta_label, dash.kpis.total_delta_tone, "last " ~ dash.period_days ~ " days") }}
+  {{ kpi_card("Completed Assessments", dash.kpis.completed_assessments, "clipboard-check", dash.kpis.completion_rate_pct ~ "%", "info", "completion rate") }}
+  {{ kpi_card("Shortlisted", dash.kpis.shortlisted_count, "shield-check", dash.kpis.shortlisted_pct ~ "%", "success", "of total") }}
+  {{ kpi_card("Avg Weighted Score", dash.kpis.avg_weighted_score ~ "%", "bar-chart-3", dash.kpis.avg_score_delta_label, dash.kpis.avg_score_delta_tone, "includes provisional theory" if dash.kpis.includes_provisional_theory else "vs previous period") }}
+</section>
+
+<div style="display: grid; grid-template-columns: 1.55fr 1fr; gap: var(--space-5);" class="dash-mid-grid">
+  <section class="ui-card" aria-label="Score trend chart">
+    <div class="admin-header-row" style="margin-bottom: var(--space-4);">
+      <div>
+        <h2 class="card-title">Avg Assessment Score Trend</h2>
+        <p class="card-subtitle">Weighted total over time (hollow points indicate sample size &lt; {{ dash.low_sample_threshold }})</p>
+      </div>
+      <div style="display: flex; gap: var(--space-2); align-items: center;">
+        <select id="dash-track-select" class="form-input" style="width: auto; height: 34px;" aria-label="Filter trend by track">
+          <option value="" {% if not dash.track_filter %}selected{% endif %}>All Tracks</option>
+          {% for key, info in tracks.items() %}
+            <option value="{{ key }}" {% if dash.track_filter == key %}selected{% endif %}>{{ info.title }}</option>
+          {% endfor %}
+        </select>
+        <select id="dash-period-select" class="form-input" style="width: auto; height: 34px;" aria-label="Select dashboard period">
+          {% for p in [7, 30, 90] %}
+            <option value="{{ p }}" {% if dash.period_days == p %}selected{% endif %}>Last {{ p }} Days</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div id="dash-trend-error" class="alert alert-danger hidden" style="margin-bottom: var(--space-3);">
+      Failed to refresh dashboard data. <button type="button" id="dash-retry-btn" class="btn btn-secondary" style="height: 28px; margin-left: 8px;">Retry</button>
+    </div>
+
+    {% if dash.trend_points %}
+      <div class="chart-wrap">
+        <canvas id="dash-trend-canvas" data-chart-id="dash-trend-data" aria-label="Average assessment score trend"></canvas>
+      </div>
+      <table class="sr-only">
+        <caption>Average assessment score trend</caption>
+        <thead><tr><th>Date</th><th>Avg Score</th><th>Sample Size</th></tr></thead>
+        <tbody>
+          {% for pt in dash.trend_points %}
+            <tr><td>{{ pt.date_label }}</td><td>{{ pt.avg_score }}%</td><td>{{ pt.sample_size }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <script type="application/json" id="dash-trend-data">
+        {
+          "type": "line",
+          "data": {
+            "labels": {{ dash.trend_points | map(attribute='date_label') | list | tojson }},
+            "datasets": [{
+              "label": "Avg Weighted Score (%)",
+              "data": {{ dash.trend_points | map(attribute='avg_score') | list | tojson }},
+              "borderColor": "#2F6BFF",
+              "backgroundColor": "rgba(47, 107, 255, 0.12)",
+              "fill": true,
+              "tension": 0.4,
+              "pointRadius": 5,
+              "pointBorderWidth": 2,
+              "pointBorderColor": "#2F6BFF",
+              "pointBackgroundColor": [{% for pt in dash.trend_points %}"{{ '#FFFFFF' if pt.low_sample else '#2F6BFF' }}"{% if not loop.last %},{% endif %}{% endfor %}]
+            }]
+          },
+          "options": {
+            "scales": { "y": { "min": 0, "max": 100 } }
+          }
+        }
+      </script>
+    {% else %}
+      {{ empty_state("No completed assessments in this period", "Completed assessments will populate the trend chart.", "View Candidates", "/admin/candidates") }}
+    {% endif %}
+  </section>
+
+  <section class="ui-card" aria-label="Recent completed candidates">
+    <div class="admin-header-row" style="margin-bottom: var(--space-3);">
+      <h2 class="card-title">Recent Candidates</h2>
+      <a href="/admin/candidates" class="field-hint" style="font-weight: 600; color: var(--color-primary-text); text-decoration: none;">View all</a>
+    </div>
+    {% if dash.recent_candidates %}
+      <div class="list-rows">
+        {% for rc in dash.recent_candidates %}
+          {{ list_row(rc.url, rc.full_name, rc.track_label ~ " | " ~ rc.completed_display, rc.weighted_score ~ "%", loop.index0) }}
+        {% endfor %}
+      </div>
+    {% else %}
+      {{ empty_state("No completed candidates yet", "Completed exams will appear here automatically.") }}
+    {% endif %}
+  </section>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5);" class="dash-bot-grid">
+  <section class="ui-card" aria-label="Candidates by track">
+    <h2 class="card-title" style="margin-bottom: var(--space-3);">Candidates by Track</h2>
+    {% set total_tr = dash.track_counts | sum(attribute='count') %}
+    {% if total_tr > 0 %}
+      <div class="chart-wrap" style="min-height: 200px;">
+        <canvas data-chart-id="dash-track-donut" aria-label="Candidates by track donut"></canvas>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-3);">
+        {% for tc in dash.track_counts %}
+          {{ chip(tc.track_label ~ ": " ~ tc.count, "neutral") }}
+        {% endfor %}
+      </div>
+      <script type="application/json" id="dash-track-donut">
+        {
+          "type": "doughnut",
+          "data": {
+            "labels": {{ dash.track_counts | map(attribute='track_label') | list | tojson }},
+            "datasets": [{
+              "data": {{ dash.track_counts | map(attribute='count') | list | tojson }},
+              "backgroundColor": {{ dash.track_counts | map(attribute='color') | list | tojson }},
+              "borderWidth": 0
+            }]
+          },
+          "options": {
+            "cutout": "70%",
+            "plugins": { "centerLabel": { "text": "{{ total_tr }}", "subtext": "Total" } }
+          }
+        }
+      </script>
+    {% else %}
+      {{ empty_state("No track data", "Candidate counts by track will appear once candidates register.") }}
+    {% endif %}
+  </section>
+
+  <section class="ui-card" aria-label="Section averages">
+    <h2 class="card-title" style="margin-bottom: var(--space-3);">Section Averages</h2>
+    {% set any_sec = dash.section_averages | selectattr('has_data') | list %}
+    {% if any_sec %}
+      <div class="chart-wrap" style="min-height: 200px;">
+        <canvas data-chart-id="dash-section-bars" aria-label="Section averages bar chart"></canvas>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-3);">
+        {% for sa in dash.section_averages %}
+          {% if sa.has_data %}
+            {{ chip(sa.section_label ~ ": " ~ sa.avg_pct ~ "%" ~ (" (provisional)" if sa.provisional else ""), "info") }}
+          {% else %}
+            {{ chip(sa.section_label ~ ": — No data", "neutral") }}
+          {% endif %}
+        {% endfor %}
+      </div>
+      <script type="application/json" id="dash-section-bars">
+        {
+          "type": "bar",
+          "data": {
+            "labels": {{ dash.section_averages | map(attribute='section_label') | list | tojson }},
+            "datasets": [{
+              "label": "Average %",
+              "data": [{% for sa in dash.section_averages %}{{ sa.avg_pct if sa.has_data else 0 }}{% if not loop.last %},{% endif %}{% endfor %}],
+              "backgroundColor": "#2F6BFF",
+              "borderRadius": 10
+            }]
+          },
+          "options": {
+            "scales": { "y": { "min": 0, "max": 100 } }
+          }
+        }
+      </script>
+    {% else %}
+      {{ empty_state("No section scores yet", "Section averages will appear after candidates submit exams.") }}
+    {% endif %}
+  </section>
+
+  {{ cta_card(dash.attention.cta_title, dash.attention.cta_message, dash.attention.cta_button_label, dash.attention.cta_button_href) }}
+</div>
+
+{% if show_filtered_table %}
+<section class="ui-card" aria-label="Filtered candidate results">
+  <div class="admin-header-row" style="margin-bottom: var(--space-3);">
+    <h2 class="card-title">Filtered Candidates ({{ rows | length }})</h2>
+    <a href="/admin" class="btn btn-secondary">Clear Filters</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Track</th>
+          <th>Weighted</th>
+          <th>Decision</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td><strong>{{ row.candidate.full_name }}</strong><br><span class="field-hint">{{ row.candidate.email }}</span></td>
+          <td>{{ chip(row.vm.track_label, "info") }}</td>
+          <td class="mono">{{ row.vm.weighted_total }}%</td>
+          <td>{{ chip(row.vm.admin_status_label, "neutral") }}</td>
+          <td><a class="btn btn-secondary" href="/admin/candidates/{{ row.candidate.id }}">Review</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No matching candidates.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% if analytics and analytics.cohort_skills %}
+<section class="ui-card" aria-label="Cohort skill comparison" style="margin-top: var(--space-4);">
+  <h2 class="card-title">Cohort Skill Comparison by Track</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Track</th>
+          <th>Skill</th>
+          <th>Avg %</th>
+          <th>Candidates</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for track_key, skills_list in analytics.cohort_skills.items() %}
+          {% for sk in skills_list %}
+          <tr>
+            <td>{{ chip(track_key, "info") }}</td>
+            <td>{{ sk.skill }}</td>
+            <td class="mono">{{ sk.avg_pct }}%</td>
+            <td class="mono">{{ sk.candidate_count }}</td>
+          </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/admin/dashboard.js"></script>
+{% endblock %}
